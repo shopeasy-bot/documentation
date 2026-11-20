@@ -6,7 +6,7 @@ import { FiCheck, FiDatabase, FiDownload, FiFileText, FiMessageSquare, FiPenTool
 import { cn } from "@/lib/cn"
 import { display } from "./fonts"
 
-const h2 = cn(display.className, "text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")
+const h2 = cn(display.className, "text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")
 
 /* --------------------------------- Nichos --------------------------------- */
 
@@ -22,19 +22,19 @@ const NICHES: { icon: ReactNode; tint: string; title: string; text: string }[] =
 export function Niches() {
   return (
     <section className="border-b border-ln-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24">
         <h2 className={h2}>
           Se é digital, dá
           <br />
           para vender
         </h2>
         <p className="mt-5 max-w-lg text-lg text-ln-muted">Lojas de jogos, criadores de conteúdo, autores e prestadores de serviço vendem pelo próprio servidor.</p>
-        <ul className="mt-14 grid overflow-hidden rounded-3xl border border-ln-line sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-2 overflow-hidden rounded-3xl border border-ln-line md:mt-14 lg:grid-cols-3">
           {NICHES.map((n) => (
-            <li key={n.title} className="-mb-px -mr-px border-b border-r border-ln-line p-7">
-              <span className={cn("flex size-11 items-center justify-center rounded-xl bg-ln-raised text-xl", n.tint)}>{n.icon}</span>
-              <h3 className="mt-8 font-semibold text-white">{n.title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-ln-muted">{n.text}</p>
+            <li key={n.title} className="-mb-px -mr-px border-b border-r border-ln-line p-5 sm:p-7">
+              <span className={cn("flex size-10 items-center justify-center rounded-xl bg-ln-raised text-lg sm:size-11 sm:text-xl", n.tint)}>{n.icon}</span>
+              <h3 className="mt-5 text-[15px] font-semibold leading-snug text-white sm:mt-8 sm:text-base">{n.title}</h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-ln-muted sm:text-sm">{n.text}</p>
             </li>
           ))}
         </ul>
@@ -56,7 +56,7 @@ const ROWS = [
 export function Compare() {
   return (
     <section className="border-b border-ln-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24">
         <h2 className={h2}>
           Vender pela DM cansa.
           <br />
@@ -64,7 +64,23 @@ export function Compare() {
         </h2>
         <p className="mt-5 text-lg text-ln-muted">O que muda no seu dia quando a loja passa a funcionar sozinha.</p>
 
-        <div className="mt-14 grid overflow-hidden rounded-3xl border border-ln-line md:grid-cols-2">
+        <ul className="mt-10 flex flex-col gap-3 md:hidden">
+          {ROWS.map((r) => (
+            <li key={r.topic} className="overflow-hidden rounded-2xl border border-ln-line">
+              <p className="px-5 pb-3 pt-4 text-sm font-semibold text-white">{r.topic}</p>
+              <p className="flex gap-3 px-5 pb-3 text-sm text-ln-muted">
+                <FiX className="mt-1 size-3.5 shrink-0" />
+                {r.dm}
+              </p>
+              <p className="flex gap-3 border-t border-white/10 bg-[linear-gradient(120deg,#173d27,#122319)] px-5 py-3 text-sm text-ln-text">
+                <FiCheck className="mt-1 size-3.5 shrink-0 text-ln-green" />
+                {r.bot}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-14 hidden overflow-hidden rounded-3xl border border-ln-line md:grid md:grid-cols-2">
           <div className="p-7 sm:p-9">
             <p className="flex items-center gap-2.5 font-semibold text-ln-text">
               <FiMessageSquare className="text-ln-muted" /> Vendendo pela DM
@@ -138,10 +154,10 @@ const STEPS: { title: string; text: string; chip: ReactNode }[] = [
 export function Steps() {
   return (
     <section id="como-funciona" className="scroll-mt-28 border-b border-ln-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24">
         <h2 className={cn(h2, "max-w-xl")}>Do convite à primeira venda em poucos minutos</h2>
         <p className="mt-5 max-w-lg text-lg text-ln-muted">Não precisa programar. Tudo é feito com comandos e painéis dentro do próprio Discord.</p>
-        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
+        <ol className="mt-10 grid md:mt-14 gap-10 md:grid-cols-3 md:gap-6">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex flex-col border-t border-ln-line">
               <span className="-mt-px h-0.5 w-10 bg-ln-green" aria-hidden />
@@ -161,8 +177,8 @@ export function Steps() {
 
 export function FinalCta() {
   return (
-    <section className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
-      <div className="relative overflow-hidden rounded-3xl border border-ln-green/25 bg-[linear-gradient(120deg,#123220_0%,#1a4a2f_60%,#205c39_100%)] px-8 py-14 sm:px-12">
+    <section className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24">
+      <div className="relative overflow-hidden rounded-3xl border border-ln-green/25 bg-[linear-gradient(120deg,#123220_0%,#1a4a2f_60%,#205c39_100%)] px-6 py-10 sm:px-12 sm:py-14">
         <Image
           src="/shopeasy.svg"
           alt=""
@@ -173,22 +189,22 @@ export function FinalCta() {
         />
         <div className="relative flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <h2 className={cn(display.className, "text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
+            <h2 className={cn(display.className, "text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
               Abra sua loja
               <br />
               no Discord hoje
             </h2>
             <p className="mt-4 text-ln-text/80">Grátis para começar e sem comissão sobre as vendas.</p>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Link
               href="/invite"
               target="_blank"
-              className="flex items-center gap-2.5 rounded-full bg-ln-green px-6 py-3.5 font-semibold text-ln-green-ink transition hover:brightness-110"
+              className="flex items-center justify-center gap-2.5 rounded-full bg-ln-green px-6 py-3.5 font-semibold text-ln-green-ink transition hover:brightness-110"
             >
               <FaDiscord className="size-5" /> Adicionar ao Discord
             </Link>
-            <Link href="/plans" className="rounded-full border border-white/25 px-6 py-3.5 font-semibold text-white transition hover:bg-white/10">
+            <Link href="/plans" className="rounded-full border border-white/25 px-6 py-3.5 text-center font-semibold text-white transition hover:bg-white/10">
               Ver planos
             </Link>
           </div>
@@ -231,9 +247,9 @@ const COLUMNS = [
 export function LandingFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-ln-line bg-[linear-gradient(to_bottom,#0f1311_40%,#11281b)]">
-      <div className="mx-auto max-w-6xl px-5 pt-20 sm:px-6">
-        <div className="grid gap-12 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,0.6fr))]">
-          <div>
+      <div className="mx-auto max-w-6xl px-5 pt-14 sm:px-6 md:pt-20">
+        <div className="grid grid-cols-3 gap-x-4 gap-y-12 lg:grid-cols-[minmax(0,1.3fr)_repeat(3,minmax(0,0.6fr))]">
+          <div className="col-span-3 lg:col-span-1">
             <p className={cn(display.className, "flex items-center gap-2 text-xl font-bold text-white")}>
               <Image src="/shopeasy.svg" alt="" width={22} height={22} /> ShopEasy
             </p>

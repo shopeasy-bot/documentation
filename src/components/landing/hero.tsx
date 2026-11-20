@@ -32,7 +32,7 @@ function DcBtn({ children, tone }: { children: ReactNode; tone: "green" | "grey"
   return (
     <span
       className={cn(
-        "rounded px-3 py-1 text-[12px] font-medium text-white",
+        "whitespace-nowrap rounded px-2.5 py-1 text-[12px] font-medium text-white",
         tone === "green" && "bg-dc-green",
         tone === "grey" && "bg-dc-grey",
         tone === "red" && "bg-dc-red",
@@ -69,7 +69,7 @@ function Feed() {
             <span className="block font-semibold text-dc-header">Total</span>R$ 24,90
           </span>
         </div>
-        <div className="mt-3 flex gap-2">
+        <div className="mt-3 flex flex-wrap gap-1.5">
           <DcBtn tone="green">Pagar com Pix</DcBtn>
           <DcBtn tone="grey">Aplicar cupom</DcBtn>
           <DcBtn tone="red">Cancelar</DcBtn>
@@ -149,27 +149,46 @@ export function Hero() {
       />
       <ServerBackdrop />
 
-      <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-center px-5 pb-16 pt-36 sm:px-6">
+      <div className="relative mx-auto flex max-w-6xl flex-col justify-center px-5 pb-12 pt-28 sm:px-6 md:min-h-[92vh] md:pb-16 md:pt-36">
         <h1 className={cn(display.className, "max-w-3xl text-[2.9rem] font-extrabold leading-[0.98] tracking-[-0.02em] text-white sm:text-6xl lg:text-[5.2rem]")}>
           A loja do seu servidor, vendendo no automático
         </h1>
         <p className="mt-7 max-w-xl text-lg leading-relaxed text-ln-text/80">
           Catálogo, pagamento e entrega num bot só. O cliente compra sem sair do Discord e você fica com cada centavo da venda.
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-3">
+        <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
           <Link
             href="/invite"
             target="_blank"
-            className="flex items-center gap-2.5 rounded-full bg-ln-green px-7 py-4 font-semibold text-ln-green-ink shadow-[0_0_40px_-8px_rgba(74,222,128,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ln-green"
+            className="flex items-center justify-center gap-2.5 rounded-full bg-ln-green px-7 py-4 font-semibold text-ln-green-ink shadow-[0_0_40px_-8px_rgba(74,222,128,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ln-green"
           >
             <FaDiscord className="size-5" />
             Adicionar ao Discord
           </Link>
-          <a href="#como-funciona" className="rounded-full border border-white/15 px-7 py-4 font-semibold text-ln-text transition hover:bg-white/5">
+          <a href="#como-funciona" className="rounded-full border border-white/15 px-7 py-4 text-center font-semibold text-ln-text transition hover:bg-white/5">
             Ver como funciona
           </a>
         </div>
         <p className="mt-6 text-sm text-ln-muted">Grátis para começar. Sem comissão sobre as vendas.</p>
+
+        {/* No celular o chat sai do fundo e vira um card abaixo dos botões */}
+        <div
+          aria-hidden
+          className={cn(
+            ggsans.className,
+            "relative mt-12 flex h-96 flex-col overflow-hidden rounded-2xl border border-ln-line bg-dc-chat text-dc-text md:hidden",
+          )}
+        >
+          <p className="flex shrink-0 items-center gap-1.5 border-b border-black/30 px-4 py-3 text-sm font-semibold text-dc-header">
+            <span className="text-dc-muted">#</span> loja
+          </p>
+          <div className="min-h-0 flex-1 overflow-hidden px-4 pt-4 [mask-image:linear-gradient(to_bottom,transparent,black_12%,black_75%,transparent)]">
+            <div className="animate-ln-feed">
+              <Feed />
+              <Feed />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
@@ -187,11 +206,11 @@ const STATS = [
 export function Stats() {
   return (
     <section className="mx-auto max-w-6xl px-5 sm:px-6">
-      <dl className="grid grid-cols-2 gap-y-10 border-y border-ln-line py-12 md:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-4 gap-y-8 border-y border-ln-line py-10 md:grid-cols-4 md:py-12">
         {STATS.map((s) => (
           <div key={s.label}>
             <dt className="sr-only">{s.label}</dt>
-            <dd className={cn(display.className, "text-4xl font-extrabold tracking-tight text-white sm:text-5xl")}>{s.value}</dd>
+            <dd className={cn(display.className, "text-[2.1rem] font-extrabold tracking-tight text-white sm:text-5xl")}>{s.value}</dd>
             <dd className="mt-1 text-sm text-ln-muted">{s.label}</dd>
           </div>
         ))}
@@ -215,8 +234,8 @@ const PAYS: { icon: ReactNode; name: string }[] = [
 
 export function PaymentStrip() {
   return (
-    <section className="mx-auto flex max-w-6xl items-center gap-8 border-b border-ln-line px-5 py-8 sm:px-6">
-      <p className="w-36 shrink-0 text-xs leading-snug text-ln-muted">Seu cliente paga do jeito que já está acostumado</p>
+    <section className="mx-auto flex max-w-6xl flex-col gap-4 border-b border-ln-line px-5 py-7 sm:flex-row sm:items-center sm:gap-8 sm:px-6 sm:py-8">
+      <p className="shrink-0 text-xs leading-snug text-ln-muted sm:w-36">Seu cliente paga do jeito que já está acostumado</p>
       <div className="relative min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
         <ul className="flex w-max animate-ln-marquee gap-12 hover:[animation-play-state:paused]">
           {[...PAYS, ...PAYS].map((p, i) => (

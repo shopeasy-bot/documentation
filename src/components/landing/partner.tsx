@@ -14,39 +14,39 @@ export function Partner({ stores }: { stores: ShowcaseStore[] }) {
 
   return (
     <section id="parceiros" className="scroll-mt-28 border-b border-ln-line">
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-24 sm:px-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-        <figure className="relative aspect-[4/5] overflow-hidden rounded-3xl border border-ln-line bg-[radial-gradient(120%_80%_at_70%_0%,#1f3b2b_0%,#121714_55%)]">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-16 sm:px-6 md:py-24 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
+        <figure className="relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[4/5] border border-ln-line bg-[radial-gradient(120%_80%_at_70%_0%,#1f3b2b_0%,#121714_55%)]">
           {P.photo ? (
             <Image src={P.photo} alt={P.name} fill sizes="(min-width: 1024px) 40vw, 100vw" className="object-cover" />
           ) : (
-            <span className={cn(display.className, "absolute inset-0 flex items-center justify-center text-[9rem] font-extrabold text-white/10")} aria-hidden>
+            <span className={cn(display.className, "absolute inset-0 flex items-center justify-center text-[6rem] font-extrabold text-white/10 sm:text-[9rem]")} aria-hidden>
               {initials}
             </span>
           )}
           <span className="absolute inset-y-0 right-0 w-px bg-gradient-to-b from-transparent via-ln-green/60 to-transparent" aria-hidden />
-          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-7 pt-24">
+          <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-5 pt-16 sm:p-7 sm:pt-24">
             <p className={cn(display.className, "text-2xl font-bold text-white")}>{P.name}</p>
             <p className="text-sm text-white/70">{P.role}</p>
           </figcaption>
         </figure>
 
         <div>
-          <h2 className={cn(display.className, "text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
+          <h2 className={cn(display.className, "text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
             Quem vende
             <br />
             com o ShopEasy
           </h2>
-          <blockquote className="mt-8 flex flex-col gap-5 border-l-2 border-ln-green pl-6 text-lg leading-relaxed text-ln-text/90">
+          <blockquote className="mt-8 flex flex-col gap-5 border-l-2 border-ln-green pl-5 text-base leading-relaxed sm:pl-6 sm:text-lg text-ln-text/90">
             {P.quote.map((q) => (
               <p key={q.slice(0, 20)}>{q}</p>
             ))}
           </blockquote>
 
-          <dl className="mt-10 grid grid-cols-1 gap-6 border-t border-ln-line pt-8 sm:grid-cols-3">
+          <dl className="mt-10 grid grid-cols-3 gap-4 border-t border-ln-line pt-8 sm:gap-6">
             {P.facts.map((f) => (
               <div key={f.title}>
                 <dt className={cn(display.className, "font-bold text-white")}>{f.title}</dt>
-                <dd className="mt-1 text-sm text-ln-muted">{f.text}</dd>
+                <dd className="mt-1 text-xs text-ln-muted sm:text-sm">{f.text}</dd>
               </div>
             ))}
           </dl>

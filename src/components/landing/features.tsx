@@ -29,9 +29,9 @@ function Card({
   children?: ReactNode
 }) {
   return (
-    <article className={cn("relative flex flex-col overflow-hidden rounded-3xl border border-ln-line bg-ln-card p-7", className)}>
+    <article className={cn("relative flex flex-col overflow-hidden rounded-3xl border border-ln-line bg-ln-card p-6 sm:p-7", className)}>
       <span className="flex size-10 items-center justify-center rounded-xl border border-ln-green/25 bg-ln-green/10 text-ln-green">{icon}</span>
-      <h3 className={cn(display.className, "mt-6 max-w-xs text-2xl font-bold leading-tight tracking-tight text-white", narrow && "sm:max-w-[45%]")}>{title}</h3>
+      <h3 className={cn(display.className, "mt-5 max-w-xs text-[1.4rem] font-bold sm:mt-6 sm:text-2xl leading-tight tracking-tight text-white", narrow && "sm:max-w-[45%]")}>{title}</h3>
       <div className={cn("mt-3 max-w-sm text-[15px] leading-relaxed text-ln-muted", narrow && "sm:max-w-[45%]")}>{text}</div>
       {children}
     </article>
@@ -93,7 +93,7 @@ const STOCK = [
 
 function StockPaper() {
   return (
-    <Paper className="absolute -right-6 top-20 hidden w-60 rotate-2 p-3 sm:block">
+    <Paper className="relative -mb-12 mt-7 w-full rotate-2 p-3 sm:absolute sm:-right-6 sm:top-20 sm:mb-0 sm:mt-0 sm:w-60">
       {STOCK.map((s) => (
         <div key={s.name} className="flex items-center gap-3 border-b border-neutral-100 px-1 py-2.5 last:border-0">
           <span className={cn("size-7 rounded-md", s.color)} />
@@ -233,7 +233,7 @@ const BARS = [38, 52, 44, 61, 57, 74, 92]
 
 function Phone() {
   return (
-    <div className="absolute -bottom-24 right-6 hidden w-44 rotate-6 rounded-[2rem] border-[6px] border-neutral-800 bg-white p-4 text-neutral-900 shadow-2xl sm:block">
+    <div className="relative -mb-28 ml-auto mr-4 mt-8 w-44 rotate-6 rounded-[2rem] border-[6px] border-neutral-800 bg-white p-4 text-neutral-900 shadow-2xl sm:absolute sm:-bottom-24 sm:right-6 sm:m-0">
       <span className="mx-auto mb-3 block size-2 rounded-full bg-neutral-800" />
       <p className="text-[10px] text-neutral-500">Vendas de hoje</p>
       <p className={cn(display.className, "text-xl font-bold")}>R$ 1.842,30</p>
@@ -275,15 +275,15 @@ function Orbit() {
 export function Features() {
   return (
     <section id="recursos" className="scroll-mt-28 border-b border-ln-line">
-      <div className="mx-auto max-w-6xl px-5 py-24 sm:px-6">
-        <h2 className={cn(display.className, "max-w-xl text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
+      <div className="mx-auto max-w-6xl px-5 py-16 sm:px-6 md:py-24">
+        <h2 className={cn(display.className, "max-w-xl text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
           Tudo o que uma loja precisa, dentro do seu servidor
         </h2>
         <p className="mt-5 max-w-lg text-lg text-ln-muted">
           Catálogo, pagamento, entrega e estoque funcionam juntos. Seu cliente não sai do Discord em nenhum momento.
         </p>
 
-        <div className="mt-14 grid gap-4 lg:grid-cols-12">
+        <div className="mt-10 grid md:mt-14 gap-4 lg:grid-cols-12">
           <Card
             className="lg:col-span-7 lg:row-span-2"
             icon={<FaPix />}

@@ -34,9 +34,9 @@ export function Faq() {
 
   return (
     <section className="border-b border-ln-line">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 sm:px-6 md:py-24 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)]">
         <div>
-          <h2 className={cn(display.className, "text-4xl font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
+          <h2 className={cn(display.className, "text-[2.15rem] font-extrabold leading-[1.02] tracking-[-0.03em] text-white sm:text-5xl")}>
             Perguntas
             <br />
             frequentes
