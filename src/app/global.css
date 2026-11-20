@@ -6,6 +6,19 @@
 
 /* Paleta do Discord (tema escuro), usada pelos componentes em src/components/discord */
 @theme {
+  /* Landing (home): grafite esverdeado + verde-menta */
+  --color-ln-bg: #0f1311;
+  --color-ln-card: #151a17;
+  --color-ln-raised: #1b211d;
+  --color-ln-line: #242c27;
+  --color-ln-text: #e8ede9;
+  --color-ln-muted: #8e9a93;
+  --color-ln-green: #4ade80;
+  --color-ln-green-ink: #062611;
+  --animate-ln-marquee: ln-marquee 40s linear infinite;
+  --animate-ln-feed: ln-feed 36s linear infinite;
+  @keyframes ln-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @keyframes ln-feed { from { transform: translateY(0); } to { transform: translateY(-50%); } }
   --color-dc-chat: #313338;
   --color-dc-container: #2b2d31;
   --color-dc-darker: #1e1f22;
@@ -57,7 +70,9 @@
   .animate-dc-pop,
   .animate-dc-typing,
   .animate-v4-sheen,
-  .animate-v4-float {
+  .animate-v4-float,
+  .animate-ln-marquee,
+  .animate-ln-feed {
     animation: none;
   }
 }
