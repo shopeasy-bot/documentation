@@ -29,6 +29,8 @@
   --animate-dc-typing: dc-typing 1.2s infinite ease-in-out;
   --animate-v4-sheen: v4-sheen 7s ease-in-out infinite;
   --animate-v4-float: v4-float 6s ease-in-out infinite;
+  --animate-home-marquee: home-marquee 60s linear infinite;
+  --animate-home-marquee-reverse: home-marquee 60s linear infinite reverse;
 
   @keyframes dc-in {
     from { opacity: 0; transform: translateY(6px); }
@@ -46,6 +48,10 @@
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
+  @keyframes home-marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
   @keyframes dc-typing {
     0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
     30% { transform: translateY(-3px); opacity: 1; }
@@ -57,7 +63,9 @@
   .animate-dc-pop,
   .animate-dc-typing,
   .animate-v4-sheen,
-  .animate-v4-float {
+  .animate-v4-float,
+  .animate-home-marquee,
+  .animate-home-marquee-reverse {
     animation: none;
   }
 }

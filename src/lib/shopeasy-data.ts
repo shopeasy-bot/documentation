@@ -97,3 +97,33 @@ export const COMMANDS: CommandInfo[] = [
   { name: "perfil", description: "Seu histórico de compras", permission: "—", plan: "—", category: "Clientes", href: "/docs/comandos#perfil" },
   { name: "carteira", description: "Sua carteira ShopEasy (exige login)", permission: "—", plan: "—", category: "Pagamentos", href: "/docs/pagamentos#carteira-shopeasy" },
 ];
+
+export type GatewayMethod = "PIX" | "Cartão" | "Cripto" | "Saldo";
+
+export interface GatewayInfo {
+  name: string;
+  method: GatewayMethod;
+  kind: "Manual" | "Automático" | "Carteira" | "Instantâneo";
+  /** Taxa informada no menu do bot (cobrada pelo gateway, nunca pelo ShopEasy). */
+  fee: string;
+  /** Percentual usado na calculadora; null quando não dá para estimar. */
+  feePercent: number | null;
+  minPlan: PlanId;
+  /** Só funciona no bot exclusivo (plano Completo). */
+  exclusive?: boolean;
+  note: string;
+}
+
+/** Mantenha em sincronia com a tabela de content/docs/bot/pagamentos.mdx. */
+export const GATEWAYS: GatewayInfo[] = [
+  { name: "PIX Manual", method: "PIX", kind: "Manual", fee: "Sem taxa", feePercent: 0, minPlan: "basic", note: "Você informa a chave e confirma o pagamento pelo comprovante." },
+  { name: "Bravex Pay", method: "PIX", kind: "Automático", fee: "R$ 0,50 + 1,50%", feePercent: 1.5, minPlan: "basic", note: "PIX automático já no plano grátis, com aprovação na hora." },
+  { name: "Carteira ShopEasy", method: "PIX", kind: "Carteira", fee: "Veja a documentação", feePercent: null, minPlan: "basic", note: "Recebe dentro do ShopEasy e saca quando quiser. Mínimo de R$ 1,00." },
+  { name: "Mercado Pago", method: "PIX", kind: "Automático", fee: "0,99%", feePercent: 0.99, minPlan: "professional", note: "Conecte sua conta em um clique e receba direto no Mercado Pago." },
+  { name: "EFI Pay", method: "PIX", kind: "Automático", fee: "0,99%", feePercent: 0.99, minPlan: "professional", note: "PIX com confirmação automática pela API da Efí." },
+  { name: "PagSeguro", method: "PIX", kind: "Automático", fee: "1,09%", feePercent: 1.09, minPlan: "complete", exclusive: true, note: "Disponível no bot exclusivo do plano Completo." },
+  { name: "Asaas", method: "PIX", kind: "Automático", fee: "1,99%", feePercent: 1.99, minPlan: "complete", exclusive: true, note: "Disponível no bot exclusivo do plano Completo." },
+  { name: "Stripe", method: "Cartão", kind: "Automático", fee: "3,49%", feePercent: 3.49, minPlan: "complete", exclusive: true, note: "Cartão de crédito e débito com checkout da Stripe." },
+  { name: "NowPayments", method: "Cripto", kind: "Automático", fee: "0,5%", feePercent: 0.5, minPlan: "complete", exclusive: true, note: "Receba pagamentos em criptomoedas." },
+  { name: "Saldo da loja", method: "Saldo", kind: "Instantâneo", fee: "—", feePercent: 0, minPlan: "professional", note: "O cliente paga com o saldo que já tem na sua loja (/saldo)." },
+];

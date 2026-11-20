@@ -4,12 +4,31 @@ import { cn } from "@/lib/cn"
 import { JetBrains_Mono, Poppins } from "next/font/google"
 import Image from "next/image"
 import Link from "next/link"
-import { FiFileText, FiPackage, FiTag, FiShield, FiSettings, FiZap, FiPercent, FiUsers, FiTrendingUp } from "react-icons/fi"
+import type { ReactNode } from "react"
+import {
+  FiCheck,
+  FiFileText,
+  FiGlobe,
+  FiLayout,
+  FiPercent,
+  FiSettings,
+  FiBell,
+  FiShield,
+  FiTrendingUp,
+  FiUsers,
+  FiZap,
+} from "react-icons/fi"
 import AnimatedShinyText from "@/components/ui/animaty-text"
 import { FaPlus } from "react-icons/fa"
-import { FaPix, FaCreditCard, FaCcStripe, FaBitcoin, FaWallet, FaAndroid, FaDiscord, FaArrowRight } from "react-icons/fa6"
+import { FaCreditCard, FaDiscord, FaArrowRight, FaRobot } from "react-icons/fa6"
 import { Accordion, Accordions } from "fumadocs-ui/components/accordion"
 import type { Metadata } from "next"
+import { FeatureExplorer } from "@/components/home/feature-explorer"
+import { PaymentExplorer } from "@/components/home/payment-explorer"
+import { SavingsCalculator } from "@/components/home/savings-calculator"
+import { StoreShowcase } from "@/components/home/store-showcase"
+import { getShowcase } from "@/lib/showcase"
+import { PLANS } from "@/lib/shopeasy-data"
 
 export const metadata: Metadata = {
   title: "ShopEasy - Bot de Vendas Gratuito para Discord",
@@ -25,6 +44,9 @@ export const metadata: Metadata = {
   },
 }
 
+// A vitrine de lojas vem da API do marketplace; a página é refeita a cada 10 minutos.
+export const revalidate = 600
+
 const poppins = Poppins({ subsets: ["latin"], weight: "500" })
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" })
 
@@ -32,61 +54,16 @@ const stats = [
   { icon: <FiUsers className="w-5 h-5" />, value: "+5.000", label: "Lojas ativas no Discord" },
   { icon: <FiTrendingUp className="w-5 h-5" />, value: "+500K", label: "Vendas processadas" },
   { icon: <FiPercent className="w-5 h-5" />, value: "0%", label: "Taxa de comissão" },
-  { icon: <FaCreditCard className="w-5 h-5" />, value: "8+", label: "Formas de pagamento" },
+  { icon: <FaCreditCard className="w-5 h-5" />, value: "10", label: "Formas de receber" },
 ]
 
-const features = [
-  {
-    icon: <FiPackage className="w-5 h-5" />,
-    title: "Catálogo completo",
-    description: "Produtos, variações e controle de estoque automático direto no Discord.",
-  },
-  {
-    icon: <FaCreditCard className="w-5 h-5" />,
-    title: "Pagamentos integrados",
-    description: "PIX, cartão, criptomoedas e carteira interna em um só lugar.",
-  },
-  {
-    icon: <FiTag className="w-5 h-5" />,
-    title: "Cupons e promoções",
-    description: "Crie descontos personalizados para impulsionar suas vendas.",
-  },
-  {
-    icon: <FiSettings className="w-5 h-5" />,
-    title: "Personalização total",
-    description: "Embeds, cores, banners e mensagens com a cara da sua loja.",
-  },
-  {
-    icon: <FiShield className="w-5 h-5" />,
-    title: "Segurança integrada",
-    description: "Proteção contra fraudes e automação de entregas confiável.",
-  },
-  {
-    icon: <FiPercent className="w-5 h-5" />,
-    title: "0% de comissão",
-    description: "Fique com 100% do valor das suas vendas, sem taxas escondidas.",
-  },
-  {
-    icon: <FaAndroid className="w-5 h-5" />,
-    title: "App Android",
-    description: "Acompanhe vendas e gerencie sua loja direto do celular.",
-  },
-  {
-    icon: <FiZap className="w-5 h-5" />,
-    title: "Setup em minutos",
-    description: "Configure sua loja com poucos comandos e comece a vender hoje.",
-  },
-]
-
-const paymentMethods = [
-  { icon: <FaPix className="w-4 h-4" />, label: "PIX" },
-  { icon: <FaCreditCard className="w-4 h-4" />, label: "Mercado Pago" },
-  { icon: <FaCreditCard className="w-4 h-4" />, label: "PagSeguro" },
-  { icon: <FaCreditCard className="w-4 h-4" />, label: "Asaas" },
-  { icon: <FaCreditCard className="w-4 h-4" />, label: "EFI Bank" },
-  { icon: <FaCcStripe className="w-4 h-4" />, label: "Stripe" },
-  { icon: <FaBitcoin className="w-4 h-4" />, label: "Criptomoedas" },
-  { icon: <FaWallet className="w-4 h-4" />, label: "Carteira interna" },
+const extras: { icon: ReactNode; title: string; description: string; href: string }[] = [
+  { icon: <FiLayout />, title: "Dashboard web", description: "Gerencie produtos, vendas e configurações pelo navegador.", href: "/docs" },
+  { icon: <FiBell />, title: "Avisos de cada venda", description: "Canal privado de notificações e log de cada venda para a equipe.", href: "/docs/configs/channels" },
+  { icon: <FaRobot />, title: "Bot exclusivo", description: "Seu próprio bot, com nome, avatar e status da sua marca.", href: "/bot-exclusivo" },
+  { icon: <FiGlobe />, title: "Marketplace", description: "Seus produtos em uma vitrine pública fora do Discord.", href: "#quem-vende" },
+  { icon: <FiShield />, title: "Permissões da equipe", description: "Defina o que cada cargo da staff pode fazer na loja.", href: "/docs/configs/perms" },
+  { icon: <FiSettings />, title: "Personalização", description: "Cor da loja, card de produto e card de ticket com a sua cara.", href: "/docs/configs/customization" },
 ]
 
 const steps = [
@@ -95,18 +72,21 @@ const steps = [
     icon: <FaDiscord className="w-5 h-5" />,
     title: "Adicione o bot",
     description: "Convide o ShopEasy para o seu servidor com apenas um clique.",
+    detail: "Precisa ser administrador do servidor.",
   },
   {
     number: "02",
     icon: <FiSettings className="w-5 h-5" />,
     title: "Configure sua loja",
-    description: "Defina produtos, preços, formas de pagamento e a identidade da sua loja.",
+    description: "Use /configuracoes e /pagamento para definir canais, carrinho e como você recebe.",
+    detail: "Ou deixe a IA criar os canais para você.",
   },
   {
     number: "03",
     icon: <FiZap className="w-5 h-5" />,
-    title: "Comece a vender",
-    description: "Compartilhe o catálogo e receba pedidos automaticamente, sem complicação.",
+    title: "Publique e venda",
+    description: "Crie o produto com /produto criar, publique no canal e receba os pedidos sozinho.",
+    detail: "Entrega automática 24 horas por dia.",
   },
 ]
 
@@ -117,33 +97,56 @@ const faqs = [
   },
   {
     question: "O ShopEasy cobra comissão sobre as vendas?",
-    answer: "Não. O plano Básico é 100% gratuito e nenhum plano cobra comissão sobre o que você vende — o valor é todo seu.",
+    answer: "Não. O plano Básico é 100% gratuito e nenhum plano cobra comissão sobre o que você vende. Só o gateway de pagamento que você conectar cobra a taxa dele, e o dinheiro cai direto na sua conta.",
   },
   {
     question: "Quais formas de pagamento meus clientes podem usar?",
-    answer: "PIX, cartão de crédito/débito, criptomoedas e carteira interna, através de gateways como Mercado Pago, PagSeguro, Asaas, EFI Bank, Stripe e NowPayments.",
+    answer: "PIX (PIX Manual, Bravex Pay, Carteira ShopEasy, Mercado Pago, EFI Pay, PagSeguro e Asaas), cartão pela Stripe, criptomoedas pela NowPayments e saldo da loja. Cada gateway tem um plano mínimo.",
   },
   {
     question: "Preciso saber programar para configurar minha loja?",
-    answer: "Não. Produtos, preços, cupons, estoque e pagamentos são configurados por comandos simples direto no Discord.",
+    answer: "Não. Produtos, preços, cupons, estoque e pagamentos são configurados por comandos e menus direto no Discord, ou pela dashboard web.",
   },
   {
     question: "Posso personalizar a aparência da minha loja?",
-    answer: "Sim! Você pode personalizar embeds, cores, banners e mensagens. Em planos superiores, também é possível ter um bot 100% exclusivo com a identidade da sua marca.",
+    answer: "Sim! A partir do Essencial você personaliza cor, card de produto e card de ticket, além do nome e avatar do bot no servidor. No Completo, você tem um bot 100% exclusivo com a identidade da sua marca.",
+  },
+  {
+    question: "O que é o marketplace do ShopEasy?",
+    answer: "É uma vitrine pública na web com produtos das lojas ShopEasy. O visitante encontra o produto e entra no seu servidor para comprar. Lojas do plano Completo podem publicar.",
+  },
+  {
+    question: "Como meu cliente recebe o produto?",
+    answer: "Com entrega automática, o bot envia o item (chave, conta, link ou arquivo) assim que o pagamento é aprovado, no privado ou no carrinho. Também dá para entregar manualmente produtos personalizados.",
   },
 ]
 
-export default function HomePage() {
+function SectionTitle({ eyebrow, title, description }: { eyebrow: string; title: string; description: string }) {
   return (
-    <main className="relative flex flex-1 flex-col z-10 items-center text-center gap-24 px-4 pb-24">
+    <div className="text-center mb-12">
+      <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}>
+        {eyebrow}
+      </span>
+      <h2 className={`${poppins.className} mt-2 text-2xl lg:text-4xl text-neutral-800 dark:text-neutral-100`}>{title}</h2>
+      <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-500 max-w-xl mx-auto">{description}</p>
+    </div>
+  )
+}
+
+export default async function HomePage() {
+  const showcase = await getShowcase()
+  const heroStores = showcase.stores.filter((s) => s.iconUrl).slice(0, 5)
+
+  return (
+    <main className="relative flex flex-1 flex-col z-10 items-center text-center gap-28 px-4 pb-24">
       {/* HERO */}
-      <section className="relative flex flex-col items-center justify-center text-center gap-16 min-h-[80vh] w-full">
+      <section className="relative flex flex-col items-center justify-center text-center gap-14 min-h-[80vh] w-full">
         <FlareDecoration />
 
-        <div className="flex flex-col md:flex-row justify-center items-center gap-4 motion-preset-expand motion-delay-[100ms]">
+        <div className="flex flex-col md:flex-row justify-center items-center gap-4">
           <div className="relative">
             <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-xl"></div>
-            <Image src={"/shopeasy.svg"} alt="logo" width={124} height={124} className="relative z-10" />
+            <Image src={"/shopeasy.svg"} alt="logo" width={124} height={124} className="relative z-10" priority />
           </div>
           <div className="flex flex-col items-center md:items-start gap-3">
             <h1
@@ -181,7 +184,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="max-w-4xl motion-preset-expand motion-delay-[200ms]">
+        <div className="max-w-4xl">
           <p className="text-lg lg:text-2xl font-light text-neutral-600 dark:text-neutral-300 leading-relaxed">
             Automatize suas vendas no Discord com o{" "}
             <span className="font-bold bg-gradient-to-r from-emerald-400 to-emerald-600 bg-clip-text text-transparent">
@@ -189,12 +192,12 @@ export default function HomePage() {
             </span>
             <br />
             <span className="text-base lg:text-xl text-neutral-500 dark:text-neutral-400">
-              A solução completa para gerenciar sua loja no Discord. Configure em minutos, venda em segundos.
+              Produtos, carrinho, PIX e entrega automática em um bot gratuito e sem comissão. Configure em minutos, venda em segundos.
             </span>
           </p>
         </div>
 
-        <div className="flex flex-col w-fit motion-preset-expand motion-delay-[300ms]">
+        <div className="flex flex-col items-center gap-8">
           <div className="flex flex-col lg:flex-row gap-6 items-center lg:items-start">
             <Link
               href="/invite"
@@ -204,14 +207,7 @@ export default function HomePage() {
               <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.3),rgba(255,255,255,0))] group-hover:translate-x-full duration-500" />
               <FaPlus className="w-4 h-4" />
               Adicionar ao Discord
-              <svg
-                className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-1"
-                fill="none"
-                viewBox="0 0 24 24"
-                stroke="currentColor"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-              </svg>
+              <FaArrowRight className="w-3.5 h-3.5 flex-shrink-0 transition-transform group-hover:translate-x-1" />
             </Link>
 
             <div
@@ -221,27 +217,45 @@ export default function HomePage() {
                 <Link href="/docs" className="flex items-center gap-3">
                   <FiFileText className="w-5 h-5 opacity-90" />
                   Documentação
-                  <svg
-                    className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-1"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
+                  <FaArrowRight className="w-3.5 h-3.5 flex-shrink-0 transition-transform group-hover:translate-x-1" />
                 </Link>
               </AnimatedShinyText>
             </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs text-neutral-500 dark:text-neutral-400">
+            {heroStores.length > 0 && (
+              <a href="#quem-vende" className="flex items-center gap-2 hover:text-emerald-500">
+                <span className="flex -space-x-2">
+                  {heroStores.map((s) => (
+                    <Image
+                      key={s.guildId}
+                      src={s.iconUrl!}
+                      alt=""
+                      width={28}
+                      height={28}
+                      className="size-7 rounded-full border-2 border-white object-cover dark:border-neutral-950"
+                    />
+                  ))}
+                </span>
+                Lojas reais vendendo agora
+              </a>
+            )}
+            {["Grátis para começar", "Sem comissão", "Sem cartão de crédito"].map((t) => (
+              <span key={t} className="flex items-center gap-1.5">
+                <FiCheck className="size-3.5 text-emerald-500" /> {t}
+              </span>
+            ))}
           </div>
         </div>
       </section>
 
       {/* STATS */}
-      <section className="w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 motion-preset-expand motion-delay-[100ms]">
+      <section className="w-full max-w-5xl grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="flex flex-col items-center gap-2 p-6 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/20 hover:bg-emerald-500/5"
+            className="flex flex-col items-center gap-2 p-6 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/20 hover:bg-emerald-500/5"
           >
             <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-1">
               {stat.icon}
@@ -251,131 +265,136 @@ export default function HomePage() {
             >
               {stat.value}
             </span>
-            <span className="text-xs lg:text-sm text-neutral-500 dark:text-neutral-400 text-center">
-              {stat.label}
-            </span>
+            <span className="text-xs lg:text-sm text-neutral-500 dark:text-neutral-400 text-center">{stat.label}</span>
           </div>
         ))}
       </section>
 
-      {/* FEATURES */}
-      <section className="w-full max-w-6xl motion-preset-expand motion-delay-[100ms]">
-        <div className="text-center mb-12">
-          <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}>
-            Recursos
-          </span>
-          <h2 className={`${poppins.className} mt-2 text-2xl lg:text-4xl text-neutral-800 dark:text-neutral-100`}>
-            Tudo que sua loja precisa
-          </h2>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-500">
-            Um bot completo para gerenciar sua loja do início ao fim, sem sair do Discord
-          </p>
-        </div>
+      {/* QUEM VENDE */}
+      <section id="quem-vende" className="w-full max-w-6xl scroll-mt-24">
+        <SectionTitle
+          eyebrow="Quem vende com ShopEasy"
+          title="Lojas reais, vendendo todos os dias"
+          description="Servidores de todos os tamanhos usam o ShopEasy para vender produtos digitais. Clique em uma loja para ver a vitrine dela."
+        />
+        <StoreShowcase data={showcase} />
+      </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature) => (
-            <div
-              key={feature.title}
-              className="group flex flex-col gap-4 p-6 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/20 hover:bg-emerald-500/5 text-left"
+      {/* FEATURES */}
+      <section className="w-full max-w-6xl">
+        <SectionTitle
+          eyebrow="Recursos"
+          title="Veja o bot funcionando"
+          description="Passe o mouse ou toque em um recurso para ver como ele aparece no seu servidor."
+        />
+        <FeatureExplorer />
+
+        <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {extras.map((e) => (
+            <Link
+              key={e.title}
+              href={e.href}
+              className="group flex items-start gap-4 p-5 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 text-left transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald-500/20 hover:bg-emerald-500/5"
             >
-              <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 transition-all duration-300 group-hover:bg-emerald-500/20">
-                {feature.icon}
-              </div>
-              <div>
-                <h3 className={`${poppins.className} text-sm font-semibold mb-1 text-neutral-800 dark:text-neutral-100`}>
-                  {feature.title}
-                </h3>
-                <p className={`${poppins.className} text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed`}>
-                  {feature.description}
-                </p>
-              </div>
-            </div>
+              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-emerald-500/20 bg-emerald-500/10 text-emerald-400 transition-colors group-hover:bg-emerald-500/20">
+                {e.icon}
+              </span>
+              <span>
+                <span className={`${poppins.className} block text-sm font-semibold text-neutral-800 dark:text-neutral-100`}>{e.title}</span>
+                <span className="text-xs leading-relaxed text-neutral-500 dark:text-neutral-400">{e.description}</span>
+              </span>
+            </Link>
           ))}
         </div>
       </section>
 
       {/* PAYMENT METHODS */}
-      <section className="w-full max-w-5xl motion-preset-expand motion-delay-[100ms]">
-        <div className="text-center mb-12">
-          <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}>
-            Pagamentos
-          </span>
-          <h2 className={`${poppins.className} mt-2 text-2xl lg:text-4xl text-neutral-800 dark:text-neutral-100`}>
-            Aceite pagamentos de várias formas
-          </h2>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-500">
-            Conecte os principais meios de pagamento do Brasil e do mundo em poucos cliques
-          </p>
-        </div>
+      <section className="w-full max-w-5xl">
+        <SectionTitle
+          eyebrow="Pagamentos"
+          title="Receba do jeito que preferir"
+          description="PIX, cartão, cripto e saldo da loja. Toque em um gateway para ver a taxa e o plano necessário."
+        />
+        <PaymentExplorer />
+      </section>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {paymentMethods.map((method) => (
-            <div
-              key={method.label}
-              className="flex items-center gap-3 px-5 py-4 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/20 hover:bg-emerald-500/5"
-            >
-              <div className="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 flex-shrink-0">
-                {method.icon}
-              </div>
-              <span className={`${poppins.className} text-sm text-neutral-700 dark:text-neutral-200`}>
-                {method.label}
-              </span>
-            </div>
-          ))}
-        </div>
+      {/* CALCULADORA */}
+      <section className="w-full max-w-5xl">
+        <SectionTitle
+          eyebrow="0% de comissão"
+          title="Quanto fica no seu bolso"
+          description="Compare o ShopEasy com plataformas que cobram uma porcentagem de cada venda."
+        />
+        <SavingsCalculator />
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="w-full max-w-5xl motion-preset-expand motion-delay-[100ms]">
-        <div className="text-center mb-12">
-          <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}>
-            Como funciona
-          </span>
-          <h2 className={`${poppins.className} mt-2 text-2xl lg:text-4xl text-neutral-800 dark:text-neutral-100`}>
-            Comece a vender em 3 passos
-          </h2>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-500">
-            Do convite ao primeiro pedido em poucos minutos
-          </p>
-        </div>
+      <section className="w-full max-w-5xl">
+        <SectionTitle eyebrow="Como funciona" title="Comece a vender em 3 passos" description="Do convite ao primeiro pedido em poucos minutos" />
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="relative grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="pointer-events-none absolute left-[16%] right-[16%] top-[3.25rem] hidden h-px bg-gradient-to-r from-emerald-500/0 via-emerald-500/40 to-emerald-500/0 md:block" />
           {steps.map((step) => (
             <div
               key={step.number}
-              className="relative flex flex-col gap-4 p-8 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm text-left overflow-hidden"
+              className="group relative flex flex-col gap-4 p-8 rounded-2xl border border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 backdrop-blur-sm text-left overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-emerald-500/25"
             >
-              <span className={`${jetbrains.className} absolute top-4 right-6 text-5xl font-bold text-emerald-500/10`}>
+              <span className={`${jetbrains.className} absolute top-4 right-6 text-5xl font-bold text-emerald-500/10 transition-colors group-hover:text-emerald-500/20`}>
                 {step.number}
               </span>
               <div className="relative z-10 w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
                 {step.icon}
               </div>
-              <h3 className={`${poppins.className} relative z-10 text-lg font-semibold text-neutral-800 dark:text-neutral-100`}>
-                {step.title}
-              </h3>
-              <p className="relative z-10 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">
-                {step.description}
+              <h3 className={`${poppins.className} relative z-10 text-lg font-semibold text-neutral-800 dark:text-neutral-100`}>{step.title}</h3>
+              <p className="relative z-10 text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed">{step.description}</p>
+              <p className="relative z-10 flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400">
+                <FiCheck className="size-3.5" /> {step.detail}
               </p>
             </div>
           ))}
         </div>
+        <Link href="/docs/primeiros-passos" className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-emerald-600 hover:underline dark:text-emerald-400">
+          Guia de primeiros passos <FaArrowRight className="size-3" />
+        </Link>
+      </section>
+
+      {/* PLANOS */}
+      <section className="w-full max-w-5xl">
+        <SectionTitle eyebrow="Planos" title="Comece grátis, cresça quando quiser" description="Nenhum plano cobra comissão. Você paga só pelos recursos extras." />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          {PLANS.map((plan) => {
+            const popular = plan.id === "professional"
+            return (
+              <Link
+                key={plan.id}
+                href="/plans"
+                className={cn(
+                  "group relative flex flex-col gap-2 rounded-2xl border p-5 text-left transition-all duration-300 hover:-translate-y-1",
+                  popular
+                    ? "border-emerald-500/40 bg-emerald-500/[0.07] shadow-lg shadow-emerald-500/10"
+                    : "border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20 hover:border-emerald-500/20",
+                )}
+              >
+                {popular && (
+                  <span className="absolute -top-2.5 left-4 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                    Mais escolhido
+                  </span>
+                )}
+                <span className="text-sm font-semibold text-neutral-800 dark:text-neutral-100">{plan.name}</span>
+                <span className={`${jetbrains.className} text-xl font-bold text-neutral-900 dark:text-white`}>{plan.price}</span>
+                <span className="text-xs text-neutral-500 dark:text-neutral-400">{plan.tagline}</span>
+                <span className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-emerald-600 opacity-80 transition-opacity group-hover:opacity-100 dark:text-emerald-400">
+                  Ver detalhes <FaArrowRight className="size-2.5" />
+                </span>
+              </Link>
+            )
+          })}
+        </div>
       </section>
 
       {/* FAQ */}
-      <section className="w-full max-w-3xl motion-preset-expand motion-delay-[100ms]">
-        <div className="text-center mb-12">
-          <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}>
-            Dúvidas
-          </span>
-          <h2 className={`${poppins.className} mt-2 text-2xl lg:text-4xl text-neutral-800 dark:text-neutral-100`}>
-            Perguntas frequentes
-          </h2>
-          <p className="mt-2 text-sm text-neutral-500 dark:text-neutral-500">
-            Tudo o que você precisa saber antes de começar
-          </p>
-        </div>
-
+      <section className="w-full max-w-3xl">
+        <SectionTitle eyebrow="Dúvidas" title="Perguntas frequentes" description="Tudo o que você precisa saber antes de começar" />
         <Accordions type="single" className="text-left">
           {faqs.map((faq) => (
             <Accordion key={faq.question} title={faq.question} id={faq.question}>
@@ -386,7 +405,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA */}
-      <section className="w-full max-w-2xl motion-preset-expand motion-delay-[100ms]">
+      <section className="w-full max-w-2xl">
         <div className="relative flex flex-col items-center text-center gap-6 p-10 rounded-3xl border border-emerald-500/30 bg-emerald-500/10 shadow-2xl shadow-emerald-500/10 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(16,185,129,0.08),transparent_70%)]" />
 
@@ -395,8 +414,7 @@ export default function HomePage() {
               Pronto para vender no Discord?
             </h3>
             <p className={`${poppins.className} text-sm text-neutral-500 dark:text-neutral-400 leading-relaxed max-w-md`}>
-              Adicione o ShopEasy ao seu servidor agora mesmo e comece a vender de forma gratuita,
-              sem taxas e sem complicação.
+              Adicione o ShopEasy ao seu servidor agora mesmo e comece a vender de forma gratuita, sem taxas e sem complicação.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center gap-4 mt-2">
