@@ -1,0 +1,13 @@
+{
+  "title": "Dashboard",
+  "description": "O painel da loja no navegador e no celular",
+  "icon": "BiDesktop",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "loja",
+    "configuracoes",
+    "conta",
+    "app"
+  ]
+}

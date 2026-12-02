@@ -1,0 +1,75 @@
+---
+title: Loja
+icon: BiStore
+description: Visão geral, vendas, produtos, estoque, catálogos, imagens, cupons e marketplace pela dashboard
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Visão geral
+
+O resumo da loja: faturamento, número de vendas, ticket médio, produtos vendidos e pedidos aguardando pagamento, nos últimos 7, 30 ou 90 dias, com a comparação com o período anterior. Também mostra as últimas vendas, os produtos mais vendidos, as notificações e atalhos.
+
+Enquanto a loja não estiver pronta, o quadro **Configure sua loja** mostra o que falta: primeiro produto, forma de pagamento, canais, alertas de venda e primeira venda.
+
+![Visão geral](/images/dashboard/visao-geral.png)
+
+## Notificações
+
+Vendas, avisos do plano e do bot exclusivo, num lugar só. O sino no topo mostra as não lidas e se atualiza sozinho. Para receber um aviso no celular ou no computador a cada venda, veja [App e alertas](/docs/dashboard/app).
+
+![Notificações](/images/dashboard/notificacoes.png)
+
+## Vendas
+
+Tudo o que foi vendido: quem comprou, o quê, quanto pagou, por qual meio e se já foi entregue.
+
+- **Filtros:** período (hoje, 7, 30 ou 90 dias, ou tudo) e situação (pagas, reembolsadas, aguardando entrega).
+- **Exportar CSV:** baixa as vendas do filtro atual numa planilha.
+- **Detalhe da venda:** cliente, ID no Discord, meio de pagamento, total pago, custo, lucro e o que foi entregue. Se uma entrega falhou, a venda avisa no topo.
+
+![Vendas](/images/dashboard/vendas.png)
+
+## Produtos
+
+A lista de produtos com busca e filtro por status (ativos, desativados, bloqueados). Clique em **Adicionar produto** para criar um novo: referência, título, preço e descrição.
+
+![Produtos](/images/dashboard/produtos.png)
+
+Ao abrir um produto, as configurações ficam em abas:
+
+| Aba | O que você configura |
+| --- | --- |
+| **Geral** | Disponível para venda, título e descrição |
+| **Preço** | Preço de venda, custo por unidade e se aceita cupons |
+| **Visual** | Cor da borda, miniatura e imagens |
+| **Estoque e entrega** | Tipo de entrega, estoque, texto entregue e aviso de estoque baixo |
+| **Regras de compra** | Mínimo e máximo por compra |
+| **Catálogos** | Em quais catálogos o produto aparece |
+
+Ao lado, uma **prévia** mostra como o card fica no Discord, e o resumo mostra em quantas mensagens o produto está publicado.
+
+![Editar produto](/images/dashboard/produto-editar.png)
+
+<Callout type="info">
+  Se duas pessoas editarem o mesmo produto ao mesmo tempo, a dashboard avisa em vez de sobrescrever: carregue a versão atual e salve de novo.
+</Callout>
+
+Para entender cada tipo de entrega e o estoque, veja [Estoque](/docs/products/stock).
+
+## Catálogos
+
+Agrupam produtos num só menu de compra. Crie pela referência, escolha os produtos, a descrição e as imagens. Para publicar num canal, use [`/catalogo definir`](/docs/products/catalogos) no Discord. Depois disso, as mudanças feitas aqui aparecem sozinhas na mensagem publicada.
+
+Disponível a partir do plano **Essencial**.
+
+## Imagens
+
+A galeria da loja: envie uma imagem uma vez e use nos produtos, catálogos e na personalização, aqui ou no bot. É a mesma galeria do [`/galeria`](/docs/products/galeria).
+
+## Cupons
+
+Códigos de desconto que o cliente aplica no carrinho. Cada cupom tem desconto (%), limite de usos, compra mínima e máxima, e pode valer só para quem tem um cargo ou só para um produto. Veja [Cupons](/docs/cupons).
+
+## Marketplace
+
+Mostre seus produtos no marketplace público do ShopEasy e monte a página da sua loja lá. Cada produto passa pela análise da equipe antes de ir ao ar. Disponível no plano **Completo**.

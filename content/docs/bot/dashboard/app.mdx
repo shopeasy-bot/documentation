@@ -1,0 +1,64 @@
+---
+title: App e alertas
+icon: BiMobile
+description: Instale a dashboard como app no celular e receba um alerta a cada venda
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+A dashboard funciona no navegador do celular e também pode ser **instalada como app**: ganha um ícone na tela inicial, abre direto na sua loja, sem a barra do navegador, e recebe os alertas de venda.
+
+<div className="mx-auto max-w-xs">
+
+![Dashboard no celular](/images/dashboard/celular.png)
+
+</div>
+
+## Instalar o app
+
+<Tabs items={["Android", "iPhone", "Computador"]}>
+  <Tab value="Android">
+    Abra [dash.shopeasy.site](https://dash.shopeasy.site) no **Chrome** e toque em **Instalar app** no menu do seu perfil (ou em **Preferências › App no celular**). Se o botão não aparecer, use o menu **⋮ › Instalar app** do Chrome.
+  </Tab>
+  <Tab value="iPhone">
+    <Steps>
+      <Step>Abra [dash.shopeasy.site](https://dash.shopeasy.site) no **Safari**.</Step>
+      <Step>Toque em **Compartilhar** na barra do Safari.</Step>
+      <Step>Escolha **Adicionar à Tela de Início** e confirme.</Step>
+      <Step>Abra o ShopEasy pelo ícone novo e entre.</Step>
+    </Steps>
+  </Tab>
+  <Tab value="Computador">
+    No **Chrome** ou no **Edge**, clique em **Instalar app** no menu do seu perfil ou no ícone de instalar na barra de endereço.
+  </Tab>
+</Tabs>
+
+## Alertas de venda
+
+Receba um aviso no celular ou no computador a cada venda aprovada, mesmo com a dashboard fechada.
+
+<Steps>
+  <Step>
+    ### Abra as notificações do servidor
+
+    No menu lateral, clique em **Notificações** (ou em **Ligue os alertas de venda**, na Visão geral). Os alertas ficam no fim da página.
+  </Step>
+  <Step>
+    ### Ative neste aparelho
+
+    Ative os alertas, permita as notificações quando o navegador pedir e escolha o que receber. Repita em cada aparelho em que quiser receber.
+  </Step>
+</Steps>
+
+<Callout type="warn">
+  **No iPhone**, os alertas só funcionam com a dashboard **instalada na Tela de Início** (iOS 16.4 ou mais novo). Pelo Safari normal, o iPhone não entrega alertas de sites.
+</Callout>
+
+<Callout type="info">
+  O login do Discord abre fora do app. Se, no iPhone, você voltar para o app sem estar conectado, entre pelo e-mail: digite seu e-mail na tela de login e toque em **Enviar código**. O código chega no seu e-mail e o login acontece dentro do app.
+</Callout>
+
+<Callout type="info">
+  Prefere e-mail? Em **Configurações › Avisos de venda** você define um e-mail que recebe um aviso a cada venda aprovada, e como cada venda é anunciada no canal público do servidor.
+</Callout>

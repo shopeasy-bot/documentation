@@ -1,0 +1,76 @@
+---
+title: Conhecendo a dashboard
+icon: BiDesktop
+description: Gerencie a loja pelo navegador ou pelo celular, sem abrir o Discord
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+A **dashboard** é o painel da sua loja no navegador, em [dash.shopeasy.site](https://dash.shopeasy.site). Tudo o que você faz no bot pelo Discord também dá para fazer por lá: vendas, produtos, estoque, cupons, pagamentos, canais, personalização e assinatura.
+
+![Visão geral da loja na dashboard](/images/dashboard/visao-geral.png)
+
+## Entrar
+
+<Steps>
+  <Step>
+    ### Abra o site
+
+    Acesse [dash.shopeasy.site](https://dash.shopeasy.site) no computador ou no celular.
+  </Step>
+  <Step>
+    ### Entre com o Discord
+
+    Clique em **Entrar com Discord** e autorize. O ShopEasy só pede para ver seu perfil e a lista dos seus servidores. Não existe senha.
+  </Step>
+  <Step>
+    ### Escolha o servidor
+
+    Aparecem os servidores em que você é dono, administrador ou faz parte da equipe da loja. Clique em **Abrir painel**.
+  </Step>
+</Steps>
+
+![Tela de login da dashboard](/images/dashboard/login.png)
+
+<Callout type="info">
+  **Entrar com e-mail:** depois do primeiro acesso pelo Discord, você também pode entrar com um código enviado ao seu e-mail. É útil no celular, quando o login do Discord não abre direito. O e-mail usado é o da sua conta do Discord, ou o que você definir em **Preferências**.
+</Callout>
+
+## Seus servidores
+
+A primeira tela lista as suas lojas, com o plano de cada uma e avisos como **Vence em 3 dias** ou **Bot fora do servidor**. Use **Buscar servidor** quando tiver muitas lojas e **Adicionar a um servidor** para convidar o bot para um servidor novo.
+
+![Lista de servidores](/images/dashboard/servidores.png)
+
+<Callout type="info">
+  Acabou de ganhar permissão num servidor e ele não apareceu? A lista atualiza em até 2 minutos.
+</Callout>
+
+## O que muda no Discord
+
+A dashboard e o bot usam os **mesmos dados**. O que você salva no site vale no Discord:
+
+- **Na hora:** preço, estoque, status do produto, cupons, pagamentos, canais, horários e as demais configurações.
+- **Mensagens já publicadas** (produtos, catálogos e painel de ticket): o bot atualiza sozinho em poucos segundos depois que você salva.
+- **Publicar num canal novo** continua sendo pelo Discord, com [`/produto enviar`](/docs/products) e [`/catalogo definir`](/docs/products/catalogos).
+
+## O menu lateral
+
+| Grupo | Telas |
+| --- | --- |
+| **Geral** | Visão geral e Notificações |
+| **Loja** | Vendas, Produtos, Catálogos, Imagens, Cupons e Marketplace. Veja [Loja](/docs/dashboard/loja) |
+| **Configuração** | Configurações, Pagamentos, Canais, Automações, Personalização e Bot exclusivo. Veja [Configuração](/docs/dashboard/configuracoes) |
+| **Conta** | Assinatura e Equipe e permissões |
+
+No menu do seu perfil (canto inferior esquerdo) ficam as telas que são suas, não do servidor: compras, carteira, chamados e preferências. Veja [Sua conta](/docs/dashboard/conta).
+
+## Quem vê o quê
+
+- **Dono e administradores** do servidor no Discord veem tudo.
+- **Pessoas da equipe** veem só as áreas liberadas em **Equipe e permissões**. As demais somem do menu.
+- **Recursos de plano** aparecem com um **cadeado** quando o plano do servidor não cobre. A tela explica qual plano libera o recurso. Veja [Planos](/docs/plans).
+
+<Callout type="warn">
+  Plano vencido: a dashboard continua aberta, mas os recursos pagos ficam bloqueados até a renovação, como no bot.
+</Callout>

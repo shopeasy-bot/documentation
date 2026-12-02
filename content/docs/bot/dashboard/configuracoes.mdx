@@ -1,0 +1,74 @@
+---
+title: Configuração
+icon: BiSlider
+description: Configurações, pagamentos, canais, automações, personalização, bot exclusivo, assinatura e equipe pela dashboard
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Configurações
+
+Três abas:
+
+- **Carrinho:** regras dos carrinhos de compra. Veja [Compras](/docs/configs/purchase).
+- **Horários:** quando a loja aceita pedidos. Fora do horário, ninguém abre carrinho.
+- **Avisos de venda:** um e-mail que recebe um aviso a cada venda aprovada e como cada venda é anunciada no canal público de vendas (sem dados do comprador). Os alertas no celular ficam em **Notificações**: veja [App e alertas](/docs/dashboard/app).
+
+![Configurações](/images/dashboard/configuracoes.png)
+
+## Pagamentos
+
+Escolha como seus clientes pagam: **PIX**, **Cartão**, **Cripto** e **Saldo**. Cada forma de pagamento usa um gateway por vez: o que você conectar por último é o que aparece no checkout.
+
+- **Recebendo agora:** o gateway em uso, com **Editar** e **Desligar**.
+- **Também conectados:** gateways já configurados. **Usar no checkout** troca com um clique.
+- **Conectar outro gateway:** os disponíveis, com taxa e tipo (automático ou manual).
+
+![Pagamentos](/images/dashboard/pagamentos.png)
+
+<Callout type="info">
+  Credenciais salvas nunca voltam para a tela: o campo aparece vazio, e deixar em branco mantém a que já estava. O **Mercado Pago** também pode ser conectado por login, com o botão **Conectar com Mercado Pago**.
+</Callout>
+
+As regras de cada gateway e os planos que liberam cada um estão em [Pagamentos](/docs/pagamentos).
+
+## Canais
+
+Onde o bot publica avisos e cria carrinhos e tickets. Ao salvar, o ShopEasy confere no Discord se cada canal é deste servidor e se o bot consegue usá-lo. Veja [Canais](/docs/configs/channels).
+
+## Automações
+
+Tarefas que o bot faz sozinho: repostagem, mensagens automáticas, limpeza, avaliações e alertas de reposição. Disponível com o bot exclusivo.
+
+## Personalização
+
+A cor da loja e a aparência dos cards de produto e do painel de ticket. A prévia mostra como fica no Discord antes de salvar, e as mensagens já publicadas são atualizadas sozinhas. Veja [Personalização](/docs/configs/customization).
+
+![Personalização](/images/dashboard/personalizacao.png)
+
+## Bot exclusivo
+
+Um bot só seu, com o nome e a foto da sua loja: perfil, status e ligar ou desligar. Disponível no plano **Completo**. Veja [Bot exclusivo](/docs/bot-exclusivo).
+
+## Assinatura
+
+O plano do servidor: assine, renove ou troque quando quiser, com a data da próxima cobrança. O pagamento é feito pelo próprio site. Veja [Planos](/docs/plans).
+
+![Assinatura](/images/dashboard/assinatura.png)
+
+## Equipe e permissões
+
+Quem da equipe pode fazer o quê, no site e no bot. Dono e administradores do servidor no Discord sempre têm acesso total. Só eles mudam a equipe.
+
+| Permissão | O que libera |
+| --- | --- |
+| **Ver vendas** | Vendas, visão geral, notificações e o que foi entregue |
+| **Produtos e cupons** | Criar, editar e remover produtos, estoque e cupons |
+| **Configurações** | Carrinho, horários, canais, automações e personalização |
+| **Pagamentos** | Ver as formas de pagamento (credenciais só dono e administradores) |
+| **Bot exclusivo** | Perfil, status e ligar ou desligar o bot |
+| **Carrinhos**, **Processar pagamentos**, **Clientes**, **Cargos** | Ações no Discord |
+| **Acesso total** | Tudo o que o dono pode fazer, exceto mudar a equipe |
+
+![Equipe e permissões](/images/dashboard/equipe.png)
+
+Veja também [Permissões](/docs/configs/perms).
