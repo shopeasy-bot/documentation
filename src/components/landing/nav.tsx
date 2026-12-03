@@ -10,6 +10,7 @@ import { display } from "./fonts"
 
 const LINKS = [
   { id: "recursos", label: "Recursos" },
+  { id: "dashboard", label: "Dashboard" },
   { id: "parceiros", label: "Parceiros" },
   { id: "como-funciona", label: "Como funciona" },
 ]

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { Hero, PaymentStrip, Stats } from "@/components/landing/hero"
 import { Partner } from "@/components/landing/partner"
 import { Features } from "@/components/landing/features"
+import { Dashboard } from "@/components/landing/dashboard"
 import { Compare, FinalCta, Niches, Steps } from "@/components/landing/sections"
 import { Faq } from "@/components/landing/faq"
 import { getShowcase } from "@/lib/showcase"
@@ -32,6 +33,7 @@ export default async function HomePage() {
       <PaymentStrip />
       <Partner stores={stores} />
       <Features />
+      <Dashboard />
       <Niches />
       <Compare />
       <Steps />
