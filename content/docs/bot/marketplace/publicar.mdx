@@ -1,0 +1,77 @@
+---
+title: Publicar produtos
+icon: BiUpload
+description: Do convite do servidor até o produto no ar
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+# Publicar produtos
+
+<Steps>
+<Step>
+
+### Crie o convite do servidor
+
+Na dashboard, abra **Marketplace › Visão geral**, escolha o canal em **Canal do convite** e clique em **Gerar convite**. O bot cria um convite que não expira; é para lá que o marketplace leva os compradores. Escolha um canal que qualquer pessoa recém-chegada consiga ver, como o de vendas ou o de boas-vindas.
+
+Sem convite não dá para publicar. Se o convite for apagado no Discord, gere outro no mesmo lugar.
+
+</Step>
+<Step>
+
+### Deixe o produto completo
+
+Antes do envio, a dashboard confere os requisitos mínimos. São os mesmos que a análise usa para recusar na hora, então vale arrumar antes:
+
+| Requisito | Como resolver |
+| --- | --- |
+| Título com pelo menos 4 letras | Diga o que está sendo vendido: "Netflix 1 mês", não "Produto 1". |
+| Descrição com pelo menos 30 caracteres | Explique o que o comprador recebe, por quanto tempo e como é entregue. |
+| Pelo menos uma imagem | Miniatura ou imagem na aba **Visual** do produto, com link `https`. |
+| Preço maior que zero | Defina o preço no produto. |
+| Estoque disponível | Adicione estoque ou deixe o estoque ilimitado. |
+| Produto liberado | Produtos bloqueados pela equipe ShopEasy não podem ser anunciados. |
+
+Veja como escrever um bom anúncio em [Boas práticas](/docs/marketplace/boas-praticas).
+
+</Step>
+<Step>
+
+### Envie para análise
+
+Abra **Marketplace › Produtos** e clique em **Publicar** no produto. A janela mostra a lista de requisitos: o que estiver faltando aparece em vermelho com a explicação e o link **Corrigir no produto**.
+
+![Janela de publicar com a lista de requisitos](/images/marketplace/publicar.png)
+
+A **categoria** pode ficar em **Automática (recomendado)**: a análise escolhe a categoria e a subcategoria que melhor descrevem o produto. Se preferir, escolha uma na lista.
+
+Clique em **Enviar para análise**. Pronto: o produto entra na fila.
+
+</Step>
+<Step>
+
+### Acompanhe
+
+A aba **Produtos** mostra a situação de cada produto e tem filtros para **No ar**, **Em análise** e **Precisa de atenção**. Clique em **Detalhes** para ver a página da análise: etapa atual, posição na fila, o que foi conferido e o histórico de envios. Detalhes em [Como funciona a análise](/docs/marketplace/analise).
+
+![Aba Produtos do Marketplace](/images/marketplace/produtos.png)
+
+Quando a análise termina, você recebe uma notificação na dashboard.
+
+</Step>
+</Steps>
+
+## Publicar um catálogo inteiro
+
+Na aba **Catálogos**, clique em **Publicar** no catálogo e escolha a categoria. Todos os produtos ativos do catálogo são enviados para análise de uma vez; os que não cumprem os requisitos são pulados e listados no aviso. Produtos que entrarem no catálogo depois precisam ser publicados pela aba **Produtos**.
+
+## Tirar do ar
+
+Clique em **Tirar do ar** no produto (ou no catálogo). O anúncio sai do site na hora. Para voltar, publique de novo; ele passa por uma nova análise.
+
+Enquanto um envio está na fila, você pode clicar em **Cancelar envio**.
+
+<Callout type="warn">
+  Apagar o produto na loja apaga também o anúncio. Produto sem estoque continua no site, marcado como **Esgotado**; se não pretende repor, tire do ar.
+</Callout>

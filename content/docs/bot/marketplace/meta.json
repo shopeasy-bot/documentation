@@ -1,0 +1,16 @@
+{
+  "title": "Marketplace",
+  "description": "Venda para quem ainda não está no seu servidor",
+  "icon": "BiStore",
+  "defaultOpen": true,
+  "pages": [
+    "index",
+    "publicar",
+    "analise",
+    "alteracoes",
+    "pagina-da-loja",
+    "google-e-links",
+    "boas-praticas",
+    "perguntas-frequentes"
+  ]
+}
