@@ -45,7 +45,7 @@ export interface Showcase {
   categories: ShowcaseCategory[];
 }
 
-export const MARKETPLACE_URL = (process.env.MARKETPLACE_URL || "https://marketplace.shopeasy.site").replace(/\/+$/, "");
+export const MARKETPLACE_URL = (process.env.MARKETPLACE_URL || "https://shopeasy.sale").replace(/\/+$/, "");
 
 const REVALIDATE = 600;
 const TRUST = new Set<StoreTrust>(["new", "active", "trusted", "top"]);
