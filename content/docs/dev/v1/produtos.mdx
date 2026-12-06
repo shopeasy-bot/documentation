@@ -1,0 +1,161 @@
+---
+title: Produtos
+icon: Package
+description: Criar, listar, editar e remover produtos da loja.
+---
+
+## O objeto produto
+
+```json
+{
+  "id": "0b6f4c1e-8a3d-4c55-9a1e-2f7d8c9b1a23",
+  "reference": "conta-premium",
+  "title": "Conta Premium",
+  "description": "Acesso por 30 dias.",
+  "price": 19.9,
+  "status": "ACTIVED",
+  "flagged": false,
+  "thumbnailUrl": null,
+  "colorHex": "#5865F2",
+  "coupon": true,
+  "stockMode": "AUTOMATIC",
+  "stockInfinity": false,
+  "stockGhost": false,
+  "stockAvailable": 42,
+  "stockCount": 0,
+  "stockAlertThreshold": 5,
+  "cost": 8.5,
+  "banners": ["https://exemplo.com/banner.png"],
+  "stockTextSet": false,
+  "instructions": "Troque a senha depois do primeiro acesso.",
+  "stockMin": 1,
+  "stockMax": 0,
+  "allowedRoles": [],
+  "role": null,
+  "linkedMessages": 1,
+  "createdAt": "2026-11-20T14:02:11.000Z",
+  "updatedAt": "2026-12-05T18:40:00.000Z"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `reference` | Identificador único na loja (3–30 caracteres: letras, números e hífen) |
+| `price` | Preço em reais (maior que 0, até 999, 2 casas) |
+| `status` | `ACTIVED`, `DEACTIVATED` ou `BANNED` (bloqueado pela moderação) |
+| `coupon` | Se aceita cupom |
+| `stockMode` | `AUTOMATIC` (entrega itens cadastrados), `MANUAL` (você entrega), `IMPULSO` ou `ENGAJA` (integrações) |
+| `stockInfinity` | Estoque ilimitado |
+| `stockGhost` / `stockTextSet` | Estoque fantasma: entrega sempre o mesmo texto. O texto nunca é devolvido, só se está definido |
+| `stockAvailable` | Quanto dá para vender agora (`null` = ilimitado) |
+| `stockCount` | Quantidade no modo `MANUAL` |
+| `stockAlertThreshold` | Abaixo disso dispara o evento `product.low_stock` |
+| `cost` | Seu custo unitário (só para métricas) |
+| `stockMin` / `stockMax` | Mínimo e máximo por compra (`stockMax` 0 = sem limite) |
+| `allowedRoles` / `role` | Cargos que podem comprar / cargo entregue. Só mudam pelo bot ou pela dashboard |
+| `linkedMessages` | Quantas mensagens do Discord mostram o produto |
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/products" scope="products:read" />
+
+<TypeTable
+  type={{
+    q: { description: "Busca no título e na referência.", type: "string" },
+    status: { description: "Filtra pelo status.", type: '"ACTIVED" | "DEACTIVATED" | "BANNED"' },
+    limit: { description: "Itens por página (1–100).", type: "number", default: "50" },
+    offset: { description: "Quantos itens pular.", type: "number", default: "0" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "…", "title": "Conta Premium" } ], "total": 12, "limit": 50, "offset": 0 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}" scope="products:read" />
+
+Devolve o produto e `catalogIds`: os catálogos em que ele aparece.
+
+## Criar
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/products" scope="products:write" />
+
+<TypeTable
+  type={{
+    reference: { description: "Identificador único (3–30: letras, números e hífen).", type: "string", required: true },
+    title: { description: "Nome (até 40 caracteres).", type: "string", required: true },
+    price: { description: "Preço em reais (0,01–999).", type: "number", required: true },
+    description: { description: "Descrição (até 2000 caracteres).", type: "string" },
+  }}
+/>
+
+```bash
+curl -X POST https://api.shopeasy.site/v1/guilds/123456789012345678/products \
+  -H "Authorization: Bearer SUA_CHAVE" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: 2b0f6c1a-…" \
+  -d '{ "reference": "conta-premium", "title": "Conta Premium", "price": 19.9 }'
+```
+
+Responde `201` com o produto. Os outros campos (imagens, estoque, limites…) entram depois, pelo `PATCH`.
+Referência repetida → `409 DUPLICATE_REFERENCE`.
+
+## Editar
+
+<Endpoint method="PATCH" path="/v1/guilds/{guildId}/products/{productId}" scope="products:write" />
+
+Envie só o que muda (pelo menos um campo).
+
+<TypeTable
+  type={{
+    expectedUpdatedAt: { description: "O updatedAt que você leu. Se o produto mudou depois disso, 409 (evita sobrescrever a edição de outra pessoa).", type: "string (ISO)" },
+    title: { description: "Até 40 caracteres.", type: "string" },
+    description: { description: "Até 2000 caracteres. null apaga.", type: "string | null" },
+    price: { description: "0,01–999, 2 casas.", type: "number" },
+    status: { description: "BANNED não pode ser posto nem tirado por aqui.", type: '"ACTIVED" | "DEACTIVATED"' },
+    thumbnailUrl: { description: "Link https da miniatura.", type: "string | null" },
+    colorHex: { description: "Cor da mensagem (ex.: #5865F2).", type: "string | null" },
+    coupon: { description: "Aceita cupom.", type: "boolean" },
+    banners: { description: "Até 5 links diretos https de imagem (.png, .jpg, .gif, .webp…) ou vídeo (.mp4, .webm, .mov).", type: "string[]" },
+    stockMode: { description: "Integrações (Impulso, Engaja) são ligadas pelo bot.", type: '"AUTOMATIC" | "MANUAL"' },
+    stockInfinity: { description: "Estoque ilimitado.", type: "boolean" },
+    stockCount: { description: "Quantidade (0–1.000.000). Só no modo MANUAL ou com estoque fantasma.", type: "number" },
+    stockGhost: { description: "Estoque fantasma: entrega sempre o mesmo texto.", type: "boolean" },
+    stockText: { description: "Texto entregue no estoque fantasma (até 2000). Só escrita.", type: "string" },
+    stockAlertThreshold: { description: "Alerta de estoque baixo. null desliga.", type: "number | null" },
+    cost: { description: "Custo unitário (0–999.999). null apaga.", type: "number | null" },
+    instructions: { description: "Texto mostrado depois da compra (até 500).", type: "string | null" },
+    stockMin: { description: "Mínimo por compra (1–1000).", type: "number" },
+    stockMax: { description: "Máximo por compra (0–1000, 0 = sem limite).", type: "number" },
+    catalogIds: { description: "Lista completa de catálogos do produto (substitui a atual; até 50). Exige plano Essencial.", type: "string[]" },
+  }}
+/>
+
+```json
+{
+  "expectedUpdatedAt": "2026-12-05T18:40:00.000Z",
+  "price": 24.9,
+  "banners": ["https://exemplo.com/banner.png"]
+}
+```
+
+| Erro | Quando |
+|---|---|
+| `403 PRODUCT_BANNED` | Produto bloqueado pela moderação |
+| `409 STOCK_MODE` | Mexer no estoque de produto de integração (Impulso/Engaja), ou `stockCount` em produto `AUTOMATIC` (ele conta os itens cadastrados) |
+| `409 CONFLICT` | O produto mudou depois do `expectedUpdatedAt` |
+| `400 VALIDATION` | `stockMin` maior que `stockMax`, estoque fantasma sem `stockText`, catálogo de outro servidor… |
+
+Depois de salvar, as mensagens do produto no Discord são atualizadas sozinhas.
+
+## Remover
+
+<Endpoint method="DELETE" path="/v1/guilds/{guildId}/products/{productId}" scope="products:write" />
+
+Responde `204`. Se o produto estiver num carrinho aberto: `409 PRODUCT_IN_USE`.
+
+## Estoque
+
+Itens do estoque automático e histórico de movimentos ficam em [Estoque](/docs/dev/v1/estoque).

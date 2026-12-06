@@ -1,0 +1,20 @@
+{
+  "title": "API v1",
+  "icon": "TbApi",
+  "pages": [
+    "index",
+    "escopos",
+    "loja",
+    "produtos",
+    "estoque",
+    "catalogos",
+    "cupons",
+    "vendas",
+    "clientes",
+    "reembolsos",
+    "tickets",
+    "webhooks",
+    "rotas-abertas"
+  ],
+  "defaultOpen": true
+}

@@ -1,0 +1,50 @@
+---
+title: Rotas abertas
+icon: Globe
+description: Rotas que respondem sem chave de API.
+---
+
+Estas rotas não precisam de `Authorization`.
+
+## Escopos disponíveis
+
+<Endpoint method="GET" path="/v1/scopes" />
+
+```json
+[
+  { "scope": "store:read", "description": "Dados da loja, plano e horário de funcionamento" },
+  { "scope": "products:read", "description": "Listar e ver produtos" }
+]
+```
+
+Lista completa e explicada em [Escopos](/docs/dev/v1/escopos).
+
+## Eventos de webhook
+
+<Endpoint method="GET" path="/v1/webhook-events" />
+
+```json
+[
+  { "event": "sale.created", "description": "Venda finalizada (pagamento aprovado e carrinho fechado)" },
+  { "event": "order.paid", "description": "Pedido de pagamento aprovado" }
+]
+```
+
+Detalhes de cada evento em [Webhooks](/docs/dev/v1/webhooks#eventos).
+
+## Saúde da API
+
+Para monitorar se a API está no ar (ex.: num serviço de uptime).
+
+<Endpoint method="GET" path="/health" />
+
+Verifica a API, o banco de dados e o cache.
+
+<Endpoint method="GET" path="/health/live" />
+
+Só confirma que o processo responde (não toca no banco).
+
+<Endpoint method="GET" path="/health/ready" />
+
+`200` com `{ "status": "ready" }` quando a API pode receber requisições; `503` com `{ "status": "not_ready" }`
+durante uma atualização ou sem banco/cache.

@@ -1,0 +1,87 @@
+---
+title: Cupons
+icon: Ticket
+description: Cupons de desconto por porcentagem. Criar e editar exige o plano Essencial.
+---
+
+## O objeto cupom
+
+```json
+{
+  "id": "a81f…",
+  "reference": "NATAL10",
+  "discount": 10,
+  "amount": 100,
+  "uses": 12,
+  "valorMin": 20,
+  "valorMax": null,
+  "role": null,
+  "productId": null
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `reference` | Código digitado pelo cliente (2–30: letras, números, hífen e sublinhado) |
+| `discount` | Desconto em % (1–100) |
+| `amount` | Quantos usos o cupom tem. `null` = sem limite |
+| `uses` | Quantas vezes já foi usado (só leitura) |
+| `valorMin` / `valorMax` | Valor mínimo / máximo do carrinho para aceitar o cupom |
+| `role` | Só quem tem esse cargo do Discord pode usar |
+| `productId` | Só vale para esse produto |
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/coupons" scope="coupons:read" />
+
+<TypeTable
+  type={{
+    q: { description: "Busca pela referência.", type: "string" },
+    page: { description: "Página (1–1000).", type: "number", default: "1" },
+    pageSize: { description: "Itens por página (1–100).", type: "number", default: "50" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "a81f…", "reference": "NATAL10" } ], "total": 4, "page": 1, "pageSize": 50 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:read" />
+
+`{couponId}` aceita o ID **ou** a referência (`/coupons/NATAL10`).
+
+## Criar
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/coupons" scope="coupons:write" />
+
+Exige o plano **Essencial** (`402 PLAN_REQUIRED`).
+
+<TypeTable
+  type={{
+    reference: { description: "Código do cupom.", type: "string", required: true },
+    discount: { description: "Desconto em % (1–100).", type: "number", required: true },
+    amount: { description: "Limite de usos.", type: "number | null" },
+    valorMin: { description: "Valor mínimo do carrinho.", type: "number | null" },
+    valorMax: { description: "Valor máximo do carrinho (não pode ser menor que o mínimo).", type: "number | null" },
+    productId: { description: "Produto deste servidor.", type: "string | null" },
+    role: { description: "ID de um cargo deste servidor.", type: "string | null" },
+  }}
+/>
+
+```json
+{ "reference": "NATAL10", "discount": 10, "amount": 100, "valorMin": 20 }
+```
+
+## Editar
+
+<Endpoint method="PATCH" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:write" />
+
+Mesmos campos do `POST`, todos opcionais, menos `reference` (não muda). Exige o plano **Essencial**.
+
+## Remover
+
+<Endpoint method="DELETE" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:write" />
+
+Responde `204`. Remover não exige plano.

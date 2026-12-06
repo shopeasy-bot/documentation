@@ -1,0 +1,70 @@
+---
+title: Escopos
+icon: KeyRound
+description: O que cada chave de API pode fazer e como escolher as permissões.
+---
+
+Cada chave tem uma lista de **escopos**. Uma rota só responde se a chave tiver o escopo dela; senão a resposta é
+`403 MISSING_SCOPE`.
+
+## Lista de escopos
+
+| Escopo | Permite |
+|---|---|
+| `store:read` | Dados da loja, plano e horário de funcionamento |
+| `products:read` | Listar e ver produtos e o histórico de estoque |
+| `products:write` | Criar, editar e remover produtos |
+| `stock:read` | Ver os itens do estoque automático (o conteúdo entregue ao comprador) |
+| `stock:write` | Adicionar, remover e esvaziar itens do estoque automático |
+| `catalogs:read` | Listar e ver catálogos |
+| `catalogs:write` | Criar, editar e remover catálogos |
+| `coupons:read` | Listar e ver cupons |
+| `coupons:write` | Criar, editar e remover cupons |
+| `sales:read` | Listar e ver vendas e estatísticas |
+| `sales:refund` | Reembolsar vendas (chama o gateway de pagamento) |
+| `orders:read` | Ver pedidos e o status do pagamento |
+| `customers:read` | Listar e ver clientes, saldo e pontos |
+| `customers:write` | Creditar saldo, resgatar pontos e editar tags de clientes |
+| `refunds:read` | Listar e ver pedidos de reembolso |
+| `refunds:write` | Abrir e resolver pedidos de reembolso |
+| `tickets:read` | Listar e ver tickets |
+| `tickets:write` | Alterar prioridade e categoria de tickets |
+| `webhooks:read` | Listar e ver webhooks |
+| `webhooks:write` | Criar, editar, testar e remover webhooks |
+
+A mesma lista sai, sem precisar de chave, em [`GET /v1/scopes`](/docs/dev/v1/rotas-abertas).
+
+## Atalhos
+
+| Valor | Significa |
+|---|---|
+| `*` | Acesso total (todos os escopos) |
+| `products:*` | Todos os escopos de um recurso (`products:read` e `products:write`) |
+| `x:write` | Também libera `x:read` |
+
+## Permissões no `/integracoes`
+
+No bot você escolhe pacotes, não escopos soltos. Toda chave recebe a **Leitura**; os outros pacotes somam a ela.
+
+| Pacote | Escopos |
+|---|---|
+| Leitura | `store:read`, `products:read`, `catalogs:read`, `coupons:read`, `sales:read`, `orders:read`, `customers:read`, `refunds:read`, `tickets:read`, `webhooks:read` |
+| Produtos, catálogos e cupons | `products:write`, `catalogs:write`, `coupons:write` |
+| Estoque | `stock:read`, `stock:write` |
+| Clientes e tickets | `customers:write`, `tickets:write` |
+| Reembolsos | `sales:refund`, `refunds:write` |
+| Webhooks | `webhooks:write` |
+| Acesso total (cuidado) | `*` |
+
+Sem escolher nada, a chave nasce **só de leitura** (sem estoque). Mudar as permissões vale na requisição seguinte.
+
+<Callout type="warn">
+  `stock:*` mostra o que o comprador recebe e `sales:refund` devolve dinheiro. Dê esses escopos só a sistemas em que
+  você confia.
+</Callout>
+
+## Rotas antigas `/guilds/{guildId}/*`
+
+As [rotas antigas](/docs/dev/api) não têm escopo por rota: elas só aceitam chaves com **acesso total** (`*`). Uma chave
+com escopos limitados recebe `403 MISSING_SCOPE` nelas e funciona apenas na `/v1`. Chaves criadas antes da v1 já
+têm `*`.

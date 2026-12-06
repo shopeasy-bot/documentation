@@ -1,0 +1,136 @@
+---
+title: Visão geral
+icon: Rocket
+description: Integre sua loja com site próprio, planilha, ERP, automações ou outro bot usando a API pública v1.
+---
+
+A **API pública v1** dá acesso à sua loja por código: produtos, estoque, catálogos, cupons, vendas, pedidos,
+clientes, reembolsos, tickets e webhooks de eventos.
+
+## Endereço
+
+```
+https://api.shopeasy.site/v1/guilds/{guildId}/...
+```
+
+`{guildId}` é o ID do seu servidor no Discord (ative o *Modo desenvolvedor* no Discord e clique com o botão direito
+no servidor → **Copiar ID do servidor**).
+
+## Primeiros passos
+
+<Steps>
+<Step>
+
+### Crie uma chave
+
+No Discord, use `/integracoes` → **API** → **Criar chave**. Escolha um nome e as permissões que a chave terá
+(veja [Escopos](/docs/dev/v1/escopos)). A chave aparece **uma única vez**: copie e guarde num lugar seguro.
+
+</Step>
+<Step>
+
+### Envie a chave no header
+
+```http
+Authorization: Bearer SUA_CHAVE
+```
+
+</Step>
+<Step>
+
+### Faça a primeira chamada
+
+```bash
+curl https://api.shopeasy.site/v1/guilds/123456789012345678/me \
+  -H "Authorization: Bearer SUA_CHAVE"
+```
+
+```json
+{
+  "guildId": "123456789012345678",
+  "plan": { "type": "essential" },
+  "key": { "id": "c3f1…", "scopes": ["store:read", "products:read"] }
+}
+```
+
+</Step>
+</Steps>
+
+<Callout type="warn">
+  Trate a chave como uma senha. Nunca coloque no código do navegador, num repositório público ou num bot de
+  terceiros. Se ela vazar, apague a chave no `/integracoes` e crie outra: a revogação vale na requisição seguinte.
+</Callout>
+
+## Regras gerais
+
+| Item | Como funciona |
+|---|---|
+| Formato | JSON nas duas direções (`Content-Type: application/json`) |
+| Chave | Só funciona no servidor em que foi criada. Até **25 chaves** por servidor |
+| Paginação | `?limit=` (1–100, padrão 50) e `?offset=` → resposta `{ items, total, limit, offset }`. Algumas listas usam `page` (indicado em cada rota) |
+| Dinheiro | Número em reais com até 2 casas decimais (`19.9`) |
+| Datas | ISO 8601 em UTC (`2026-12-06T15:00:00.000Z`) |
+| Campos | Campo desconhecido no corpo = `400`. As regras de cada campo são as mesmas do painel e do bot |
+| Concorrência | `PATCH` de produto e catálogo aceita `expectedUpdatedAt`: se o item mudou depois disso, `409` |
+| Plano | Recursos pagos (catálogos, criar/editar cupons) seguem a mesma regra do bot: sem o plano, `402` |
+
+## Retentativas seguras (idempotência)
+
+Em `POST`, `PATCH`, `PUT` e `DELETE`, envie um `Idempotency-Key` único por operação. Se a conexão cair e você repetir
+a chamada com a mesma chave, a API devolve a **mesma resposta** em vez de executar de novo (nada de produto
+duplicado ou saldo creditado duas vezes).
+
+```http
+Idempotency-Key: 6f1c2a8e-4b0d-4a6e-9d3c-0e9a7b1f2c55
+```
+
+## Limites de requisições
+
+| Limite | Valor |
+|---|---|
+| Por chave | 500 requisições por minuto |
+| `POST /webhooks/{webhookId}/test` e `rotate-secret` | 10 por minuto |
+| Chaves inválidas | 20 tentativas erradas por minuto bloqueiam o IP por 1 minuto |
+
+Ao passar do limite a resposta é `429` com o header `Retry-After` (segundos para tentar de novo).
+
+## Erros
+
+Todo erro tem o mesmo formato:
+
+```json
+{
+  "message": "Esta chave não tem o escopo \"products:write\".",
+  "code": "MISSING_SCOPE",
+  "details": { "requiredScope": "products:write", "scopes": ["store:read", "products:read"] }
+}
+```
+
+| HTTP | `code` | Quando |
+|---|---|---|
+| 400 | `VALIDATION` | Corpo ou query inválidos (`details.errors` lista os campos) |
+| 401 | `UNAUTHORIZED` / `INVALID_API_KEY` | Sem chave, chave inválida/apagada ou de outro servidor |
+| 402 | `PLAN_REQUIRED` | O recurso exige um plano (`details.requiredPlan`) |
+| 403 | `MISSING_SCOPE` | A chave não tem o escopo da rota (`details.requiredScope`) |
+| 404 | `NOT_FOUND` | O item não existe neste servidor |
+| 409 | `CONFLICT`, `DUPLICATE_REFERENCE`, `STOCK_MODE`, `PRODUCT_IN_USE`… | Conflito com o estado atual |
+| 424 | — | O gateway de pagamento recusou a operação (ex.: reembolso) |
+| 429 | — | Limite de requisições (veja `Retry-After`) |
+| 503 | `AUTH_BUSY` | Verificação de chave momentaneamente ocupada: repita após `Retry-After` |
+
+## Recursos
+
+<Cards>
+  <Card title="Escopos" description="O que cada chave pode fazer" href="/docs/dev/v1/escopos" />
+  <Card title="Loja" description="Plano, chave e horário de funcionamento" href="/docs/dev/v1/loja" />
+  <Card title="Produtos" description="Criar, editar, listar e remover" href="/docs/dev/v1/produtos" />
+  <Card title="Estoque" description="Itens do estoque automático e histórico" href="/docs/dev/v1/estoque" />
+  <Card title="Catálogos" description="Agrupar produtos num menu" href="/docs/dev/v1/catalogos" />
+  <Card title="Cupons" description="Descontos por porcentagem" href="/docs/dev/v1/cupons" />
+  <Card title="Vendas e pedidos" description="Vendas, estatísticas, pedidos e reembolso" href="/docs/dev/v1/vendas" />
+  <Card title="Clientes" description="Saldo, pontos e tags" href="/docs/dev/v1/clientes" />
+  <Card title="Reembolsos" description="Pedidos de reembolso" href="/docs/dev/v1/reembolsos" />
+  <Card title="Tickets" description="Prioridade e categoria" href="/docs/dev/v1/tickets" />
+  <Card title="Webhooks" description="Receba eventos da loja na sua URL" href="/docs/dev/v1/webhooks" />
+  <Card title="Rotas abertas" description="Rotas que não precisam de chave" href="/docs/dev/v1/rotas-abertas" />
+</Cards>

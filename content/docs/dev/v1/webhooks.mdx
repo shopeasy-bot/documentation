@@ -1,0 +1,241 @@
+---
+title: Webhooks
+icon: Webhook
+description: Receba um POST na sua URL quando algo acontece na loja, com assinatura verificável.
+---
+
+Em vez de consultar a API de tempos em tempos, cadastre uma URL e a ShopEasy avisa quando algo acontece: venda
+aprovada, estoque baixo, ticket aberto…
+
+## Regras
+
+- A URL precisa ser `https`, pública e sem usuário/senha. `localhost`, IPs internos, `.local` e `.internal` são
+  recusados (também quando o domínio aponta para um IP interno).
+- Até **10 webhooks** por servidor, cada um com até 50 eventos.
+- Sua URL deve responder `2xx` em até **8 segundos** (contando a conexão). O corpo da resposta é ignorado.
+- Depois de **20 falhas seguidas** o webhook é desativado (`active: false` e `disabledReason` preenchido).
+  Reative com `PATCH { "active": true }`.
+- Não há reenvio automático. Se sua URL ficou fora do ar, use as rotas `GET` da API para conciliar.
+
+## O objeto webhook
+
+```json
+{
+  "id": "f02c…",
+  "url": "https://seu-site.com/shopeasy",
+  "events": ["sale.created", "product.*"],
+  "description": "Integração com o ERP",
+  "active": true,
+  "hasSecret": true,
+  "failureCount": 0,
+  "lastDeliveryAt": "2026-12-05T18:40:01.000Z",
+  "lastStatus": 200,
+  "disabledReason": null,
+  "createdAt": "2026-11-23T12:00:00.000Z",
+  "updatedAt": "2026-12-05T18:40:01.000Z"
+}
+```
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/webhooks" scope="webhooks:read" />
+
+```json
+{ "items": [ { "id": "f02c…", "url": "https://seu-site.com/shopeasy" } ], "total": 1 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:read" />
+
+Mostra o último status recebido e quantas falhas seguidas houve.
+
+## Criar
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks" scope="webhooks:write" />
+
+<TypeTable
+  type={{
+    url: { description: "URL https pública (até 2048 caracteres).", type: "string", required: true },
+    events: { description: "Eventos: nomes exatos, um grupo (product.*) ou * para todos. 1 a 50.", type: "string[]", required: true },
+    description: { description: "Até 200 caracteres.", type: "string | null" },
+  }}
+/>
+
+```json
+{ "url": "https://seu-site.com/shopeasy", "events": ["sale.created", "order.payment_updated", "product.*"] }
+```
+
+Responde `201` com o webhook e o campo `secret` (`whsec_…`).
+
+<Callout type="warn">
+  O `secret` aparece **só nesta resposta** (e ao gerar um novo). Guarde-o: ele é necessário para verificar as
+  assinaturas.
+</Callout>
+
+## Editar
+
+<Endpoint method="PATCH" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:write" />
+
+<TypeTable
+  type={{
+    url: { description: "Nova URL.", type: "string" },
+    events: { description: "Nova lista de eventos (substitui).", type: "string[]" },
+    description: { description: "Até 200 caracteres.", type: "string | null" },
+    active: { description: "true reativa e zera as falhas; false pausa.", type: "boolean" },
+  }}
+/>
+
+## Remover
+
+<Endpoint method="DELETE" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:write" />
+
+Responde `204`.
+
+## Gerar novo segredo
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks/{webhookId}/rotate-secret" scope="webhooks:write" />
+
+Devolve o webhook com o novo `secret`. O antigo para de valer **na hora**. Limite: 10 por minuto.
+
+## Enviar um teste
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks/{webhookId}/test" scope="webhooks:write" />
+
+Envia o evento `webhook.test` para a URL e devolve o que aconteceu. Limite: 10 por minuto.
+
+```json
+{ "delivered": true, "status": 200 }
+```
+
+Em falha: `{ "delivered": false, "status": null, "error": "Tempo esgotado" }` (ou o status HTTP que sua URL
+devolveu).
+
+## Eventos
+
+| Evento | Quando | `data` |
+|---|---|---|
+| `sale.created` | Venda finalizada (pagamento aprovado e carrinho fechado) | [Venda](/docs/dev/v1/vendas#o-objeto-venda) |
+| `sale.refunded` | Venda reembolsada | Venda |
+| `order.paid` | Pagamento de um pedido aprovado | [Pedido](/docs/dev/v1/vendas#ver-pedido) |
+| `order.payment_updated` | Status do pagamento mudou (pendente, falhou, expirou, cancelado, reembolsado) | Pedido |
+| `refund.requested` | Pedido de reembolso aberto | [Reembolso](/docs/dev/v1/reembolsos) |
+| `refund.approved` | Pedido de reembolso aprovado | Reembolso |
+| `refund.rejected` | Pedido de reembolso recusado | Reembolso |
+| `product.created` | Produto criado | [Produto](/docs/dev/v1/produtos) |
+| `product.updated` | Produto alterado | Produto |
+| `product.deleted` | Produto removido | Produto |
+| `product.stock_updated` | Itens do estoque adicionados, removidos, entregues ou esvaziados | Produto |
+| `product.low_stock` | Estoque abaixo do alerta do produto | `{ productId, stockCount, threshold, product }` |
+| `catalog.created` | Catálogo criado | [Catálogo](/docs/dev/v1/catalogos) |
+| `catalog.updated` | Catálogo alterado | Catálogo |
+| `catalog.deleted` | Catálogo removido | Catálogo |
+| `coupon.created` | Cupom criado | [Cupom](/docs/dev/v1/cupons) |
+| `coupon.updated` | Cupom alterado | Cupom |
+| `coupon.deleted` | Cupom removido | Cupom |
+| `customer.created` | Cliente novo na loja | [Cliente](/docs/dev/v1/clientes) |
+| `customer.balance_updated` | Saldo mudou (crédito ou débito) | Cliente |
+| `customer.points_updated` | Pontos mudaram (ganho ou resgate) | Cliente |
+| `ticket.created` | Ticket aberto | [Ticket](/docs/dev/v1/tickets) |
+| `ticket.updated` | Ticket alterado (status, prioridade, atendente) | Ticket |
+| `ticket.closed` | Ticket fechado | Ticket |
+| `webhook.test` | Só pela rota de teste | `{ message, webhookId }` |
+
+O `data` tem o mesmo formato das respostas da API. Nunca vai nele o conteúdo do estoque nem dados de pagamento. A
+lista também sai, sem chave, em [`GET /v1/webhook-events`](/docs/dev/v1/rotas-abertas).
+
+## Formato da entrega
+
+```http
+POST https://seu-site.com/shopeasy
+Content-Type: application/json
+User-Agent: ShopEasy-Webhooks/1.0
+X-ShopEasy-Event: sale.created
+X-ShopEasy-Delivery: 7f9c2b1e-…
+X-ShopEasy-Signature: t=1764950400,v1=5d1c…
+```
+
+```json
+{
+  "id": "7f9c2b1e-…",
+  "event": "sale.created",
+  "guildId": "123456789012345678",
+  "createdAt": "2026-12-05T18:40:00.000Z",
+  "timestamp": "2026-12-05T18:40:00.000Z",
+  "data": { "id": "e4b1…", "totalValue": 39.8, "items": [] }
+}
+```
+
+`id` (igual ao `X-ShopEasy-Delivery`) é único por entrega: guarde-o para ignorar repetidas. `timestamp` existe só
+para integrações antigas.
+
+## Verificar a assinatura
+
+`X-ShopEasy-Signature` tem o formato `t=<unix>,v1=<hex>`, onde:
+
+```
+v1 = HMAC-SHA256(secret, "<t>.<corpo bruto>")
+```
+
+Recuse a entrega se a assinatura não bater ou se `t` tiver mais de **5 minutos**. Use o **corpo bruto**, exatamente
+como chegou, antes de fazer parse do JSON.
+
+<Tabs items={["Node.js", "Python", "PHP"]}>
+<Tab value="Node.js">
+
+```js
+import { createHmac, timingSafeEqual } from "node:crypto";
+
+export function verifyShopEasy(secret, rawBody, header) {
+  const parts = Object.fromEntries(header.split(",").map((p) => p.split("=")));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) > 300) return false;
+  const expected = createHmac("sha256", secret).update(`${t}.${rawBody}`).digest("hex");
+  return expected.length === parts.v1?.length && timingSafeEqual(Buffer.from(expected), Buffer.from(parts.v1));
+}
+
+// Express: app.post("/shopeasy", express.raw({ type: "application/json" }), (req, res) => {
+//   if (!verifyShopEasy(process.env.SHOPEASY_WEBHOOK_SECRET, req.body.toString("utf8"), req.get("X-ShopEasy-Signature")))
+//     return res.sendStatus(401);
+//   const event = JSON.parse(req.body);
+//   res.sendStatus(200);
+// });
+```
+
+</Tab>
+<Tab value="Python">
+
+```python
+import hmac, hashlib, time
+
+def verify_shopeasy(secret: str, raw_body: bytes, header: str) -> bool:
+    parts = dict(p.split("=", 1) for p in header.split(","))
+    t = int(parts.get("t", 0))
+    if not t or abs(time.time() - t) > 300:
+        return False
+    expected = hmac.new(secret.encode(), f"{t}.".encode() + raw_body, hashlib.sha256).hexdigest()
+    return hmac.compare_digest(expected, parts.get("v1", ""))
+```
+
+</Tab>
+<Tab value="PHP">
+
+```php
+function verifyShopEasy(string $secret, string $rawBody, string $header): bool {
+    parse_str(str_replace(',', '&', $header), $parts);
+    $t = (int) ($parts['t'] ?? 0);
+    if (!$t || abs(time() - $t) > 300) return false;
+    $expected = hash_hmac('sha256', $t . '.' . $rawBody, $secret);
+    return hash_equals($expected, $parts['v1'] ?? '');
+}
+
+// $ok = verifyShopEasy($secret, file_get_contents('php://input'), $_SERVER['HTTP_X_SHOPEASY_SIGNATURE'] ?? '');
+```
+
+</Tab>
+</Tabs>
+
+<Callout type="info">
+  Toda entrega também leva `X-Webhook-Signature` (HMAC-SHA256 só do corpo, sem tempo), para não quebrar integrações
+  feitas antes da v1. Em integrações novas, valide sempre `X-ShopEasy-Signature`.
+</Callout>

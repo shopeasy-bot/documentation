@@ -1,0 +1,115 @@
+---
+title: Clientes
+icon: Users
+description: Clientes da loja, saldo, pontos de fidelidade e tags.
+---
+
+## O objeto cliente
+
+```json
+{
+  "id": "3c9e…",
+  "userId": "987654321098765432",
+  "balance": 15.5,
+  "points": 320,
+  "tags": ["vip", "atacado"],
+  "stage": "CUSTOMER",
+  "notify": true,
+  "createdAt": "2026-10-01T12:00:00.000Z"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `userId` | ID do cliente no Discord |
+| `balance` | Saldo na loja, em reais (usado como forma de pagamento) |
+| `points` | Pontos de fidelidade |
+| `tags` | Etiquetas livres |
+| `stage` | `LEAD`, `NEGOTIATING`, `CUSTOMER`, `VIP`, `INACTIVE` ou `CHURNED` |
+| `notify` | Se aceita receber avisos da loja |
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/customers" scope="customers:read" />
+
+<TypeTable
+  type={{
+    tag: { description: "Só clientes com esta tag.", type: "string" },
+    stage: { description: "Filtra pelo estágio.", type: "string" },
+    limit: { description: "1–100.", type: "number", default: "50" },
+    offset: { description: "Quantos itens pular.", type: "number", default: "0" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "3c9e…", "userId": "987654321098765432" } ], "total": 812, "limit": 50, "offset": 0 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/customers/{customerId}" scope="customers:read" />
+
+## Ver pelo ID do Discord
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/customers/by-user/{userId}" scope="customers:read" />
+
+Não cria o cliente: se a pessoa nunca interagiu com a loja, `404`.
+
+## Extrato do saldo
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/customers/{customerId}/balance-history" scope="customers:read" />
+
+Aceita `limit` e `offset`. `delta` positivo = entrou saldo; negativo = saiu. `reason` diz a origem (ex.: `credit` para crédito, `purchase_reversal` quando uma compra paga com saldo não foi concluída).
+
+```json
+{
+  "items": [
+    { "id": "…", "delta": 10, "reason": "credit", "createdAt": "2026-12-05T18:40:00.000Z" }
+  ],
+  "limit": 50,
+  "offset": 0
+}
+```
+
+## Creditar saldo
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/customers/{customerId}/balance/credit" scope="customers:write" />
+
+<TypeTable
+  type={{
+    amount: { description: "Valor a creditar em reais (maior que 0, até 100.000, 2 casas).", type: "number", required: true },
+  }}
+/>
+
+Responde com o cliente atualizado e dispara `customer.balance_updated`. Use `Idempotency-Key` para não creditar duas
+vezes numa retentativa.
+
+## Resgatar pontos
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/customers/{customerId}/points/redeem" scope="customers:write" />
+
+<TypeTable
+  type={{
+    points: { description: "Pontos a resgatar (inteiro, maior que 0).", type: "number", required: true },
+  }}
+/>
+
+Desconta os pontos e devolve quanto eles valem em desconto, pela regra de pontos configurada na loja:
+
+```json
+{ "discountValue": 5, "customer": { "id": "3c9e…", "points": 220 } }
+```
+
+Pontos insuficientes → `400`.
+
+## Definir tags
+
+<Endpoint method="PUT" path="/v1/guilds/{guildId}/customers/{customerId}/tags" scope="customers:write" />
+
+<TypeTable
+  type={{
+    tags: { description: "Lista completa (substitui a atual). Até 50 tags de até 50 caracteres; repetidas são ignoradas.", type: "string[]", required: true },
+  }}
+/>
+
+Responde com o cliente atualizado.

@@ -9,6 +9,12 @@ import { Card, Cards } from 'fumadocs-ui/components/card';
 import { TypeTable } from 'fumadocs-ui/components/type-table';
 import { ShoppingBag, Tag, Settings, BookOpen } from "lucide-react";
 
+<Callout type="warn" title="Use a API v1">
+  Estas são as rotas antigas `/guilds/{'{'}guildId{'}'}/*`. Elas só aceitam chaves com **acesso total** (`*`) e não
+  têm escopo por rota. Para integrações novas, use a [API v1](/docs/dev/v1): escopos por chave, webhooks assinados,
+  idempotência e respostas padronizadas.
+</Callout>
+
 A API REST do ShopEasy permite integrar e automatizar todas as operações da sua loja diretamente pelo código.
 
 ## 🌐 Base URL

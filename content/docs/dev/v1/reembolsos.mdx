@@ -1,0 +1,72 @@
+---
+title: Reembolsos
+icon: Undo2
+description: Pedidos de reembolso abertos por clientes ou pelo seu sistema.
+---
+
+Um **pedido de reembolso** é um registro para você analisar: abrir ou aprovar **não** move dinheiro. Para devolver
+o dinheiro pelo gateway, use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-venda).
+
+## O objeto reembolso
+
+```json
+{
+  "id": "b7d0…",
+  "saleId": "e4b1…",
+  "amount": 19.9,
+  "reason": "Conta entregue não funcionou.",
+  "status": "pending",
+  "requestedAt": "2026-12-05T19:00:00.000Z",
+  "resolvedAt": null,
+  "resolvedBy": null
+}
+```
+
+`status`: `pending`, `approved` ou `rejected`. Quando resolvido pela API, `resolvedBy` é `api:<id da chave>`.
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/refunds" scope="refunds:read" />
+
+<TypeTable
+  type={{
+    status: { description: "Filtra pelo status.", type: '"pending" | "approved" | "rejected"' },
+    page: { description: "Página (1–1000).", type: "number", default: "1" },
+    limit: { description: "Itens por página (1–100).", type: "number", default: "50" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "b7d0…", "status": "pending" } ], "page": 1, "limit": 50 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/refunds/{refundId}" scope="refunds:read" />
+
+## Abrir
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/refunds" scope="refunds:write" />
+
+<TypeTable
+  type={{
+    saleId: { description: "Venda deste servidor.", type: "string", required: true },
+    amount: { description: "Valor em reais (2 casas). Não pode passar o total da venda.", type: "number", required: true },
+    reason: { description: "Motivo (até 500 caracteres).", type: "string", required: true },
+  }}
+/>
+
+Responde `201` e dispara `refund.requested`.
+
+## Aprovar ou recusar
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/refunds/{refundId}/resolve" scope="refunds:write" />
+
+<TypeTable
+  type={{
+    status: { description: "Decisão.", type: '"approved" | "rejected"', required: true },
+  }}
+/>
+
+Aprovar marca a venda como reembolsada e dispara `refund.approved`; recusar dispara `refund.rejected`. A devolução do
+dinheiro continua com você (ou use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-venda)).

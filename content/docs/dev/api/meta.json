@@ -1,6 +1,6 @@
 {
-  "title": "API",
-  "icon": "TbApi",
+  "title": "Rotas antigas (legado)",
+  "icon": "Archive",
   "pages": [
     "index",
     "produtos",

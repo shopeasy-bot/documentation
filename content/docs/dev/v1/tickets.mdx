@@ -1,0 +1,68 @@
+---
+title: Tickets
+icon: LifeBuoy
+description: Consulte os tickets de atendimento e ajuste prioridade e categoria.
+---
+
+Abrir, assumir e fechar ticket mexem no canal do Discord, por isso continuam só pelo bot. Pela API você consulta e
+organiza.
+
+## O objeto ticket
+
+```json
+{
+  "id": "41fa…",
+  "userId": "987654321098765432",
+  "subject": "Problema na entrega",
+  "body": "Não recebi a conta.",
+  "status": "CLAIMED",
+  "priority": "HIGH",
+  "category": "entrega",
+  "channelId": "112233445566778899",
+  "claimedBy": "223344556677889900",
+  "closedBy": null,
+  "createdAt": "2026-12-05T19:00:00.000Z",
+  "updatedAt": "2026-12-05T19:05:00.000Z"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `status` | `OPEN`, `CLAIMED` (assumido por alguém da equipe) ou `CLOSED` |
+| `priority` | `LOW`, `NORMAL`, `HIGH` ou `URGENT` |
+| `channelId` | Canal do ticket no Discord |
+| `claimedBy` / `closedBy` | ID no Discord de quem assumiu / fechou |
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/tickets" scope="tickets:read" />
+
+<TypeTable
+  type={{
+    status: { description: "Filtra pelo status.", type: '"OPEN" | "CLAIMED" | "CLOSED"' },
+    userId: { description: "ID de quem abriu, no Discord.", type: "string" },
+    limit: { description: "1–100.", type: "number", default: "50" },
+    offset: { description: "Quantos itens pular.", type: "number", default: "0" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "41fa…", "status": "OPEN" } ], "total": 9, "limit": 50, "offset": 0 }
+```
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/tickets/{ticketId}" scope="tickets:read" />
+
+## Alterar prioridade ou categoria
+
+<Endpoint method="PATCH" path="/v1/guilds/{guildId}/tickets/{ticketId}" scope="tickets:write" />
+
+<TypeTable
+  type={{
+    priority: { description: "Nova prioridade.", type: '"LOW" | "NORMAL" | "HIGH" | "URGENT"' },
+    category: { description: "Categoria livre (até 50). null apaga.", type: "string | null" },
+  }}
+/>
+
+Envie pelo menos um dos dois. Responde com o ticket atualizado e dispara `ticket.updated`.

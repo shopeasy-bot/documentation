@@ -1,0 +1,89 @@
+---
+title: Estoque
+icon: Boxes
+description: Itens do estoque automático (o que o comprador recebe) e histórico de movimentos.
+---
+
+No modo `AUTOMATIC`, cada **item** do estoque é uma linha de texto entregue a um comprador (uma conta, uma chave,
+um link…). Estas rotas valem só para esse modo; nos outros a resposta é `409 STOCK_MODE`. Produtos de integração
+(Impulso, Engaja) não aceitam mudanças de estoque pela API.
+
+<Callout type="warn">
+  Os itens são o que você vende. `stock:read` e `stock:write` nunca entram numa chave por padrão, e toda leitura de
+  itens fica registrada na auditoria da loja.
+</Callout>
+
+## Ver itens
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:read" />
+
+```json
+{ "items": ["usuario1:senha1", "usuario2:senha2"], "total": 2 }
+```
+
+A posição na lista (começando em 1) é a `line` usada para remover.
+
+## Adicionar itens
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:write" />
+
+<TypeTable
+  type={{
+    lines: { description: "Itens a acrescentar no fim do estoque: 1 a 500 por chamada, cada um com até 2000 caracteres.", type: "string[]", required: true },
+  }}
+/>
+
+```json
+{ "lines": ["usuario3:senha3", "usuario4:senha4"] }
+```
+
+Responde com o produto atualizado. O estoque pode ter no máximo **10.000 itens** (`400 STOCK_LIMIT`).
+
+## Remover um item
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/products/{productId}/stock/remove" scope="stock:write" />
+
+<TypeTable
+  type={{
+    line: { description: "Posição do item (começa em 1).", type: "number", required: true },
+    value: { description: "O conteúdo do item que você viu.", type: "string", required: true },
+  }}
+/>
+
+O `value` protege contra apagar o item errado: se uma venda tirou itens nesse meio-tempo e a posição mudou, a API
+remove a primeira ocorrência de `value`. Se o item já saiu do estoque, `409`.
+
+## Esvaziar
+
+<Endpoint method="DELETE" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:write" />
+
+Remove todos os itens do estoque automático e responde com o produto atualizado.
+
+## Histórico de estoque
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}/stock-history" scope="products:read" />
+
+Só os movimentos (quantidade e motivo), nunca o conteúdo dos itens.
+
+<TypeTable
+  type={{
+    page: { description: "Página (1–1000).", type: "number", default: "1" },
+    limit: { description: "Itens por página (1–100).", type: "number", default: "50" },
+  }}
+/>
+
+```json
+{
+  "items": [
+    { "id": "…", "delta": -1, "reason": "manual_delivery", "createdAt": "2026-12-05T18:40:00.000Z" },
+    { "id": "…", "delta": 20, "reason": "restock", "createdAt": "2026-12-04T10:00:00.000Z" }
+  ],
+  "page": 1,
+  "limit": 50
+}
+```
+
+`delta` positivo = entrou no estoque; negativo = saiu. `reason` é um texto curto com a origem do movimento (ex.: `manual_delivery`).
+
+Toda mudança de itens dispara o webhook `product.stock_updated`, e cair abaixo do alerta dispara `product.low_stock`
+(veja [Webhooks](/docs/dev/v1/webhooks)).

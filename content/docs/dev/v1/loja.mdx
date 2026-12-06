@@ -1,0 +1,59 @@
+---
+title: Loja
+icon: Store
+description: Plano ativo, escopos da chave e horário de funcionamento.
+---
+
+## Ver loja e chave
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/me" scope="store:read" />
+
+Útil para testar a chave e descobrir o que ela pode fazer.
+
+```json
+{
+  "guildId": "123456789012345678",
+  "plan": { "type": "professional" },
+  "key": { "id": "c3f1…", "scopes": ["store:read", "products:read", "products:write"] }
+}
+```
+
+`plan` é `null` quando o servidor não tem plano ou o plano venceu. Tipos: `basic`, `essential`, `professional`,
+`complete`, `enterprise`.
+
+## Loja aberta ou fechada
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/store/status" scope="store:read" />
+
+Segue o horário de funcionamento configurado no bot ou na dashboard. Com a loja fechada, ninguém abre carrinho; com
+os tickets fechados, ninguém abre ticket.
+
+```json
+{
+  "store": {
+    "open": true,
+    "reason": null,
+    "message": null,
+    "timezone": "America/Sao_Paulo",
+    "nextOpenAt": null,
+    "scheduleLines": ["Seg–Sex: 09:00–18:00"]
+  },
+  "tickets": {
+    "open": false,
+    "reason": "outside_hours",
+    "message": "Atendimento das 09:00 às 18:00.",
+    "timezone": "America/Sao_Paulo",
+    "nextOpenAt": "2026-12-07T12:00:00.000Z",
+    "scheduleLines": ["Seg–Sex: 09:00–18:00"]
+  }
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `open` | Se está aberto agora |
+| `reason` | Por que está fechado: `store_disabled`, `tickets_disabled` ou `outside_hours`. `null` quando aberto |
+| `message` | Texto mostrado ao cliente quando fechado |
+| `timezone` | Fuso do horário configurado |
+| `nextOpenAt` | Próxima abertura, quando conhecida |
+| `scheduleLines` | Horário configurado, em texto |

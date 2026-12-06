@@ -1,0 +1,138 @@
+---
+title: Vendas e pedidos
+icon: Receipt
+description: Vendas, estatísticas, reembolso de venda e status de pagamento dos pedidos.
+---
+
+Um **pedido** (`order`) é a cobrança: nasce quando o cliente vai pagar e guarda o status do pagamento. Quando o
+pagamento é aprovado e o carrinho fecha, nasce a **venda** (`sale`), com os itens entregues.
+
+## O objeto venda
+
+```json
+{
+  "id": "e4b1…",
+  "userId": "987654321098765432",
+  "totalValue": 39.8,
+  "refunded": false,
+  "refundedAt": null,
+  "orderId": "7a2c…",
+  "affiliateCode": null,
+  "feedbackStars": 5,
+  "createdAt": "2026-12-05T18:40:00.000Z",
+  "items": [
+    {
+      "id": "…",
+      "productId": "0b6f…",
+      "title": "Conta Premium",
+      "reference": "conta-premium",
+      "quantity": 2,
+      "valueTotal": 39.8,
+      "delivery": { "status": "delivered", "pendingAmount": 0 }
+    }
+  ]
+}
+```
+
+`delivery.status`: `delivered`, `pending` (falta entregar `pendingAmount` unidades) ou `error`. O conteúdo
+entregue nunca aparece aqui.
+
+## Listar vendas
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/sales" scope="sales:read" />
+
+<TypeTable
+  type={{
+    from: { description: "Desde (ISO 8601).", type: "string" },
+    to: { description: "Até (ISO 8601).", type: "string" },
+    status: { description: "all, paid (não reembolsadas), refunded ou pending_delivery (com entrega pendente).", type: "string", default: '"all"' },
+    userId: { description: "ID do comprador no Discord.", type: "string" },
+    productId: { description: "Só vendas com este produto.", type: "string" },
+    limit: { description: "1–100.", type: "number", default: "50" },
+    offset: { description: "Quantos itens pular.", type: "number", default: "0" },
+  }}
+/>
+
+```json
+{ "items": [ { "id": "e4b1…", "totalValue": 39.8 } ], "total": 230, "limit": 50, "offset": 0 }
+```
+
+## Estatísticas
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/sales/stats" scope="sales:read" />
+
+Aceita `from` e `to` (ISO 8601).
+
+```json
+{
+  "totalSales": 230,
+  "totalRevenue": 4590.5,
+  "averageFeedback": 4.8,
+  "totalWithFeedback": 120,
+  "topProducts": [
+    { "productId": "0b6f…", "title": "Conta Premium", "totalQuantity": 140, "totalRevenue": "2786.00" }
+  ]
+}
+```
+
+`topProducts` traz os 10 produtos que mais faturaram desde o início da loja (não usa `from`/`to`).
+
+## Ver venda
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/sales/{saleId}" scope="sales:read" />
+
+## Reembolsar venda
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/sales/{saleId}/refund" scope="sales:refund" />
+
+Mesmo fluxo do bot: a API pede o estorno ao gateway de pagamento quando ele permite.
+
+<TypeTable
+  type={{
+    manual: { description: "true = só marca a venda como reembolsada (você já devolveu o dinheiro por fora).", type: "boolean" },
+  }}
+/>
+
+| Resposta | Significado |
+|---|---|
+| `200` `{ sale, manualRequired: false }` | Reembolsada |
+| `202` `{ sale, manualRequired: true, reason, message }` | O gateway não fez o estorno: devolva o dinheiro você mesmo e chame de novo com `{ "manual": true }` |
+| `409` | A venda já foi reembolsada |
+
+`reason` do `202`: `PAYMENT_INFO_MISSING`, `MANUAL_PIX_REFUND_REQUIRED`, `PROVIDER_NOT_SUPPORTED` ou
+`PROVIDER_REFUND_FAILED`.
+
+<Callout type="warn">
+  Esta rota move dinheiro de verdade. Dê `sales:refund` só a sistemas em que você confia, e use `Idempotency-Key`.
+</Callout>
+
+## Ver pedido
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/orders/{orderId}" scope="orders:read" />
+
+```json
+{
+  "id": "7a2c…",
+  "kind": "PRODUCT",
+  "cartId": "…",
+  "customerId": "987654321098765432",
+  "amount": 39.8,
+  "approved": false,
+  "paymentStatus": "PENDING",
+  "paymentProvider": "mercadopago",
+  "pixKey": "00020126580014br.gov.bcb.pix…",
+  "checkoutUrl": null,
+  "expireAt": "2026-12-05T19:10:00.000Z",
+  "paidAt": null,
+  "createdAt": "2026-12-05T18:40:00.000Z",
+  "updatedAt": "2026-12-05T18:40:00.000Z"
+}
+```
+
+| Campo | Descrição |
+|---|---|
+| `kind` | `PRODUCT`, `ROBLOX`, `FREEFIRE`, `IMPULSO` ou `CHARGE` (cobrança avulsa do `/pagamento gerar`) |
+| `paymentStatus` | `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `EXPIRED`, `CANCELLED` ou `REFUNDED` |
+| `pixKey` / `checkoutUrl` | PIX copia e cola / link de pagamento. Só enquanto o pedido está aberto; depois, `null` |
+
+Para acompanhar sem consultar de tempos em tempos, use os webhooks `order.paid` e `order.payment_updated`.

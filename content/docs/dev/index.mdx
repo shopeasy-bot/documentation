@@ -1,80 +1,30 @@
 ---
 title: Início
 icon: TbApi
-description: Referência completa da API REST do ShopEasy para desenvolvedores
+description: Referência da API pública do ShopEasy para desenvolvedores
 ---
 
-import { Callout } from 'fumadocs-ui/components/callout';
-import { TypeTable } from 'fumadocs-ui/components/type-table';
-import { ShoppingBag, Tag, Settings, BookOpen, Zap, Lock, Globe } from "lucide-react";
+import { Package, Boxes, Receipt, Users, Webhook, KeyRound, Rocket, Archive } from "lucide-react";
 
-Bem-vindo à **API REST do ShopEasy**. Integre e automatize todas as operações da sua loja diretamente pelo código.
-
-<Cards className="mt-2 mb-6">
-  <Card icon={<Globe className="text-primary" />} title="REST API" description="Endpoints HTTP simples e previsíveis" />
-  <Card icon={<Lock className="text-primary" />} title="Bearer Auth" description="Autenticação via token seguro" />
-  <Card icon={<Zap className="text-primary" />} title="Tempo real" description="Respostas instantâneas, sem polling" />
-</Cards>
-
-## Base URL
+Integre sua loja com site próprio, planilha, ERP, automações ou outro bot pela **API pública v1**.
 
 ```
-https://api.shopeasy.site
+https://api.shopeasy.site/v1/guilds/{guildId}/...
 ```
-
-## Autenticação
-
-Todas as rotas exigem um **Bearer Token** no header `Authorization`.
 
 ```http
-Authorization: Bearer SEU_TOKEN_AQUI
+Authorization: Bearer SUA_CHAVE
 ```
 
-Gere sua chave de API pelo bot com o comando `/keys`.
-
-<Callout type="warn">
-  Nunca exponha sua chave de API publicamente. Trate-a como uma senha.
-</Callout>
-
-## Códigos de resposta
-
-<TypeTable
-  type={{
-    "200 OK": { description: "Requisição bem-sucedida.", type: "Sucesso" },
-    "201 Created": { description: "Recurso criado com sucesso.", type: "Sucesso" },
-    "400 Bad Request": { description: "Dados inválidos ou ausentes no body.", type: "Erro do cliente" },
-    "401 Unauthorized": { description: "Token ausente ou inválido.", type: "Erro do cliente" },
-    "403 Forbidden": { description: "Sem permissão para o recurso.", type: "Erro do cliente" },
-    "404 Not Found": { description: "Recurso não encontrado.", type: "Erro do cliente" },
-    "500 Internal Server Error": { description: "Erro interno no servidor.", type: "Erro do servidor" },
-  }}
-/>
-
-## Recursos
+Crie a chave no Discord com `/integracoes` → **API** e escolha o que ela pode fazer.
 
 <Cards className="mt-4">
-  <Card
-    icon={<ShoppingBag className="text-primary" />}
-    title="Produtos"
-    description="Criar, listar e gerenciar produtos da loja"
-    href="/docs/dev/api/produtos"
-  />
-  <Card
-    icon={<Tag className="text-primary" />}
-    title="Cupons"
-    description="Gerenciar cupons de desconto"
-    href="/docs/dev/api/cupons"
-  />
-  <Card
-    icon={<Settings className="text-primary" />}
-    title="Configurações"
-    description="Ler e atualizar configurações do servidor"
-    href="/docs/dev/api/configuracoes"
-  />
-  <Card
-    icon={<BookOpen className="text-primary" />}
-    title="Catálogo"
-    description="Gerenciar catálogos de produtos"
-    href="/docs/dev/api/catalogo"
-  />
+  <Card icon={<Rocket className="text-primary" />} title="Visão geral" description="Autenticação, limites, erros e idempotência" href="/docs/dev/v1" />
+  <Card icon={<KeyRound className="text-primary" />} title="Escopos" description="O que cada chave pode fazer" href="/docs/dev/v1/escopos" />
+  <Card icon={<Package className="text-primary" />} title="Produtos" description="Criar, editar, listar e remover" href="/docs/dev/v1/produtos" />
+  <Card icon={<Boxes className="text-primary" />} title="Estoque" description="Itens entregues ao comprador" href="/docs/dev/v1/estoque" />
+  <Card icon={<Receipt className="text-primary" />} title="Vendas e pedidos" description="Vendas, estatísticas e pagamentos" href="/docs/dev/v1/vendas" />
+  <Card icon={<Users className="text-primary" />} title="Clientes" description="Saldo, pontos e tags" href="/docs/dev/v1/clientes" />
+  <Card icon={<Webhook className="text-primary" />} title="Webhooks" description="Eventos da loja na sua URL" href="/docs/dev/v1/webhooks" />
+  <Card icon={<Archive className="text-primary" />} title="Rotas antigas" description="/guilds/* (só chaves com acesso total)" href="/docs/dev/api" />
 </Cards>

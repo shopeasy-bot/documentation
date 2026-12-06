@@ -1,4 +1,4 @@
 {
-  "pages": ["index", "api"],
+  "pages": ["index", "v1", "api"],
   "defaultOpen": true
 }

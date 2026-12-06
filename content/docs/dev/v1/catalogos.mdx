@@ -1,0 +1,121 @@
+---
+title: Catálogos
+icon: LayoutList
+description: Agrupe produtos num menu de seleção. Exige o plano Essencial.
+---
+
+<Callout type="info">
+  Todas as rotas de catálogo exigem o plano **Essencial** ou superior (sem ele: `402 PLAN_REQUIRED`).
+</Callout>
+
+## O objeto catálogo
+
+```json
+{
+  "id": "5d2a…",
+  "reference": "contas",
+  "title": "Contas",
+  "description": "Escolha a sua conta abaixo.",
+  "color": "#5865F2",
+  "placeholder": "Selecione um produto",
+  "showButton": true,
+  "banners": [],
+  "linkedMessages": 1,
+  "updatedAt": "2026-12-05T18:40:00.000Z",
+  "products": [
+    {
+      "productId": "0b6f…",
+      "title": "Premium 30 dias",
+      "emoji": "⭐",
+      "active": true,
+      "product": {
+        "title": "Conta Premium",
+        "reference": "conta-premium",
+        "price": 19.9,
+        "status": "ACTIVED",
+        "thumbnailUrl": null
+      }
+    }
+  ]
+}
+```
+
+Em `products`, `title` e `emoji` são o rótulo do produto **dentro do catálogo** (quando `null`, vale o do produto).
+A ordem da lista é a ordem no menu.
+
+## Listar
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/catalogs" scope="catalogs:read" />
+
+```json
+{
+  "items": [
+    { "id": "5d2a…", "reference": "contas", "title": "Contas", "color": "#5865F2", "showButton": true, "products": 3, "updatedAt": "…" }
+  ],
+  "total": 1
+}
+```
+
+Na lista, `products` é só a quantidade.
+
+## Ver
+
+<Endpoint method="GET" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:read" />
+
+## Criar
+
+<Endpoint method="POST" path="/v1/guilds/{guildId}/catalogs" scope="catalogs:write" />
+
+<TypeTable
+  type={{
+    reference: { description: "Identificador (3–30: letras, números e hífen).", type: "string", required: true },
+    title: { description: "Título (até 50 caracteres).", type: "string" },
+  }}
+/>
+
+Responde `201` com o catálogo. Produtos e aparência entram pelo `PATCH`.
+
+## Editar
+
+<Endpoint method="PATCH" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:write" />
+
+<TypeTable
+  type={{
+    expectedUpdatedAt: { description: "O updatedAt que você leu. Se o catálogo mudou depois, 409.", type: "string (ISO)" },
+    title: { description: "Até 50 caracteres.", type: "string | null" },
+    description: { description: "Até 2500 caracteres.", type: "string | null" },
+    color: { description: "Cor (ex.: #5865F2).", type: "string | null" },
+    placeholder: { description: "Texto do menu de seleção (até 100).", type: "string | null" },
+    showButton: { description: "Mostra o botão do catálogo.", type: "boolean" },
+    banners: { description: "Até 5 links diretos https de imagem ou vídeo.", type: "string[]" },
+    products: { description: "Lista COMPLETA e ordenada de produtos (até 25, sem repetir). Substitui a atual.", type: "object[]" },
+  }}
+/>
+
+Cada item de `products`:
+
+<TypeTable
+  type={{
+    productId: { description: "ID de um produto deste servidor.", type: "string", required: true },
+    title: { description: "Rótulo no catálogo (até 100).", type: "string | null" },
+    emoji: { description: "Emoji comum (⭐) ou do servidor (<:nome:id>). Só emojis deste servidor.", type: "string | null" },
+    active: { description: "Aparece no menu.", type: "boolean", default: "true" },
+  }}
+/>
+
+```json
+{
+  "products": [
+    { "productId": "0b6f…", "emoji": "⭐" },
+    { "productId": "9c1e…", "title": "Básica 7 dias", "active": false }
+  ]
+}
+```
+
+As mensagens do catálogo no Discord são atualizadas depois de salvar.
+
+## Remover
+
+<Endpoint method="DELETE" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:write" />
+
+Responde `204`. Os produtos continuam existindo.
