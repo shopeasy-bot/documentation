@@ -76,14 +76,15 @@ Só os movimentos (quantidade e motivo), nunca o conteúdo dos itens.
 {
   "items": [
     { "id": "…", "delta": -1, "reason": "manual_delivery", "createdAt": "2026-12-05T18:40:00.000Z" },
-    { "id": "…", "delta": 20, "reason": "restock", "createdAt": "2026-12-04T10:00:00.000Z" }
+    { "id": "…", "delta": 20, "reason": "dashboard_add", "createdAt": "2026-12-04T10:00:00.000Z" }
   ],
   "page": 1,
   "limit": 50
 }
 ```
 
-`delta` positivo = entrou no estoque; negativo = saiu. `reason` é um texto curto com a origem do movimento (ex.: `manual_delivery`).
+`delta` positivo = entrou no estoque; negativo = saiu. `reason` diz a origem do movimento: `dashboard_add`, `dashboard_remove` e `dashboard_clear` (dashboard ou API),
+`update` (quantidade alterada no produto) ou `manual_delivery` (entrega manual).
 
 Toda mudança de itens dispara o webhook `product.stock_updated`, e cair abaixo do alerta dispara `product.low_stock`
 (veja [Webhooks](/docs/dev/v1/webhooks)).

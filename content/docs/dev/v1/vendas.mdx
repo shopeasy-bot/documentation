@@ -119,7 +119,7 @@ Mesmo fluxo do bot: a API pede o estorno ao gateway de pagamento quando ele perm
   "amount": 39.8,
   "approved": false,
   "paymentStatus": "PENDING",
-  "paymentProvider": "mercadopago",
+  "paymentProvider": "mercadoPago",
   "pixKey": "00020126580014br.gov.bcb.pix…",
   "checkoutUrl": null,
   "expireAt": "2026-12-05T19:10:00.000Z",
@@ -131,6 +131,8 @@ Mesmo fluxo do bot: a API pede o estorno ao gateway de pagamento quando ele perm
 
 | Campo | Descrição |
 |---|---|
+| `customerId` | ID no Discord de quem paga |
+| `paymentProvider` | Gateway usado: `mercadoPago`, `efibank`, `pixsemiauto`, `saldo`, `stripe`, `asaas`, `pagseguro`… |
 | `kind` | `PRODUCT`, `ROBLOX`, `FREEFIRE`, `IMPULSO` ou `CHARGE` (cobrança avulsa do `/pagamento gerar`) |
 | `paymentStatus` | `PENDING`, `PROCESSING`, `PAID`, `FAILED`, `EXPIRED`, `CANCELLED` ou `REFUNDED` |
 | `pixKey` / `checkoutUrl` | PIX copia e cola / link de pagamento. Só enquanto o pedido está aberto; depois, `null` |

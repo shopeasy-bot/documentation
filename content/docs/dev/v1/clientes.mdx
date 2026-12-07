@@ -59,7 +59,8 @@ Não cria o cliente: se a pessoa nunca interagiu com a loja, `404`.
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/customers/{customerId}/balance-history" scope="customers:read" />
 
-Aceita `limit` e `offset`. `delta` positivo = entrou saldo; negativo = saiu. `reason` diz a origem (ex.: `credit` para crédito, `purchase_reversal` quando uma compra paga com saldo não foi concluída).
+Aceita `limit` e `offset`. `delta` positivo = entrou saldo; negativo = saiu. `reason` diz a origem (ex.: `credit` para crédito, `purchase` para compra paga com saldo, `purchase_reversal` quando essa compra não foi
+concluída e o saldo voltou).
 
 ```json
 {

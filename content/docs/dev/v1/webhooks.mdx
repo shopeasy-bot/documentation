@@ -11,7 +11,7 @@ aprovada, estoque baixo, ticket aberto…
 
 - A URL precisa ser `https`, pública e sem usuário/senha. `localhost`, IPs internos, `.local` e `.internal` são
   recusados (também quando o domínio aponta para um IP interno).
-- Até **10 webhooks** por servidor, cada um com até 50 eventos.
+- Até **10 webhooks** por servidor (`409 WEBHOOK_LIMIT`), cada um com até 50 eventos.
 - Sua URL deve responder `2xx` em até **8 segundos** (contando a conexão). O corpo da resposta é ignorado.
 - Depois de **20 falhas seguidas** o webhook é desativado (`active: false` e `disabledReason` preenchido).
   Reative com `PATCH { "active": true }`.
@@ -141,7 +141,8 @@ devolveu).
 | `ticket.closed` | Ticket fechado | Ticket |
 | `webhook.test` | Só pela rota de teste | `{ message, webhookId }` |
 
-O `data` tem o mesmo formato das respostas da API. Nunca vai nele o conteúdo do estoque nem dados de pagamento. A
+O `data` tem o mesmo formato das respostas da API (nos eventos de venda vêm também `saleId` e
+`totalValueText`, o total em texto). Nunca vai nele o conteúdo do estoque nem dados de pagamento. A
 lista também sai, sem chave, em [`GET /v1/webhook-events`](/docs/dev/v1/rotas-abertas).
 
 ## Formato da entrega

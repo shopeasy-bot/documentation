@@ -4,7 +4,8 @@ icon: Globe
 description: Rotas que respondem sem chave de API.
 ---
 
-Estas rotas não precisam de `Authorization`.
+Estas rotas não precisam de `Authorization`. Sem chave, o limite é por IP: 30 requisições por minuto (as
+rotas `/health` não têm limite).
 
 ## Escopos disponíveis
 

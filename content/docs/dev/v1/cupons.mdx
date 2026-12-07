@@ -24,7 +24,7 @@ description: Cupons de desconto por porcentagem. Criar e editar exige o plano Es
 |---|---|
 | `reference` | Código digitado pelo cliente (2–30: letras, números, hífen e sublinhado) |
 | `discount` | Desconto em % (1–100) |
-| `amount` | Quantos usos o cupom tem. `null` = sem limite |
+| `amount` | Quantos usos o cupom tem. `null` ou `0` = sem limite |
 | `uses` | Quantas vezes já foi usado (só leitura) |
 | `valorMin` / `valorMax` | Valor mínimo / máximo do carrinho para aceitar o cupom |
 | `role` | Só quem tem esse cargo do Discord pode usar |
@@ -62,7 +62,7 @@ Exige o plano **Essencial** (`402 PLAN_REQUIRED`).
   type={{
     reference: { description: "Código do cupom.", type: "string", required: true },
     discount: { description: "Desconto em % (1–100).", type: "number", required: true },
-    amount: { description: "Limite de usos.", type: "number | null" },
+    amount: { description: "Limite de usos (null ou 0 = sem limite).", type: "number | null" },
     valorMin: { description: "Valor mínimo do carrinho.", type: "number | null" },
     valorMax: { description: "Valor máximo do carrinho (não pode ser menor que o mínimo).", type: "number | null" },
     productId: { description: "Produto deste servidor.", type: "string | null" },

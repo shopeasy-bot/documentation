@@ -68,5 +68,6 @@ Responde `201` e dispara `refund.requested`.
   }}
 />
 
-Aprovar marca a venda como reembolsada e dispara `refund.approved`; recusar dispara `refund.rejected`. A devolução do
+Aprovar marca a venda como reembolsada e dispara `refund.approved` e `sale.refunded`; recusar dispara
+`refund.rejected`. Só pedidos `pending` podem ser resolvidos (senão `409`). A devolução do
 dinheiro continua com você (ou use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-venda)).

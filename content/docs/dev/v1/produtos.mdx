@@ -154,7 +154,8 @@ Depois de salvar, as mensagens do produto no Discord são atualizadas sozinhas.
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/products/{productId}" scope="products:write" />
 
-Responde `204`. Se o produto estiver num carrinho aberto: `409 PRODUCT_IN_USE`.
+Responde `204`. Se o produto já estiver em algum carrinho: `409 PRODUCT_IN_USE`. Nesse caso, desative-o
+(`PATCH { "status": "DEACTIVATED" }`) em vez de remover.
 
 ## Estoque
 

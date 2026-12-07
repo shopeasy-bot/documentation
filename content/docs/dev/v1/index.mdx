@@ -80,6 +80,10 @@ Em `POST`, `PATCH`, `PUT` e `DELETE`, envie um `Idempotency-Key` único por oper
 a chamada com a mesma chave, a API devolve a **mesma resposta** em vez de executar de novo (nada de produto
 duplicado ou saldo creditado duas vezes).
 
+- A chave vale por **1 hora** e é separada por chave de API, método e rota.
+- Repetir a mesma chave com um corpo **diferente** é recusado (`422`).
+- Respostas de erro do servidor (`5xx`) não ficam guardadas: a retentativa executa de novo.
+
 ```http
 Idempotency-Key: 6f1c2a8e-4b0d-4a6e-9d3c-0e9a7b1f2c55
 ```
@@ -112,8 +116,9 @@ Todo erro tem o mesmo formato:
 | 401 | `UNAUTHORIZED` / `INVALID_API_KEY` | Sem chave, chave inválida/apagada ou de outro servidor |
 | 402 | `PLAN_REQUIRED` | O recurso exige um plano (`details.requiredPlan`) |
 | 403 | `MISSING_SCOPE` | A chave não tem o escopo da rota (`details.requiredScope`) |
+| 403 | `PRODUCT_BANNED` | Produto bloqueado pela moderação não pode ser editado |
 | 404 | `NOT_FOUND` | O item não existe neste servidor |
-| 409 | `CONFLICT`, `DUPLICATE_REFERENCE`, `STOCK_MODE`, `PRODUCT_IN_USE`… | Conflito com o estado atual |
+| 409 | `CONFLICT`, `DUPLICATE_REFERENCE`, `STOCK_MODE`, `PRODUCT_IN_USE`, `WEBHOOK_LIMIT`… | Conflito com o estado atual |
 | 424 | — | O gateway de pagamento recusou a operação (ex.: reembolso) |
 | 429 | — | Limite de requisições (veja `Retry-After`) |
 | 503 | `AUTH_BUSY` | Verificação de chave momentaneamente ocupada: repita após `Retry-After` |
