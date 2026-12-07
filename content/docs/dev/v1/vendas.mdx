@@ -1,13 +1,17 @@
 ---
 title: Vendas e pedidos
-icon: Receipt
+icon: TbReceipt
 description: Vendas, estatísticas, reembolso de venda e status de pagamento dos pedidos.
 ---
+
+<Callout type="hint" title="Resumo">
+  💳 Acompanhe vendas, faturamento e o status de pagamento de cada pedido. Reembolse pelo gateway quando ele permitir.
+</Callout>
 
 Um **pedido** (`order`) é a cobrança: nasce quando o cliente vai pagar e guarda o status do pagamento. Quando o
 pagamento é aprovado e o carrinho fecha, nasce a **venda** (`sale`), com os itens entregues.
 
-## O objeto venda
+## 🧩 O objeto venda [#o-objeto-venda]
 
 ```json
 {
@@ -37,7 +41,7 @@ pagamento é aprovado e o carrinho fecha, nasce a **venda** (`sale`), com os ite
 `delivery.status`: `delivered`, `pending` (falta entregar `pendingAmount` unidades) ou `error`. O conteúdo
 entregue nunca aparece aqui.
 
-## Listar vendas
+## 📋 Listar vendas
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/sales" scope="sales:read" />
 
@@ -57,7 +61,7 @@ entregue nunca aparece aqui.
 { "items": [ { "id": "e4b1…", "totalValue": 39.8 } ], "total": 230, "limit": 50, "offset": 0 }
 ```
 
-## Estatísticas
+## 📊 Estatísticas
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/sales/stats" scope="sales:read" />
 
@@ -77,11 +81,11 @@ Aceita `from` e `to` (ISO 8601).
 
 `topProducts` traz os 10 produtos que mais faturaram desde o início da loja (não usa `from`/`to`).
 
-## Ver venda
+## 🔍 Ver venda
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/sales/{saleId}" scope="sales:read" />
 
-## Reembolsar venda
+## 💸 Reembolsar venda [#reembolsar-venda]
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/sales/{saleId}/refund" scope="sales:refund" />
 
@@ -106,7 +110,7 @@ Mesmo fluxo do bot: a API pede o estorno ao gateway de pagamento quando ele perm
   Esta rota move dinheiro de verdade. Dê `sales:refund` só a sistemas em que você confia, e use `Idempotency-Key`.
 </Callout>
 
-## Ver pedido
+## 🧾 Ver pedido [#ver-pedido]
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/orders/{orderId}" scope="orders:read" />
 

@@ -1,13 +1,17 @@
 ---
 title: Rotas abertas
-icon: Globe
+icon: TbWorld
 description: Rotas que respondem sem chave de API.
 ---
+
+<Callout type="hint" title="Resumo">
+  🌍 Rotas para consultar escopos, eventos e a saúde da API sem precisar de chave.
+</Callout>
 
 Estas rotas não precisam de `Authorization`. Sem chave, o limite é por IP: 30 requisições por minuto (as
 rotas `/health` não têm limite).
 
-## Escopos disponíveis
+## 📜 Escopos disponíveis
 
 <Endpoint method="GET" path="/v1/scopes" />
 
@@ -20,7 +24,7 @@ rotas `/health` não têm limite).
 
 Lista completa e explicada em [Escopos](/docs/dev/v1/escopos).
 
-## Eventos de webhook
+## 📡 Eventos de webhook
 
 <Endpoint method="GET" path="/v1/webhook-events" />
 
@@ -33,7 +37,7 @@ Lista completa e explicada em [Escopos](/docs/dev/v1/escopos).
 
 Detalhes de cada evento em [Webhooks](/docs/dev/v1/webhooks#eventos).
 
-## Saúde da API
+## 💚 Saúde da API
 
 Para monitorar se a API está no ar (ex.: num serviço de uptime).
 

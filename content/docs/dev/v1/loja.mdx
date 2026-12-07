@@ -1,10 +1,14 @@
 ---
 title: Loja
-icon: Store
+icon: TbBuildingStore
 description: Plano ativo, escopos da chave e horário de funcionamento.
 ---
 
-## Ver loja e chave
+<Callout type="hint" title="Resumo">
+  🏪 Teste a chave com `/me` e descubra se a loja e os tickets estão abertos agora com `/store/status`.
+</Callout>
+
+## 🏪 Ver loja e chave
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/me" scope="store:read" />
 
@@ -21,7 +25,7 @@ description: Plano ativo, escopos da chave e horário de funcionamento.
 `plan` é `null` quando o servidor não tem plano ou o plano venceu. Tipos: `basic`, `essential`, `professional`,
 `complete`, `enterprise`.
 
-## Loja aberta ou fechada
+## 🕒 Loja aberta ou fechada
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/store/status" scope="store:read" />
 

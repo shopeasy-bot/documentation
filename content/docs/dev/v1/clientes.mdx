@@ -1,10 +1,14 @@
 ---
 title: Clientes
-icon: Users
+icon: TbUsers
 description: Clientes da loja, saldo, pontos de fidelidade e tags.
 ---
 
-## O objeto cliente
+<Callout type="hint" title="Resumo">
+  👥 Consulte clientes, credite saldo, resgate pontos de fidelidade e organize com tags.
+</Callout>
+
+## 🧩 O objeto cliente
 
 ```json
 {
@@ -28,7 +32,7 @@ description: Clientes da loja, saldo, pontos de fidelidade e tags.
 | `stage` | `LEAD`, `NEGOTIATING`, `CUSTOMER`, `VIP`, `INACTIVE` ou `CHURNED` |
 | `notify` | Se aceita receber avisos da loja |
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/customers" scope="customers:read" />
 
@@ -45,17 +49,17 @@ description: Clientes da loja, saldo, pontos de fidelidade e tags.
 { "items": [ { "id": "3c9e…", "userId": "987654321098765432" } ], "total": 812, "limit": 50, "offset": 0 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/customers/{customerId}" scope="customers:read" />
 
-## Ver pelo ID do Discord
+## 🆔 Ver pelo ID do Discord
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/customers/by-user/{userId}" scope="customers:read" />
 
 Não cria o cliente: se a pessoa nunca interagiu com a loja, `404`.
 
-## Extrato do saldo
+## 📒 Extrato do saldo
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/customers/{customerId}/balance-history" scope="customers:read" />
 
@@ -72,7 +76,7 @@ concluída e o saldo voltou).
 }
 ```
 
-## Creditar saldo
+## 💰 Creditar saldo
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/customers/{customerId}/balance/credit" scope="customers:write" />
 
@@ -85,7 +89,7 @@ concluída e o saldo voltou).
 Responde com o cliente atualizado e dispara `customer.balance_updated`. Use `Idempotency-Key` para não creditar duas
 vezes numa retentativa.
 
-## Resgatar pontos
+## 🎁 Resgatar pontos
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/customers/{customerId}/points/redeem" scope="customers:write" />
 
@@ -103,7 +107,7 @@ Desconta os pontos e devolve quanto eles valem em desconto, pela regra de pontos
 
 Pontos insuficientes → `400`.
 
-## Definir tags
+## 🏷️ Definir tags
 
 <Endpoint method="PUT" path="/v1/guilds/{guildId}/customers/{customerId}/tags" scope="customers:write" />
 

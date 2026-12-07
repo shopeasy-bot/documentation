@@ -1,13 +1,17 @@
 ---
 title: Tickets
-icon: LifeBuoy
+icon: TbLifebuoy
 description: Consulte os tickets de atendimento e ajuste prioridade e categoria.
 ---
+
+<Callout type="hint" title="Resumo">
+  🎫 Veja os tickets da loja e ajuste prioridade e categoria. Abrir e fechar continuam pelo bot.
+</Callout>
 
 Abrir, assumir e fechar ticket mexem no canal do Discord, por isso continuam só pelo bot. Pela API você consulta e
 organiza.
 
-## O objeto ticket
+## 🧩 O objeto ticket
 
 ```json
 {
@@ -33,7 +37,7 @@ organiza.
 | `channelId` | Canal do ticket no Discord |
 | `claimedBy` / `closedBy` | ID no Discord de quem assumiu / fechou |
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/tickets" scope="tickets:read" />
 
@@ -50,11 +54,11 @@ organiza.
 { "items": [ { "id": "41fa…", "status": "OPEN" } ], "total": 9, "limit": 50, "offset": 0 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/tickets/{ticketId}" scope="tickets:read" />
 
-## Alterar prioridade ou categoria
+## 🎯 Alterar prioridade ou categoria
 
 <Endpoint method="PATCH" path="/v1/guilds/{guildId}/tickets/{ticketId}" scope="tickets:write" />
 

@@ -1,10 +1,14 @@
 ---
 title: Produtos
-icon: Package
+icon: TbPackage
 description: Criar, listar, editar e remover produtos da loja.
 ---
 
-## O objeto produto
+<Callout type="hint" title="Resumo">
+  📦 Crie o produto com referência, título e preço; depois complete imagens, estoque e limites com o `PATCH`. As mensagens no Discord se atualizam sozinhas.
+</Callout>
+
+## 🧩 O objeto produto
 
 ```json
 {
@@ -55,7 +59,7 @@ description: Criar, listar, editar e remover produtos da loja.
 | `allowedRoles` / `role` | Cargos que podem comprar / cargo entregue. Só mudam pelo bot ou pela dashboard |
 | `linkedMessages` | Quantas mensagens do Discord mostram o produto |
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/products" scope="products:read" />
 
@@ -72,13 +76,13 @@ description: Criar, listar, editar e remover produtos da loja.
 { "items": [ { "id": "…", "title": "Conta Premium" } ], "total": 12, "limit": 50, "offset": 0 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}" scope="products:read" />
 
 Devolve o produto e `catalogIds`: os catálogos em que ele aparece.
 
-## Criar
+## ✨ Criar
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/products" scope="products:write" />
 
@@ -102,7 +106,7 @@ curl -X POST https://api.shopeasy.site/v1/guilds/123456789012345678/products \
 Responde `201` com o produto. Os outros campos (imagens, estoque, limites…) entram depois, pelo `PATCH`.
 Referência repetida → `409 DUPLICATE_REFERENCE`.
 
-## Editar
+## ✏️ Editar
 
 <Endpoint method="PATCH" path="/v1/guilds/{guildId}/products/{productId}" scope="products:write" />
 
@@ -150,13 +154,13 @@ Envie só o que muda (pelo menos um campo).
 
 Depois de salvar, as mensagens do produto no Discord são atualizadas sozinhas.
 
-## Remover
+## 🗑️ Remover
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/products/{productId}" scope="products:write" />
 
 Responde `204`. Se o produto já estiver em algum carrinho: `409 PRODUCT_IN_USE`. Nesse caso, desative-o
 (`PATCH { "status": "DEACTIVATED" }`) em vez de remover.
 
-## Estoque
+## 📦 Estoque
 
 Itens do estoque automático e histórico de movimentos ficam em [Estoque](/docs/dev/v1/estoque).

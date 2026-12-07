@@ -1,13 +1,17 @@
 ---
 title: Escopos
-icon: KeyRound
+icon: TbKey
 description: O que cada chave de API pode fazer e como escolher as permissões.
 ---
+
+<Callout type="hint" title="Resumo">
+  🔐 Cada chave só faz o que os escopos dela permitem. Comece só com leitura e libere escrita, estoque e reembolso apenas quando precisar.
+</Callout>
 
 Cada chave tem uma lista de **escopos**. Uma rota só responde se a chave tiver o escopo dela; senão a resposta é
 `403 MISSING_SCOPE`.
 
-## Lista de escopos
+## 📜 Lista de escopos
 
 | Escopo | Permite |
 |---|---|
@@ -34,7 +38,7 @@ Cada chave tem uma lista de **escopos**. Uma rota só responde se a chave tiver 
 
 A mesma lista sai, sem precisar de chave, em [`GET /v1/scopes`](/docs/dev/v1/rotas-abertas).
 
-## Atalhos
+## ⚡ Atalhos
 
 | Valor | Significa |
 |---|---|
@@ -42,7 +46,7 @@ A mesma lista sai, sem precisar de chave, em [`GET /v1/scopes`](/docs/dev/v1/rot
 | `products:*` | Todos os escopos de um recurso (`products:read` e `products:write`) |
 | `x:write` | Também libera `x:read` |
 
-## Permissões no `/integracoes`
+## 🤖 Permissões no `/integracoes`
 
 No bot você escolhe pacotes, não escopos soltos. Toda chave recebe a **Leitura**; os outros pacotes somam a ela.
 
@@ -63,7 +67,7 @@ Sem escolher nada, a chave nasce **só de leitura** (sem estoque). Mudar as perm
   você confia.
 </Callout>
 
-## Rotas antigas `/guilds/{guildId}/*`
+## 🗄️ Rotas antigas `/guilds/{guildId}/*`
 
 As [rotas antigas](/docs/dev/api) não têm escopo por rota: elas só aceitam chaves com **acesso total** (`*`). Uma chave
 com escopos limitados recebe `403 MISSING_SCOPE` nelas e funciona apenas na `/v1`. Chaves criadas antes da v1 já

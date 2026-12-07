@@ -1,13 +1,17 @@
 ---
 title: Webhooks
-icon: Webhook
+icon: TbWebhook
 description: Receba um POST na sua URL quando algo acontece na loja, com assinatura verificável.
 ---
+
+<Callout type="hint" title="Resumo">
+  📡 Receba um aviso na sua URL a cada venda, pagamento, estoque baixo ou ticket, com assinatura para conferir que veio da ShopEasy.
+</Callout>
 
 Em vez de consultar a API de tempos em tempos, cadastre uma URL e a ShopEasy avisa quando algo acontece: venda
 aprovada, estoque baixo, ticket aberto…
 
-## Regras
+## 📐 Regras
 
 - A URL precisa ser `https`, pública e sem usuário/senha. `localhost`, IPs internos, `.local` e `.internal` são
   recusados (também quando o domínio aponta para um IP interno).
@@ -17,7 +21,7 @@ aprovada, estoque baixo, ticket aberto…
   Reative com `PATCH { "active": true }`.
 - Não há reenvio automático. Se sua URL ficou fora do ar, use as rotas `GET` da API para conciliar.
 
-## O objeto webhook
+## 🧩 O objeto webhook
 
 ```json
 {
@@ -36,7 +40,7 @@ aprovada, estoque baixo, ticket aberto…
 }
 ```
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/webhooks" scope="webhooks:read" />
 
@@ -44,13 +48,13 @@ aprovada, estoque baixo, ticket aberto…
 { "items": [ { "id": "f02c…", "url": "https://seu-site.com/shopeasy" } ], "total": 1 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:read" />
 
 Mostra o último status recebido e quantas falhas seguidas houve.
 
-## Criar
+## ✨ Criar
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks" scope="webhooks:write" />
 
@@ -73,7 +77,7 @@ Responde `201` com o webhook e o campo `secret` (`whsec_…`).
   assinaturas.
 </Callout>
 
-## Editar
+## ✏️ Editar
 
 <Endpoint method="PATCH" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:write" />
 
@@ -86,19 +90,19 @@ Responde `201` com o webhook e o campo `secret` (`whsec_…`).
   }}
 />
 
-## Remover
+## 🗑️ Remover
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/webhooks/{webhookId}" scope="webhooks:write" />
 
 Responde `204`.
 
-## Gerar novo segredo
+## ♻️ Gerar novo segredo
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks/{webhookId}/rotate-secret" scope="webhooks:write" />
 
 Devolve o webhook com o novo `secret`. O antigo para de valer **na hora**. Limite: 10 por minuto.
 
-## Enviar um teste
+## 🧪 Enviar um teste
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/webhooks/{webhookId}/test" scope="webhooks:write" />
 
@@ -111,7 +115,7 @@ Envia o evento `webhook.test` para a URL e devolve o que aconteceu. Limite: 10 p
 Em falha: `{ "delivered": false, "status": null, "error": "Tempo esgotado" }` (ou o status HTTP que sua URL
 devolveu).
 
-## Eventos
+## 📡 Eventos [#eventos]
 
 | Evento | Quando | `data` |
 |---|---|---|
@@ -145,7 +149,7 @@ O `data` tem o mesmo formato das respostas da API (nos eventos de venda vêm tam
 `totalValueText`, o total em texto). Nunca vai nele o conteúdo do estoque nem dados de pagamento. A
 lista também sai, sem chave, em [`GET /v1/webhook-events`](/docs/dev/v1/rotas-abertas).
 
-## Formato da entrega
+## 📦 Formato da entrega
 
 ```http
 POST https://seu-site.com/shopeasy
@@ -170,7 +174,7 @@ X-ShopEasy-Signature: t=1764950400,v1=5d1c…
 `id` (igual ao `X-ShopEasy-Delivery`) é único por entrega: guarde-o para ignorar repetidas. `timestamp` existe só
 para integrações antigas.
 
-## Verificar a assinatura
+## 🔏 Verificar a assinatura
 
 `X-ShopEasy-Signature` tem o formato `t=<unix>,v1=<hex>`, onde:
 

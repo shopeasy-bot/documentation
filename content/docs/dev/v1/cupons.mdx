@@ -1,10 +1,14 @@
 ---
 title: Cupons
-icon: Ticket
+icon: TbTicket
 description: Cupons de desconto por porcentagem. Criar e editar exige o plano Essencial.
 ---
 
-## O objeto cupom
+<Callout type="hint" title="Resumo">
+  🏷️ Descontos em % com limite de usos, valor mínimo/máximo, produto ou cargo. Criar e editar exige o plano **Essencial**.
+</Callout>
+
+## 🧩 O objeto cupom
 
 ```json
 {
@@ -30,7 +34,7 @@ description: Cupons de desconto por porcentagem. Criar e editar exige o plano Es
 | `role` | Só quem tem esse cargo do Discord pode usar |
 | `productId` | Só vale para esse produto |
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/coupons" scope="coupons:read" />
 
@@ -46,13 +50,13 @@ description: Cupons de desconto por porcentagem. Criar e editar exige o plano Es
 { "items": [ { "id": "a81f…", "reference": "NATAL10" } ], "total": 4, "page": 1, "pageSize": 50 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:read" />
 
 `{couponId}` aceita o ID **ou** a referência (`/coupons/NATAL10`).
 
-## Criar
+## ✨ Criar
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/coupons" scope="coupons:write" />
 
@@ -74,13 +78,13 @@ Exige o plano **Essencial** (`402 PLAN_REQUIRED`).
 { "reference": "NATAL10", "discount": 10, "amount": 100, "valorMin": 20 }
 ```
 
-## Editar
+## ✏️ Editar
 
 <Endpoint method="PATCH" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:write" />
 
 Mesmos campos do `POST`, todos opcionais, menos `reference` (não muda). Exige o plano **Essencial**.
 
-## Remover
+## 🗑️ Remover
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/coupons/{couponId}" scope="coupons:write" />
 

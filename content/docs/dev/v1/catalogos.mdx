@@ -1,14 +1,18 @@
 ---
 title: Catálogos
-icon: LayoutList
+icon: TbLayoutList
 description: Agrupe produtos num menu de seleção. Exige o plano Essencial.
 ---
+
+<Callout type="hint" title="Resumo">
+  🗂️ Monte menus com vários produtos, na ordem que quiser. Disponível a partir do plano **Essencial**.
+</Callout>
 
 <Callout type="info">
   Todas as rotas de catálogo exigem o plano **Essencial** ou superior (sem ele: `402 PLAN_REQUIRED`).
 </Callout>
 
-## O objeto catálogo
+## 🧩 O objeto catálogo
 
 ```json
 {
@@ -43,7 +47,7 @@ description: Agrupe produtos num menu de seleção. Exige o plano Essencial.
 Em `products`, `title` e `emoji` são o rótulo do produto **dentro do catálogo** (quando `null`, vale o do produto).
 A ordem da lista é a ordem no menu.
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/catalogs" scope="catalogs:read" />
 
@@ -58,11 +62,11 @@ A ordem da lista é a ordem no menu.
 
 Na lista, `products` é só a quantidade.
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:read" />
 
-## Criar
+## ✨ Criar
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/catalogs" scope="catalogs:write" />
 
@@ -75,7 +79,7 @@ Na lista, `products` é só a quantidade.
 
 Responde `201` com o catálogo. Produtos e aparência entram pelo `PATCH`.
 
-## Editar
+## ✏️ Editar
 
 <Endpoint method="PATCH" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:write" />
 
@@ -114,7 +118,7 @@ Cada item de `products`:
 
 As mensagens do catálogo no Discord são atualizadas depois de salvar.
 
-## Remover
+## 🗑️ Remover
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/catalogs/{catalogId}" scope="catalogs:write" />
 

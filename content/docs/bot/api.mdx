@@ -1,0 +1,81 @@
+---
+title: API para desenvolvedores
+icon: TbApi
+description: Conecte sua loja a site próprio, planilha, ERP ou automações com a API pública da ShopEasy.
+---
+
+import { Rocket, KeyRound, Package, Receipt, Webhook, Users } from "lucide-react";
+
+<Callout type="hint" title="Resumo">
+  🔌 A API deixa outros sistemas lerem e alterarem sua loja: produtos, estoque, vendas, clientes e mais. Você cria
+  uma **chave** no `/integracoes` e entrega para quem vai programar a integração.
+</Callout>
+
+## 💡 Para que serve
+
+- 🌐 **Site próprio:** mostre seus produtos e o estoque atualizado fora do Discord.
+- 📊 **Planilha ou ERP:** puxe as vendas e o faturamento automaticamente.
+- 🔔 **Avisos em tempo real:** receba um aviso no seu sistema a cada venda, pagamento ou estoque baixo (webhooks).
+- 🤖 **Automações:** reabasteça o estoque, crie cupons ou credite saldo sem abrir o Discord.
+
+## 🔑 Como criar uma chave
+
+<Steps>
+<Step>
+
+### Faça login no site
+
+O `/integracoes` exige conta no site: entre em [shopeasy.site/login](https://shopeasy.site/login).
+
+</Step>
+<Step>
+
+### Abra o `/integracoes`
+
+No seu servidor, use `/integracoes` → **API** → **Criar chave**. É preciso ter a permissão de gerenciar
+configurações.
+
+</Step>
+<Step>
+
+### Escolha as permissões
+
+Toda chave já vem com **Leitura**. Marque só o que a integração precisa:
+
+| Permissão | Libera |
+|---|---|
+| 📖 Leitura | Ver loja, produtos, vendas, pedidos, clientes e tickets |
+| 📦 Produtos, catálogos e cupons | Criar, editar e remover |
+| 🗃️ Estoque | Ver e alterar os itens entregues ao comprador |
+| 👥 Clientes e tickets | Creditar saldo, resgatar pontos, tags e prioridade de tickets |
+| ↩️ Reembolsos | Reembolsar vendas e resolver pedidos de reembolso |
+| 📡 Webhooks | Criar, testar e remover avisos de eventos |
+| ⚠️ Acesso total | Tudo, inclusive pagamento e chaves. Só para sistemas seus |
+
+</Step>
+<Step>
+
+### Copie e guarde a chave
+
+A chave aparece **uma única vez**. Guarde num lugar seguro e passe só para quem vai fazer a integração.
+
+</Step>
+</Steps>
+
+<Callout type="warn" title="Cuidado com a chave">
+  Quem tem a chave mexe na sua loja dentro das permissões dela. Nunca publique a chave nem mande em canal aberto.
+  Se ela vazar, apague no `/integracoes` e crie outra: a antiga para de funcionar na hora.
+</Callout>
+
+## 📚 Documentação técnica
+
+Tudo o que o programador precisa (rotas, exemplos, erros e webhooks) está na parte **Devs** da documentação:
+
+<Cards>
+  <Card icon={<Rocket className="text-primary" />} title="🚀 Visão geral" description="Primeira chamada, limites e erros" href="/docs/dev/v1" />
+  <Card icon={<KeyRound className="text-primary" />} title="🔐 Escopos" description="O que cada permissão libera" href="/docs/dev/v1/escopos" />
+  <Card icon={<Package className="text-primary" />} title="📦 Produtos" description="Criar, editar e listar produtos" href="/docs/dev/v1/produtos" />
+  <Card icon={<Receipt className="text-primary" />} title="💳 Vendas e pedidos" description="Vendas, faturamento e pagamentos" href="/docs/dev/v1/vendas" />
+  <Card icon={<Users className="text-primary" />} title="👥 Clientes" description="Saldo, pontos e tags" href="/docs/dev/v1/clientes" />
+  <Card icon={<Webhook className="text-primary" />} title="📡 Webhooks" description="Avisos de eventos na sua URL" href="/docs/dev/v1/webhooks" />
+</Cards>

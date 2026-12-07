@@ -1,8 +1,12 @@
 ---
 title: Estoque
-icon: Boxes
+icon: TbBoxMultiple
 description: Itens do estoque automático (o que o comprador recebe) e histórico de movimentos.
 ---
+
+<Callout type="hint" title="Resumo">
+  🗃️ Adicione, remova ou esvazie os itens entregues ao comprador nos produtos com entrega automática. Exige escopos de estoque, que nunca vêm por padrão.
+</Callout>
 
 No modo `AUTOMATIC`, cada **item** do estoque é uma linha de texto entregue a um comprador (uma conta, uma chave,
 um link…). Estas rotas valem só para esse modo; nos outros a resposta é `409 STOCK_MODE`. Produtos de integração
@@ -13,7 +17,7 @@ um link…). Estas rotas valem só para esse modo; nos outros a resposta é `409
   itens fica registrada na auditoria da loja.
 </Callout>
 
-## Ver itens
+## 👀 Ver itens
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:read" />
 
@@ -23,7 +27,7 @@ um link…). Estas rotas valem só para esse modo; nos outros a resposta é `409
 
 A posição na lista (começando em 1) é a `line` usada para remover.
 
-## Adicionar itens
+## ➕ Adicionar itens
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:write" />
 
@@ -39,7 +43,7 @@ A posição na lista (começando em 1) é a `line` usada para remover.
 
 Responde com o produto atualizado. O estoque pode ter no máximo **10.000 itens** (`400 STOCK_LIMIT`).
 
-## Remover um item
+## ➖ Remover um item
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/products/{productId}/stock/remove" scope="stock:write" />
 
@@ -53,13 +57,13 @@ Responde com o produto atualizado. O estoque pode ter no máximo **10.000 itens*
 O `value` protege contra apagar o item errado: se uma venda tirou itens nesse meio-tempo e a posição mudou, a API
 remove a primeira ocorrência de `value`. Se o item já saiu do estoque, `409`.
 
-## Esvaziar
+## 🧹 Esvaziar
 
 <Endpoint method="DELETE" path="/v1/guilds/{guildId}/products/{productId}/stock" scope="stock:write" />
 
 Remove todos os itens do estoque automático e responde com o produto atualizado.
 
-## Histórico de estoque
+## 📈 Histórico de estoque
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/products/{productId}/stock-history" scope="products:read" />
 

@@ -1,27 +1,39 @@
 ---
 title: Visão geral
-icon: Rocket
+icon: TbRocket
 description: Integre sua loja com site próprio, planilha, ERP, automações ou outro bot usando a API pública v1.
 ---
+
+import { KeyRound, Store, Package, Boxes, LayoutList, Ticket, Receipt, Users, Undo2, LifeBuoy, Webhook, Globe, Zap, ShieldCheck, Repeat } from "lucide-react";
+
+<Callout type="hint" title="Resumo">
+  🔌 Conecte sua loja a qualquer sistema. Crie uma chave no `/integracoes`, mande no header `Authorization` e chame `https://api.shopeasy.site/v1/guilds/{guildId}/...`.
+</Callout>
+
+<Cards className="mb-6">
+  <Card icon={<ShieldCheck className="text-primary" />} title="🔐 Chave com escopos" description="Cada chave só faz o que você liberar" />
+  <Card icon={<Repeat className="text-primary" />} title="🔁 Retentativa segura" description="Idempotency-Key evita ações em dobro" />
+  <Card icon={<Zap className="text-primary" />} title="⚡ Webhooks assinados" description="Eventos da loja em tempo real" />
+</Cards>
 
 A **API pública v1** dá acesso à sua loja por código: produtos, estoque, catálogos, cupons, vendas, pedidos,
 clientes, reembolsos, tickets e webhooks de eventos.
 
-## Endereço
+## 🌐 Endereço
 
 ```
 https://api.shopeasy.site/v1/guilds/{guildId}/...
 ```
 
-`{guildId}` é o ID do seu servidor no Discord (ative o *Modo desenvolvedor* no Discord e clique com o botão direito
+`{guildId}` é o ID do seu servidor no Discord (ative o [Modo desenvolvedor](/docs/uteis/ids) no Discord e clique com o botão direito
 no servidor → **Copiar ID do servidor**).
 
-## Primeiros passos
+## 🏁 Primeiros passos
 
 <Steps>
 <Step>
 
-### Crie uma chave
+### 🔑 Crie uma chave
 
 No Discord, use `/integracoes` → **API** → **Criar chave**. Escolha um nome e as permissões que a chave terá
 (veja [Escopos](/docs/dev/v1/escopos)). A chave aparece **uma única vez**: copie e guarde num lugar seguro.
@@ -29,7 +41,7 @@ No Discord, use `/integracoes` → **API** → **Criar chave**. Escolha um nome 
 </Step>
 <Step>
 
-### Envie a chave no header
+### 📨 Envie a chave no header
 
 ```http
 Authorization: Bearer SUA_CHAVE
@@ -38,7 +50,7 @@ Authorization: Bearer SUA_CHAVE
 </Step>
 <Step>
 
-### Faça a primeira chamada
+### 🚀 Faça a primeira chamada
 
 ```bash
 curl https://api.shopeasy.site/v1/guilds/123456789012345678/me \
@@ -61,7 +73,7 @@ curl https://api.shopeasy.site/v1/guilds/123456789012345678/me \
   terceiros. Se ela vazar, apague a chave no `/integracoes` e crie outra: a revogação vale na requisição seguinte.
 </Callout>
 
-## Regras gerais
+## 📐 Regras gerais
 
 | Item | Como funciona |
 |---|---|
@@ -74,7 +86,7 @@ curl https://api.shopeasy.site/v1/guilds/123456789012345678/me \
 | Concorrência | `PATCH` de produto e catálogo aceita `expectedUpdatedAt`: se o item mudou depois disso, `409` |
 | Plano | Recursos pagos (catálogos, criar/editar cupons) seguem a mesma regra do bot: sem o plano, `402` |
 
-## Retentativas seguras (idempotência)
+## 🔁 Retentativas seguras (idempotência)
 
 Em `POST`, `PATCH`, `PUT` e `DELETE`, envie um `Idempotency-Key` único por operação. Se a conexão cair e você repetir
 a chamada com a mesma chave, a API devolve a **mesma resposta** em vez de executar de novo (nada de produto
@@ -88,7 +100,7 @@ duplicado ou saldo creditado duas vezes).
 Idempotency-Key: 6f1c2a8e-4b0d-4a6e-9d3c-0e9a7b1f2c55
 ```
 
-## Limites de requisições
+## ⏱️ Limites de requisições
 
 | Limite | Valor |
 |---|---|
@@ -98,7 +110,7 @@ Idempotency-Key: 6f1c2a8e-4b0d-4a6e-9d3c-0e9a7b1f2c55
 
 Ao passar do limite a resposta é `429` com o header `Retry-After` (segundos para tentar de novo).
 
-## Erros
+## 🚨 Erros
 
 Todo erro tem o mesmo formato:
 
@@ -123,19 +135,19 @@ Todo erro tem o mesmo formato:
 | 429 | — | Limite de requisições (veja `Retry-After`) |
 | 503 | `AUTH_BUSY` | Verificação de chave momentaneamente ocupada: repita após `Retry-After` |
 
-## Recursos
+## 🧭 Recursos
 
 <Cards>
-  <Card title="Escopos" description="O que cada chave pode fazer" href="/docs/dev/v1/escopos" />
-  <Card title="Loja" description="Plano, chave e horário de funcionamento" href="/docs/dev/v1/loja" />
-  <Card title="Produtos" description="Criar, editar, listar e remover" href="/docs/dev/v1/produtos" />
-  <Card title="Estoque" description="Itens do estoque automático e histórico" href="/docs/dev/v1/estoque" />
-  <Card title="Catálogos" description="Agrupar produtos num menu" href="/docs/dev/v1/catalogos" />
-  <Card title="Cupons" description="Descontos por porcentagem" href="/docs/dev/v1/cupons" />
-  <Card title="Vendas e pedidos" description="Vendas, estatísticas, pedidos e reembolso" href="/docs/dev/v1/vendas" />
-  <Card title="Clientes" description="Saldo, pontos e tags" href="/docs/dev/v1/clientes" />
-  <Card title="Reembolsos" description="Pedidos de reembolso" href="/docs/dev/v1/reembolsos" />
-  <Card title="Tickets" description="Prioridade e categoria" href="/docs/dev/v1/tickets" />
-  <Card title="Webhooks" description="Receba eventos da loja na sua URL" href="/docs/dev/v1/webhooks" />
-  <Card title="Rotas abertas" description="Rotas que não precisam de chave" href="/docs/dev/v1/rotas-abertas" />
+  <Card icon={<KeyRound className="text-primary" />} title="🔐 Escopos" description="O que cada chave pode fazer" href="/docs/dev/v1/escopos" />
+  <Card icon={<Store className="text-primary" />} title="🏪 Loja" description="Plano, chave e horário de funcionamento" href="/docs/dev/v1/loja" />
+  <Card icon={<Package className="text-primary" />} title="📦 Produtos" description="Criar, editar, listar e remover" href="/docs/dev/v1/produtos" />
+  <Card icon={<Boxes className="text-primary" />} title="🗃️ Estoque" description="Itens do estoque automático e histórico" href="/docs/dev/v1/estoque" />
+  <Card icon={<LayoutList className="text-primary" />} title="🗂️ Catálogos" description="Agrupar produtos num menu" href="/docs/dev/v1/catalogos" />
+  <Card icon={<Ticket className="text-primary" />} title="🏷️ Cupons" description="Descontos por porcentagem" href="/docs/dev/v1/cupons" />
+  <Card icon={<Receipt className="text-primary" />} title="💳 Vendas e pedidos" description="Vendas, estatísticas, pedidos e reembolso" href="/docs/dev/v1/vendas" />
+  <Card icon={<Users className="text-primary" />} title="👥 Clientes" description="Saldo, pontos e tags" href="/docs/dev/v1/clientes" />
+  <Card icon={<Undo2 className="text-primary" />} title="↩️ Reembolsos" description="Pedidos de reembolso" href="/docs/dev/v1/reembolsos" />
+  <Card icon={<LifeBuoy className="text-primary" />} title="🎫 Tickets" description="Prioridade e categoria" href="/docs/dev/v1/tickets" />
+  <Card icon={<Webhook className="text-primary" />} title="📡 Webhooks" description="Receba eventos da loja na sua URL" href="/docs/dev/v1/webhooks" />
+  <Card icon={<Globe className="text-primary" />} title="🌍 Rotas abertas" description="Rotas que não precisam de chave" href="/docs/dev/v1/rotas-abertas" />
 </Cards>

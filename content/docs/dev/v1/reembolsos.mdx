@@ -1,13 +1,17 @@
 ---
 title: Reembolsos
-icon: Undo2
+icon: TbArrowBackUp
 description: Pedidos de reembolso abertos por clientes ou pelo seu sistema.
 ---
+
+<Callout type="hint" title="Resumo">
+  ↩️ Registre e resolva pedidos de reembolso. Aprovar marca a venda como reembolsada, mas não devolve o dinheiro sozinho.
+</Callout>
 
 Um **pedido de reembolso** é um registro para você analisar: abrir ou aprovar **não** move dinheiro. Para devolver
 o dinheiro pelo gateway, use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-venda).
 
-## O objeto reembolso
+## 🧩 O objeto reembolso
 
 ```json
 {
@@ -24,7 +28,7 @@ o dinheiro pelo gateway, use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-v
 
 `status`: `pending`, `approved` ou `rejected`. Quando resolvido pela API, `resolvedBy` é `api:<id da chave>`.
 
-## Listar
+## 📋 Listar
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/refunds" scope="refunds:read" />
 
@@ -40,11 +44,11 @@ o dinheiro pelo gateway, use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-v
 { "items": [ { "id": "b7d0…", "status": "pending" } ], "page": 1, "limit": 50 }
 ```
 
-## Ver
+## 🔍 Ver
 
 <Endpoint method="GET" path="/v1/guilds/{guildId}/refunds/{refundId}" scope="refunds:read" />
 
-## Abrir
+## 📝 Abrir
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/refunds" scope="refunds:write" />
 
@@ -58,7 +62,7 @@ o dinheiro pelo gateway, use [Reembolsar venda](/docs/dev/v1/vendas#reembolsar-v
 
 Responde `201` e dispara `refund.requested`.
 
-## Aprovar ou recusar
+## ⚖️ Aprovar ou recusar
 
 <Endpoint method="POST" path="/v1/guilds/{guildId}/refunds/{refundId}/resolve" scope="refunds:write" />
 
