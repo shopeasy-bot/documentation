@@ -6,11 +6,10 @@ export function PaymentsSection() {
       <div className="wrap">
         <div className="pay-head">
           <h2 id="pay-title" className="h2">Receba pelo gateway que você já usa.</h2>
-          <p className="lead">Conecte sua conta e o pagamento cai direto nela. O ShopEasy confirma a compra e entrega o produto.</p>
+          <p className="lead">O dinheiro cai direto na sua conta.</p>
         </div>
         <div className="fee">
-          <span className="cond num">0%</span><span><b>de comissão do ShopEasy sobre as suas vendas.</b>
-          Nenhuma porcentagem fica com a gente. O gateway que você escolher cobra a taxa dele, como em qualquer loja.</span>
+          <span className="cond num">0%</span><span><b>de comissão do ShopEasy.</b> Só a taxa do seu gateway.</span>
         </div>
 
         <div className="filters" role="group" aria-label="Filtrar por forma de pagamento">
@@ -40,7 +39,7 @@ export function PaymentsSection() {
         <div className="wallet">
           <div className="wallet-copy">
             <h3 className="h3" style={{ fontSize: "30px", fontVariationSettings: "'wdth' 104" }}>Ainda não tem gateway? Use a Carteira ShopEasy.</h3>
-            <p className="lead">Ela é criada no primeiro pagamento e funciona no plano grátis. Você consulta o saldo e pede o saque por PIX no próprio bot, com <b>/carteira</b>.</p>
+            <p className="lead">Funciona no plano grátis. Saque por PIX com <b>/carteira</b>.</p>
           </div>
           <div className="wallet-shot dc" style={{ padding: "6px 0" }}>
             <div className="dc-msg">

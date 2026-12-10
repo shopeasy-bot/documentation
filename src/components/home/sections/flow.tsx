@@ -5,14 +5,14 @@ export function FlowSection() {
       <div className="wrap">
         <div className="flow-head">
           <h2 id="flow-title" className="h2">Do clique em Comprar até a DM do cliente.</h2>
-          <p className="lead">Cada venda acontece dentro do seu servidor, sem site externo e sem você precisar estar online.</p>
+          <p className="lead">Tudo dentro do seu servidor, mesmo com você offline.</p>
         </div>
 
         <ol className="flow-steps" role="tablist" aria-label="Etapas da venda">
-          <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span className="n">1</span><span className="t">O cliente escolhe o produto</span><span className="d">Você publica o produto num canal com <b>/produto criar</b>. O painel mostra preço, estoque e o botão de compra.</span></button></li>
-          <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabIndex={-1}><span className="n">2</span><span className="t">Um carrinho privado abre</span><span className="d">O bot cria um canal só para aquele cliente, onde ele ajusta a quantidade e aplica cupom.</span></button></li>
-          <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabIndex={-1}><span className="n">3</span><span className="t">Ele paga como preferir</span><span className="d">PIX, cartão, cripto ou saldo da loja. O valor é calculado pelo ShopEasy, não pelo cliente.</span></button></li>
-          <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabIndex={-1}><span className="n">4</span><span className="t">O produto chega na hora</span><span className="d">Assim que o gateway confirma, o bot entrega o item do estoque na DM e registra a venda.</span></button></li>
+          <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span className="n">1</span><span className="t">O cliente escolhe o produto</span></button></li>
+          <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabIndex={-1}><span className="n">2</span><span className="t">Um carrinho privado abre</span></button></li>
+          <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabIndex={-1}><span className="n">3</span><span className="t">Ele paga como preferir</span></button></li>
+          <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabIndex={-1}><span className="n">4</span><span className="t">O produto chega na hora</span></button></li>
         </ol>
 
         <div className="flow-screen">

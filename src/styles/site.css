@@ -1387,3 +1387,49 @@ img { height: auto; }
     .hero-checks { flex-direction: column; }
   }
 }
+
+/* ===== Home enxuta (10/12): listas compactas, sem parágrafos ===== */
+.se {
+  .eco .wrap { display: block; }
+  .eco-head { position: static; max-width: 760px; }
+  .eco-list { margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s6) 32px; }
+  .eco-group + .eco-group { margin-top: 0; }
+  .eco-group h3 { font-size: 40px; }
+  .eco-group li { grid-template-columns: 36px minmax(0, 1fr); padding: 12px 0; align-items: center; }
+  .eco-group li b { font-size: 16.5px; }
+  .eco-group li .cmd { display: none; }
+  .eco-group .itile { width: 36px; height: 36px; }
+
+  .gw { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .gw li, .gw li:not(:nth-child(3n + 1)) { padding: 14px 16px; border-left: 0; }
+  .gw li { grid-template-columns: 44px minmax(0, 1fr); column-gap: 12px; box-shadow: inset -1px 0 0 var(--linha); }
+  .gw li > .lg { grid-row: span 2; width: 44px; height: 44px; }
+  .gw li strong { font-size: 24px; }
+  .gw li span { font-size: 13.5px; }
+  .gw li em { display: none; }
+
+  .safe-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: var(--s5); }
+  .safe-grid b { font-size: 16px; }
+
+  .integ-grid li { padding-bottom: 20px; }
+
+  @media (max-width: 1020px) {
+    .eco-list { grid-template-columns: 1fr; }
+    .gw { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .safe-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
+    .eco-group h3 { font-size: 34px; }
+    .gw li strong { font-size: 19px; }
+    .gw li { padding: 12px 10px; }
+    .safe-grid { grid-template-columns: 1fr 1fr; }
+  }
+}
+@media (max-width: 680px) {
+  .se .integ-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .se .integ-grid li { padding: 14px; }
+  .se .integ-top { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .se .integ-top .tag { font-size: 11px; }
+  .se .integ-kind { display: none; }
+  .se .integ-grid li b { font-size: 16px; }
+}

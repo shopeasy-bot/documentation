@@ -6,14 +6,7 @@ export function DashboardSection() {
       <div className="wrap">
         <div className="dash-copy">
           <h2 id="dash-title" className="h2">Pelo Discord ou pela dashboard.</h2>
-          <p className="lead">Produtos, vendas, pagamentos e marketplace também ficam na dashboard web, com gráficos de vendas e acesso pelo celular.</p>
-          <ul>
-            <li>Vendas e pedidos <span>receita, ticket médio, pendentes</span></li>
-            <li>Produtos e estoque <span>criar, editar, repor</span></li>
-            <li>Pagamentos <span>conecte gateways</span></li>
-            <li>Marketplace <span>publicação e análise</span></li>
-            <li>Alertas de venda <span>navegador e WhatsApp</span></li>
-          </ul>
+          <p className="lead">Gerencie a loja também pelo navegador ou celular.</p>
           <div className="hero-actions"><a className="btn btn-ink" href="/login">Abrir a dashboard</a></div>
         </div>
         <div className="dash-shots">
