@@ -4,6 +4,7 @@ import { cn } from "@/lib/cn";
 import { Poppins } from "next/font/google";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { PageHero } from "@/components/site/site-shell";
 
 export const metadata: Metadata = {
   title: "Termos de Uso - ShopEasy",
@@ -19,54 +20,35 @@ export const metadata: Metadata = {
   },
 };
 
-const poppins = Poppins({ subsets: ["latin"], weight: "500" });
-
 export default function TermsPage() {
   return (
-    <main className="flex flex-1 flex-col z-10 items-center justify-start text-center gap-12 px-4 min-h-screen pt-20 pb-20">
-      <FlareDecoration />
-      <GridDecoration
-        width={60}
-        height={60}
-        className={cn(
-          "[mask-image:linear-gradient(-160deg,white,transparent,transparent)] opacity-30"
-        )}
-      />
-
-      <div className="max-w-4xl w-full text-left motion-preset-expand motion-delay-[100ms]">
-        <h1
-          className={`${poppins.className} text-4xl lg:text-5xl font-bold mb-8 bg-gradient-to-r 
-            dark:from-white from-black dark:to-neutral-400 to-neutral-500 bg-clip-text text-transparent
-            tracking-tight leading-none
-          `}
-        >
-          Termos de Serviço e Política de Privacidade
-        </h1>
-
-        <div className="space-y-8 text-neutral-400">
+    <main>
+      <PageHero narrow title="Termos de Serviço e Política de Privacidade" lead="As regras de uso do ShopEasy e como tratamos os seus dados." />
+      <section className="page">
+        <div className="wrap">
+          <article className="prose">
           <section>
             <h2
-              className={`${poppins.className} text-2xl font-semibold mb-4 text-white`}
             >
               1. Termos de Serviço
             </h2>
-            <p className="mb-4">
+            <p>
               Bem-vindo ao ShopEasy! Ao utilizar nossos serviços, você concorda
               em cumprir estes termos e condições de uso. Se não concordar com
               qualquer parte, não utilize nossos serviços.
             </p>
-            <p className="mb-4">
+            <p>
               O ShopEasy é um bot de Discord que fornece{" "}
-              <span className="font-bold">
+              <strong>
                 uma ferramenta para automatizar e gerenciar lojas e transações
                 em servidores
-              </span>
+              </strong>
               . Nós{" "}
-              <span className="font-bold">
+              <strong>
                 não vendemos produtos nem participamos das transações
-              </span>{" "}
+              </strong>{" "}
               realizadas pelos usuários. Cada usuário é{" "}
-              <span className="font-bold">totalmente responsável</span> por seus
+              <strong>totalmente responsável</strong> por seus
               próprios produtos, preços e conformidade legal.
             </p>
             <p>
@@ -79,20 +61,18 @@ export default function TermsPage() {
 
           <section>
             <h2
-              className={`${poppins.className} text-2xl font-semibold mb-4 text-white`}
             >
               2. Política de Privacidade
             </h2>
-            <p className="mb-4">
+            <p>
               A privacidade é importante. Esta política descreve como coletamos
               e usamos dados mínimos necessários para operar o ShopEasy.
             </p>
             <h3
-              className={`${poppins.className} text-xl font-semibold mb-2 text-white`}
             >
               2.1. Coleta de Dados
             </h3>
-            <ul className="list-disc list-inside space-y-2 mb-4">
+            <ul>
               <li>IDs de usuários e servidores Discord para operar o bot.</li>
               <li>
                 Dados relacionados a transações dentro do servidor para
@@ -103,17 +83,16 @@ export default function TermsPage() {
                 bot.
               </li>
             </ul>
-            <p className="mb-4">
+            <p>
               Não coletamos mensagens privadas, informações pessoais fora do
               contexto de IDs de Discord, ou dados desnecessários.
             </p>
 
             <h3
-              className={`${poppins.className} text-xl font-semibold mb-2 text-white`}
             >
               2.2. Uso de Dados
             </h3>
-            <ul className="list-disc list-inside space-y-2 mb-4">
+            <ul>
               <li>Manter e operar as funcionalidades do bot.</li>
               <li>Melhorar a experiência do usuário.</li>
               <li>Fornecer suporte técnico.</li>
@@ -121,28 +100,25 @@ export default function TermsPage() {
             </ul>
 
             <h3
-              className={`${poppins.className} text-xl font-semibold mb-2 text-white`}
             >
               2.3. Compartilhamento de Dados
             </h3>
-            <p className="mb-4">
+            <p>
               Não vendemos ou compartilhamos dados com terceiros, exceto quando
               exigido por lei ou para proteger nossos direitos. Apenas pessoal
               autorizado acessa os dados para manutenção e desenvolvimento.
             </p>
 
             <h3
-              className={`${poppins.className} text-xl font-semibold mb-2 text-white`}
             >
               2.4. Seus Direitos
             </h3>
-            <p className="mb-4">
+            <p>
               Você pode solicitar acesso, correção ou exclusão dos seus dados
               armazenados pelo ShopEasy através do nosso suporte no Discord.
             </p>
 
             <h3
-              className={`${poppins.className} text-xl font-semibold mb-2 text-white`}
             >
               2.5. Alterações
             </h3>
@@ -154,16 +130,15 @@ export default function TermsPage() {
 
           <section>
             <h2
-              className={`${poppins.className} text-2xl font-semibold mb-4 text-white`}
             >
               3. Responsabilidade do Usuário
             </h2>
             <p>
               O ShopEasy fornece apenas a ferramenta para vendas e automação.
               Todo conteúdo, produto ou transação realizada por usuários é de{" "}
-              <span className="font-bold">
+              <strong>
                 responsabilidade exclusiva do próprio usuário
-              </span>
+              </strong>
               . Nós não nos responsabilizamos por disputas, ilegalidades ou
               problemas de transações.
             </p>
@@ -171,7 +146,6 @@ export default function TermsPage() {
 
           <section>
             <h2
-              className={`${poppins.className} text-2xl font-semibold mb-4 text-white`}
             >
               4. Contato
             </h2>
@@ -180,17 +154,9 @@ export default function TermsPage() {
               contato via nosso servidor de suporte no Discord.
             </p>
           </section>
+      </article>
         </div>
-      </div>
-
-      <div className="motion-preset-expand motion-delay-[200ms]">
-        <Link
-          href="/"
-          className="text-neutral-500 dark:text-neutral-400 hover:text-emerald-400 transition-colors duration-300 text-sm"
-        >
-          ← Voltar para início
-        </Link>
-      </div>
+      </section>
     </main>
   );
 }

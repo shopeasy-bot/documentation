@@ -1,13 +1,11 @@
 "use client"
 
 import { useUser } from "@/context/user"
-import { JetBrains_Mono } from "next/font/google"
 import Link from "next/link"
 import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import { FiLogIn, FiLogOut } from "react-icons/fi"
 
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" })
 
 export function UserButton() {
   const { user, loading, logout } = useUser()
@@ -23,18 +21,17 @@ export function UserButton() {
   }, [])
 
   if (loading) {
-    return <div className="w-8 h-8 rounded-full bg-neutral-800 animate-pulse" />
+    return <div className="w-8 h-8 rounded-full bg-fd-muted animate-pulse" />
   }
 
   if (!user) {
     return (
       <Link
         href="/login"
-        className="group relative inline-flex items-center justify-center gap-2 px-5 py-2 rounded-full overflow-hidden bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-sm font-medium shadow-lg shadow-emerald-500/20 transition-all duration-300 hover:shadow-emerald-500/30 hover:shadow-xl hover:scale-105 active:scale-95"
+        className="inline-flex items-center justify-center gap-2 px-4 h-9 rounded-lg bg-[#0a1f16] text-white text-sm font-semibold transition-colors hover:bg-[#05301f]"
       >
-        <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.25),rgba(255,255,255,0))] group-hover:translate-x-full duration-500 transition-transform" />
-        <FiLogIn className="w-4 h-4 relative z-10" />
-        <span className="relative z-10">Login</span>
+        <FiLogIn className="w-4 h-4" />
+        <span>Entrar</span>
       </Link>
     )
   }
@@ -43,7 +40,7 @@ export function UserButton() {
     <div ref={ref} className="relative">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-neutral-700/50 bg-neutral-900/50 backdrop-blur-sm hover:bg-neutral-800/60 transition-all duration-200"
+        className="flex items-center gap-2 px-3 py-1.5 rounded-full border border-fd-border bg-fd-card hover:bg-fd-muted transition-all duration-200"
       >
         <Image
           src={user.avatarUrl}
@@ -53,11 +50,11 @@ export function UserButton() {
           className="rounded-full"
           unoptimized
         />
-        <span className={`${jetbrains.className} text-xs text-neutral-200 max-w-[100px] truncate`}>
+        <span className={`text-sm font-semibold text-fd-foreground max-w-[100px] truncate`}>
           {user.globalName}
         </span>
         <svg
-          className={`w-3 h-3 text-neutral-400 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
+          className={`w-3 h-3 text-fd-muted-foreground transition-transform duration-200 ${open ? "rotate-180" : ""}`}
           fill="none"
           viewBox="0 0 24 24"
           stroke="currentColor"
@@ -67,10 +64,10 @@ export function UserButton() {
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full mt-2 w-48 rounded-2xl border border-neutral-700/50 bg-neutral-900/95 backdrop-blur-sm shadow-xl overflow-hidden z-50">
-          <div className="px-3 py-2.5 border-b border-neutral-800/80">
-            <p className="text-xs font-medium text-neutral-300 truncate">{user.globalName}</p>
-            <p className="text-[10px] text-neutral-500 truncate">@{user.username}</p>
+        <div className="absolute right-0 top-full mt-2 w-48 rounded-2xl border border-fd-border bg-fd-popover shadow-xl overflow-hidden z-50">
+          <div className="px-3 py-2.5 border-b border-fd-border">
+            <p className="text-sm font-semibold text-fd-foreground truncate">{user.globalName}</p>
+            <p className="text-xs text-fd-muted-foreground truncate">@{user.username}</p>
           </div>
           <div className="p-1">
             <button
@@ -78,7 +75,7 @@ export function UserButton() {
                 setOpen(false)
                 await logout()
               }}
-              className={`${jetbrains.className} flex items-center gap-2 w-full px-3 py-2 rounded-xl text-xs text-red-400 hover:bg-red-500/10 transition-all duration-150`}
+              className={`flex items-center gap-2 w-full px-3 py-2 rounded-xl text-sm font-semibold text-[#b42318] hover:bg-red-500/10 transition-all duration-150`}
             >
               <FiLogOut className="w-3.5 h-3.5" />
               Sair

@@ -1,7 +1,7 @@
 import { Analytics } from '@vercel/analytics/next';
 import './global.css';
 import { RootProvider } from 'fumadocs-ui/provider/next';
-import { Inter } from 'next/font/google';
+import { archivo, ggsans } from '@/components/site/fonts';
 import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { absoluteUrl, siteUrl } from '@/lib/site';
@@ -9,9 +9,6 @@ import { JsonLd } from '@/components/json-ld';
 import { UserProvider } from '@/context/user';
 import { CrispChat, HelpBubble } from '@/components/crisp';
 
-const inter = Inter({
-  subsets: ['latin'],
-});
 
 export const metadata: Metadata = {
   title: 'ShopEasy - Bot vendas Gratis',
@@ -96,7 +93,7 @@ const organizationJsonLd = [
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-br" data-theme="dark" className={`${inter.className} dark`} suppressHydrationWarning>
+    <html lang="pt-br" className={`${archivo.variable} ${ggsans.variable}`} suppressHydrationWarning>
       <body className="flex flex-col min-h-screen">
         <JsonLd data={organizationJsonLd} />
         <RootProvider    
@@ -113,8 +110,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             }
           }}
             theme={{
-               defaultTheme: "dark",
-               forcedTheme: "dark",
+               defaultTheme: "light",
+               forcedTheme: "light",
             }}>
               
             <UserProvider>

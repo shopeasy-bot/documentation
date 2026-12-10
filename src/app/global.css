@@ -76,3 +76,40 @@
     animation: none;
   }
 }
+
+/* Tema da documentação e das partes do Fumadocs: claro, nas cores do site (papel, tinta e menta). */
+:root {
+  --color-fd-background: #eef3ef;
+  --color-fd-foreground: #0a1f16;
+  --color-fd-muted: #e2eae4;
+  --color-fd-muted-foreground: #43554c;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #0a1f16;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #0a1f16;
+  --color-fd-border: rgb(10 31 22 / 0.13);
+  --color-fd-primary: #007a52;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #e2eae4;
+  --color-fd-secondary-foreground: #0a1f16;
+  --color-fd-accent: rgb(1 213 146 / 0.18);
+  --color-fd-accent-foreground: #0a1f16;
+  --color-fd-ring: #01d592;
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  background: var(--color-fd-background);
+  color: var(--color-fd-foreground);
+}
+
+/* Títulos da documentação com o mesmo desenho do site */
+#nd-page h1, .prose h1, .prose h2 {
+  font-variation-settings: "wdth" 106;
+  letter-spacing: -0.02em;
+}
+#nd-page h1 { font-weight: 780; }
+.prose :where(a):not(:where(.not-prose, .not-prose *)) {
+  text-decoration-color: #00b97e;
+}
