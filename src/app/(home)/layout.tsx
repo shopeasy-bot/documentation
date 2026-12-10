@@ -1,13 +1,11 @@
-import type { ReactNode } from 'react';
-import { HomeLayout } from 'fumadocs-ui/layouts/home';
-import { baseOptions } from '@/app/layout.config';
-import { Footer } from '@/components/footer';
+import type { ReactNode } from "react"
+import { SiteShell } from "@/components/site/site-shell"
 
+/** Páginas do site (planos, suporte, termos, blog...) no visual novo, com o mesmo menu e rodapé da home. */
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <HomeLayout {...baseOptions}>
-      {children}
-      <Footer />
-    </HomeLayout>
-  );
+    <SiteShell>
+      <div className="page-main">{children}</div>
+    </SiteShell>
+  )
 }
