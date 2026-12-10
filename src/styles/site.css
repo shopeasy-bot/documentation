@@ -1329,3 +1329,20 @@ img { height: auto; }
 .se .phone-dock { position: absolute; left: 30px; right: 30px; bottom: 34px; display: flex; justify-content: space-between; }
 .se .phone-dock span { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgb(255 255 255 / .12); backdrop-filter: blur(10px); }
 .se .phone-dock svg { width: 20px; height: 20px; color: #fff; }
+
+/* Hero: benefícios abaixo do botão principal */
+.se {
+  .hero-perks { list-style: none; margin: var(--s6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 760px;
+    border-radius: 18px; background: rgb(255 255 255 / .24); box-shadow: inset 0 0 0 1px rgb(17 19 24 / .08); backdrop-filter: blur(6px); }
+  .hero-perks li { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 12px; align-items: center; padding: 14px 16px; }
+  .hero-perks li + li { box-shadow: inset 1px 0 0 rgb(17 19 24 / .1); }
+  .hp-ic { width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center; background: var(--tinta); color: var(--mint); }
+  .hp-ic .ic { width: 19px; height: 19px; }
+  .hp-text { display: grid; gap: 1px; line-height: 1.3; }
+  .hp-text b { font-size: 15.5px; font-weight: 680; }
+  .hp-text small { font-size: 13.5px; color: rgb(17 19 24 / .7); }
+  @media (max-width: 680px) {
+    .hero-perks { grid-template-columns: minmax(0, 1fr); }
+    .hero-perks li + li { box-shadow: inset 0 1px 0 rgb(17 19 24 / .1); }
+  }
+}

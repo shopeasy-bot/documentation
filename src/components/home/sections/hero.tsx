@@ -12,7 +12,11 @@ export function HeroSection() {
             <a className="btn btn-ink btn-lg" href="/invite"><svg className="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Iniciar sua loja agora</a>
             <a className="link" href="#como-funciona">Ver como funciona</a>
           </div>
-          <ul className="hero-points"><li><svg className="ic" aria-hidden="true"><use href="#i-circle-check"/></svg>Grátis para começar, sem cartão</li><li><svg className="ic" aria-hidden="true"><use href="#i-badge-percent"/></svg>0% de comissão do ShopEasy</li><li><svg className="ic" aria-hidden="true"><use href="#i-zap"/></svg>Entrega automática na DM</li></ul>
+          <ul className="hero-perks">
+            <li><span className="hp-ic"><svg className="ic" aria-hidden="true"><use href="#i-circle-check"/></svg></span><span className="hp-text"><b>Grátis para começar</b><small>Sem cartão de crédito</small></span></li>
+            <li><span className="hp-ic"><svg className="ic" aria-hidden="true"><use href="#i-badge-percent"/></svg></span><span className="hp-text"><b>0% de comissão</b><small>Nada fica com a gente</small></span></li>
+            <li><span className="hp-ic"><svg className="ic" aria-hidden="true"><use href="#i-zap"/></svg></span><span className="hp-text"><b>Entrega automática</b><small>Na DM, 24 horas por dia</small></span></li>
+          </ul>
         </div>
 
         <div className="hero-stage">
