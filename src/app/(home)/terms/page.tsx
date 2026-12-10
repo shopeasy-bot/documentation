@@ -1,8 +1,3 @@
-import { GridDecoration } from "@/components/decoration/Grid";
-import { FlareDecoration } from "@/components/decoration/Flare";
-import { cn } from "@/lib/cn";
-import { Poppins } from "next/font/google";
-import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/site-shell";
 

@@ -2,16 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react"
 import { useParams } from "next/navigation"
-import { Poppins, JetBrains_Mono } from "next/font/google"
-import { FiBell, FiCheckCircle, FiAlertTriangle, FiShield, FiLoader } from "react-icons/fi"
-import { GridDecoration } from "@/components/decoration/Grid"
-import { FlareDecoration } from "@/components/decoration/Flare"
-import { Badge } from "@/components/ui/badge"
-import { Card } from "@/components/ui/card"
-import { cn } from "@/lib/cn"
+import { Icon, type IconName } from "@/components/site/icon"
 
-const poppins = Poppins({ subsets: ["latin"], weight: ["400", "500", "600", "700"] })
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" })
 
 interface PreviewData {
   guildId: string
@@ -168,174 +160,59 @@ export default function NotificationAuthorizePage() {
     }
   }, [preview, token])
 
+  const result: Partial<Record<Stage, { icon: IconName; tone: "ok" | "warn" | "err"; title: string; text: string }>> = {
+    invalid: { icon: "warning", tone: "err", title: "Link inválido ou expirado", text: "Este link de autorização não vale mais. Gere um novo pelo menu de Integrações do bot no Discord." },
+    success: { icon: "circle-check", tone: "ok", title: "Notificações ativadas", text: "Você vai receber um aviso neste navegador sempre que uma venda for feita neste servidor." },
+    "success-no-push": { icon: "circle-check", tone: "ok", title: "Autorização confirmada", text: errorMessage || "A autorização foi confirmada, mas não foi possível ativar as notificações neste navegador. Você pode tentar de novo mais tarde por este mesmo link." },
+    denied: { icon: "warning", tone: "warn", title: "O navegador bloqueou as notificações", text: "A autorização foi confirmada, mas o navegador não tem permissão para mostrar notificações. Ative as notificações deste site nas configurações do navegador e abra este link de novo." },
+    error: { icon: "warning", tone: "err", title: "Não foi possível autorizar", text: errorMessage },
+  }
+  const done = result[stage]
+
   return (
-    <main className="flex flex-1 flex-col z-10 items-center justify-center px-4 py-16 relative min-h-screen">
-      <FlareDecoration />
-
-      <div className="max-w-2xl w-full space-y-10">
-        <div className="text-center space-y-6 motion-preset-expand motion-delay-[100ms]">
-          <div className="relative inline-block">
-            <div className="absolute inset-0 bg-emerald-500/20 rounded-full blur-lg" />
-            <Badge
-              variant="outline"
-              className="relative bg-emerald-500/10 border-emerald-500/30 text-emerald-400 px-6 py-2 text-sm font-medium backdrop-blur-sm"
-            >
-              <FiBell className="w-4 h-4 mr-2" />
-              Notificações de Vendas
-            </Badge>
-          </div>
-
-          <h1
-            className={`${poppins.className} text-3xl lg:text-5xl font-bold bg-gradient-to-r
-              dark:from-white from-black dark:to-neutral-400 to-neutral-500 bg-clip-text text-transparent
-              tracking-tight leading-tight
-            `}
-          >
-            Autorizar Notificações
-          </h1>
+    <main>
+      <section className="page-hero narrow">
+        <div className="wrap">
+          <p className="kicker exclusive-kicker"><Icon name="bell" />Alertas de venda</p>
+          <h1 className="display">Autorizar notificações</h1>
         </div>
-
-        <Card className="border-neutral-200/20 dark:border-neutral-800/50 bg-neutral-50/50 dark:bg-neutral-900/50 backdrop-blur-sm p-8 space-y-6 motion-preset-expand motion-delay-[200ms]">
-          {stage === "loading" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <FiLoader className="w-8 h-8 text-emerald-500 animate-spin" />
-              <p className="text-neutral-600 dark:text-neutral-400">Verificando link de autorização...</p>
-            </div>
-          )}
-
-          {stage === "redirecting" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <FiLoader className="w-8 h-8 text-emerald-500 animate-spin" />
-              <p className="text-neutral-600 dark:text-neutral-400">
-                Você precisa entrar com o Discord para continuar. Redirecionando para o login...
+      </section>
+      <section className="page">
+        <div className="wrap">
+          <div className="card form-card notify-card">
+            {(stage === "loading" || stage === "redirecting") && (
+              <p className="notify-wait" aria-live="polite">
+                <Icon name="loader" className="ic spin" />
+                {stage === "loading" ? "Verificando o link de autorização…" : "Você precisa entrar com o Discord para continuar. Abrindo o login…"}
               </p>
-            </div>
-          )}
+            )}
 
-          {stage === "invalid" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-red-500/10 flex items-center justify-center">
-                <FiAlertTriangle className="w-7 h-7 text-red-500" />
-              </div>
-              <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white`}>
-                Link inválido ou expirado
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-                Este link de autorização não é mais válido. Gere um novo link pelo menu de Integrações do bot no
-                Discord.
-              </p>
-            </div>
-          )}
-
-          {(stage === "ready" || stage === "confirming") && preview && (
-            <div className="space-y-6">
-              <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center flex-shrink-0">
-                  <FiShield className="w-6 h-6 text-emerald-500" />
+            {(stage === "ready" || stage === "confirming") && preview && (
+              <>
+                <div className="notify-server">
+                  <span className="itile"><Icon name="shield" /></span>
+                  <div>
+                    <h2 className="section-title">{preview.guildName ?? `Servidor ${preview.guildId}`}</h2>
+                    <p className="muted">Este servidor quer enviar um aviso no seu navegador sempre que uma venda for feita.</p>
+                  </div>
                 </div>
-                <div>
-                  <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white mb-1`}>
-                    {preview.guildName ?? `Servidor ${preview.guildId}`}
-                  </h2>
-                  <p className="text-neutral-600 dark:text-neutral-400 leading-relaxed">
-                    Este servidor quer enviar notificações no seu navegador sempre que uma venda for realizada.
-                  </p>
-                </div>
+                <p className="notice">Ao autorizar, você permite que o ShopEasy envie notificações para este navegador em nome deste servidor. Você pode revogar a autorização a qualquer momento pelo Discord.</p>
+                <button type="button" className="btn btn-ink btn-lg full" onClick={handleAuthorize} disabled={stage === "confirming"}>
+                  {stage === "confirming" ? <><Icon name="loader" className="ic spin" />Autorizando…</> : <><Icon name="bell" />Autorizar notificações</>}
+                </button>
+              </>
+            )}
+
+            {done && (
+              <div className={`notify-result ${done.tone}`} role="status">
+                <span className="notify-ic"><Icon name={done.icon} /></span>
+                <h2 className="section-title">{done.title}</h2>
+                <p className="muted">{done.text}</p>
               </div>
-
-              <div className="rounded-xl border border-neutral-200/20 dark:border-neutral-800/50 bg-neutral-100/50 dark:bg-neutral-800/30 p-4 text-sm text-neutral-600 dark:text-neutral-400">
-                Ao autorizar, você permite que a ShopEasy envie notificações push para este navegador em nome deste
-                servidor. Você pode revogar essa autorização a qualquer momento pelo Discord.
-              </div>
-
-              <button
-                type="button"
-                onClick={handleAuthorize}
-                disabled={stage === "confirming"}
-                className={cn(
-                  `${jetbrains.className} group relative w-full inline-flex items-center justify-center gap-3 px-8 py-4 rounded-full overflow-hidden bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-medium shadow-lg transition-all hover:shadow-emerald-500/25 hover:shadow-2xl active:opacity-90 duration-300`,
-                  stage === "confirming" ? "opacity-70 cursor-not-allowed" : "hover:scale-[1.02] cursor-pointer",
-                )}
-              >
-                {stage === "confirming" ? (
-                  <>
-                    <FiLoader className="w-5 h-5 animate-spin" />
-                    Autorizando...
-                  </>
-                ) : (
-                  <>
-                    <FiBell className="w-5 h-5" />
-                    Autorizar Notificações
-                  </>
-                )}
-              </button>
-            </div>
-          )}
-
-          {stage === "success" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <FiCheckCircle className="w-7 h-7 text-emerald-500" />
-              </div>
-              <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white`}>
-                Notificações ativadas com sucesso
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-                Você vai receber uma notificação neste navegador sempre que uma venda for realizada neste servidor.
-              </p>
-            </div>
-          )}
-
-          {stage === "success-no-push" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <FiCheckCircle className="w-7 h-7 text-emerald-500" />
-              </div>
-              <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white`}>
-                Autorização confirmada
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-                {errorMessage ||
-                  "A autorização foi confirmada, mas não foi possível ativar notificações push neste navegador. Você pode tentar novamente mais tarde por este mesmo link."}
-              </p>
-            </div>
-          )}
-
-          {stage === "denied" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-yellow-500/10 flex items-center justify-center">
-                <FiAlertTriangle className="w-7 h-7 text-yellow-500" />
-              </div>
-              <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white`}>
-                Permissão de notificação negada
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 max-w-md">
-                A autorização foi confirmada, mas o navegador não tem permissão para exibir notificações. Ative as
-                notificações para este site nas configurações do navegador e volte a este link para tentar
-                novamente.
-              </p>
-            </div>
-          )}
-
-          {stage === "error" && (
-            <div className="flex flex-col items-center gap-4 py-8 text-center">
-              <div className="w-14 h-14 rounded-full bg-red-500/10 flex items-center justify-center">
-                <FiAlertTriangle className="w-7 h-7 text-red-500" />
-              </div>
-              <h2 className={`${poppins.className} text-xl font-semibold text-neutral-900 dark:text-white`}>
-                Não foi possível autorizar
-              </h2>
-              <p className="text-neutral-600 dark:text-neutral-400 max-w-md">{errorMessage}</p>
-            </div>
-          )}
-        </Card>
-      </div>
-
-      <GridDecoration
-        width={60}
-        height={60}
-        className={cn("[mask-image:linear-gradient(-160deg,white,transparent,transparent)] opacity-30")}
-      />
+            )}
+          </div>
+        </div>
+      </section>
     </main>
   )
 }

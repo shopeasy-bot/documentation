@@ -3,8 +3,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react"
 import Link from "next/link"
 import { useUser } from "@/context/user"
-import { cn } from "@/lib/cn"
-import { FiCheck, FiZap } from "react-icons/fi"
+import { Icon } from "@/components/site/icon"
 
 const COURSE_ID = "vendas-discord"
 
@@ -55,18 +54,17 @@ export function CourseCtaLink({ className, label, labelAlreadyOwned = "Você já
 
   if (hasAccess) {
     return (
-      <div className={cn(className, "opacity-90 pointer-events-none")}>
-        <FiCheck className="w-4 h-4 relative z-10" />
-        <span className="relative z-10">{labelAlreadyOwned}</span>
-      </div>
+      <span className={`${className} owned`}>
+        <Icon name="circle-check" />
+        {labelAlreadyOwned}
+      </span>
     )
   }
 
   return (
     <Link href="/curso/checkout" className={className}>
-      <div className="absolute inset-0 bg-[linear-gradient(110deg,rgba(255,255,255,0.3),rgba(255,255,255,0))] group-hover:translate-x-full duration-700" />
-      <FiZap className="w-4 h-4 relative z-10" />
-      <span className="relative z-10">{label}</span>
+      <Icon name="zap" />
+      {label}
     </Link>
   )
 }
