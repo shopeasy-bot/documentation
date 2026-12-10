@@ -10,8 +10,8 @@ const FAQS = [
     a: "Não cobramos porcentagem sobre as suas vendas. O gateway que você escolher cobra a taxa dele, como cobraria em qualquer loja.",
   },
   {
-    q: "Quais formas de pagamento meus clientes podem usar?",
-    a: "PIX (manual, Carteira ShopEasy, Mercado Pago, Efí, PagSeguro, Asaas, MisticPay, PushinPay e Bravex Pay), cartão pela Stripe, cripto pela NOWPayments e Cryptomus e saldo da loja. Cada gateway pede um plano mínimo.",
+    q: "A IA pode responder algo errado para o cliente?",
+    a: "Ela responde com base nos seus produtos, no estoque e no que você ensinou sobre a loja. Quando a pergunta foge disso, ela não inventa: chama a equipe no próprio ticket, mencionando o cargo que você escolher.",
   },
   {
     q: "Preciso saber programar?",

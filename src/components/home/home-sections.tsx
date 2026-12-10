@@ -1,7 +1,6 @@
 import { HomeInteractions } from "./home-interactions"
 import { HomeFaq } from "./home-faq"
 import { HeroSection } from "./sections/hero"
-import { BrandsSection } from "./sections/brands"
 import { ProofSection } from "./sections/proof"
 import { FlowSection } from "./sections/flow"
 import { EcosystemSection } from "./sections/ecosystem"
@@ -20,7 +19,6 @@ export function HomeSections() {
     <>
       <div id="topo">
         <HeroSection />
-        <BrandsSection />
         <ProofSection />
         <FlowSection />
         <EcosystemSection />

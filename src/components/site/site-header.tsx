@@ -66,7 +66,7 @@ function UserLink() {
 
   if (loading || !user) return <Link className="login" href="/login">Entrar</Link>
   return (
-    <div className="user" ref={ref}>
+    <div className="nav-user" ref={ref}>
       <button className="user-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <Image src={user.avatarUrl} alt="" width={28} height={28} unoptimized />
         <span>{user.globalName}</span>

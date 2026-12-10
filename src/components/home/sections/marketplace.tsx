@@ -22,7 +22,10 @@ export function MarketplaceSection() {
         <div className="market-shot">
           <figure>
             <div className="browser" aria-hidden="true"><i></i><i></i><i></i><span>shopeasy.sale</span></div>
-            <img src="/images/marketplace/site-produto.png" alt="Página de um produto no marketplace shopeasy.sale com preço, desconto e botão para entrar no servidor" width="1440" height="590"/>
+            <picture>
+              <source media="(max-width: 680px)" srcSet="/images/marketplace/og-produto.png" width={1200} height={630}/>
+              <img src="/images/marketplace/site-produto.png" alt="Página de um produto no marketplace shopeasy.sale com preço, desconto e botão para entrar no servidor" width="1440" height="590"/>
+            </picture>
           </figure>
           <figcaption>Cada anúncio tem página própria, prévia para compartilhar e o selo de vendas da loja.</figcaption>
         </div>
