@@ -45,7 +45,7 @@ export function SiteHeader() {
   const closeSoon = () => { closeTimer.current = setTimeout(() => setPanel(null), 140) }
 
   return (
-    <header ref={navRef} className={`nav${stuck ? " is-stuck" : ""}${drawer ? " is-open" : ""}`}>
+    <header ref={navRef} className={`nav${pathname === "/" ? " nav-light" : ""}${stuck ? " is-stuck" : ""}${drawer ? " is-open" : ""}`}>
       <div className="wrap">
         <Link className="brand" href="/" aria-label="ShopEasy, início">
           <svg aria-hidden="true"><use href="#logo" style={{ color: "var(--tinta)" }} /></svg>ShopEasy
