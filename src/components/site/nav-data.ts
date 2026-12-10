@@ -1,9 +1,36 @@
-/** Links do menu e do rodapé do site. Âncoras da home funcionam de qualquer página. */
+import type { IconName } from "./icon"
+
+export type NavItem = { label: string; href: string; desc: string; icon: IconName }
+export type NavGroup = { label: string; items: NavItem[] }
+
+/** Menu do site em grupos. Âncoras da home funcionam de qualquer página. */
+export const NAV_GROUPS: NavGroup[] = [
+  {
+    label: "Produto",
+    items: [
+      { label: "Como funciona", href: "/#como-funciona", desc: "Do clique em Comprar até a entrega na DM", icon: "zap" },
+      { label: "IA de atendimento", href: "/#ia", desc: "Responde clientes e chama a equipe quando precisa", icon: "sparkles" },
+      { label: "Pagamentos", href: "/#pagamentos", desc: "PIX, cartão, cripto e saldo da loja", icon: "wallet" },
+      { label: "Marketplace", href: "/#marketplace", desc: "Seus produtos no shopeasy.sale", icon: "store" },
+      { label: "Integrações", href: "/#integracoes", desc: "Engaja Já, impulsos, WhatsApp e API", icon: "blocks" },
+      { label: "Bot exclusivo", href: "/bot-exclusivo", desc: "Um bot com o nome e o avatar da sua loja", icon: "bot" },
+    ],
+  },
+  {
+    label: "Recursos",
+    items: [
+      { label: "Documentação", href: "/docs", desc: "Guias de cada comando e configuração", icon: "book" },
+      { label: "Curso de vendas", href: "/curso", desc: "Aulas para estruturar e escalar a loja", icon: "course" },
+      { label: "Blog", href: "/blog", desc: "Novidades e dicas para vender mais", icon: "file" },
+      { label: "Suporte", href: "/support", desc: "Fale com a equipe do ShopEasy", icon: "headset" },
+      { label: "App Android", href: "/app", desc: "Alertas de venda no celular", icon: "phone" },
+      { label: "Sugestões", href: "/sugestoes", desc: "Peça um recurso novo", icon: "idea" },
+    ],
+  },
+]
+
+/** Links diretos, ao lado dos grupos. */
 export const NAV_LINKS = [
-  { label: "Como funciona", href: "/#como-funciona" },
-  { label: "IA", href: "/#ia" },
-  { label: "Marketplace", href: "/#marketplace" },
-  { label: "Pagamentos", href: "/#pagamentos" },
   { label: "Planos", href: "/plans" },
   { label: "Documentação", href: "/docs" },
 ] as const
