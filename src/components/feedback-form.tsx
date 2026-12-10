@@ -1,31 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { cn } from "@/lib/cn";
 import { WHATSAPP_SUPPORT_URL } from "@/lib/contacts";
-import { JetBrains_Mono, Poppins } from "next/font/google";
-
-const poppins = Poppins({ subsets: ["latin"], weight: "500" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" });
 
 type FeedbackType = "reclamacao" | "sugestao";
 type Accent = "emerald" | "red";
 
-const inputClass = cn(
-  "w-full rounded-xl border px-4 py-3 text-sm transition-shadow",
-  "border-neutral-200/10 dark:border-neutral-800/50 bg-neutral-100/5 dark:bg-neutral-900/20",
-  "text-neutral-800 dark:text-neutral-100 placeholder:text-neutral-500",
-  "focus:outline-none focus:ring-2 focus:ring-emerald-500/40",
-);
-
-export function FeedbackForm({
-  type,
-  accent = "emerald",
-}: {
-  type: FeedbackType;
-  accent?: Accent;
-}) {
+/** Formulário de reclamação/sugestão (POST /api/feedback). Usa as classes do site (.se). */
+export function FeedbackForm({ type }: { type: FeedbackType; accent?: Accent }) {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [name, setName] = useState("");
   const [contact, setContact] = useState("");
@@ -58,95 +40,66 @@ export function FeedbackForm({
 
   if (status === "success") {
     return (
-      <div className="flex flex-col items-center gap-2 p-8 rounded-2xl border border-emerald-500/20 bg-emerald-500/5 text-center max-w-xl w-full">
-        <p className={`${poppins.className} text-neutral-800 dark:text-neutral-100`}>
-          Recebemos sua mensagem!
+      <div className="card form-card" role="status">
+        <h2 className="section-title">Mensagem enviada.</h2>
+        <p className="muted">
+          {type === "reclamacao"
+            ? "A equipe vai ler com atenção. Se você deixou um contato, a resposta chega por ele."
+            : "Obrigado pela ideia. A equipe lê todas as sugestões antes de planejar as próximas atualizações."}
         </p>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          Obrigado por nos ajudar a melhorar o ShopEasy. Vamos analisar com atenção.
-        </p>
+        <button type="button" className="btn btn-ghost" onClick={() => setStatus("idle")}>Enviar outra mensagem</button>
       </div>
     );
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 max-w-xl w-full text-left">
+    <form onSubmit={handleSubmit} className="card form-card">
       <input
         type="text"
         value={website}
         onChange={(e) => setWebsite(e.target.value)}
-        className="hidden"
+        hidden
         tabIndex={-1}
         autoComplete="off"
         aria-hidden="true"
       />
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-xs text-neutral-500 dark:text-neutral-400">Nome (opcional)</label>
-        <input
-          type="text"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-          maxLength={120}
-          className={inputClass}
-          placeholder="Como podemos te chamar?"
-        />
+      <div className="field">
+        <label htmlFor="fb-name">Nome <small>(opcional)</small></label>
+        <input id="fb-name" className="input" type="text" value={name} onChange={(e) => setName(e.target.value)} maxLength={120} placeholder="Como podemos te chamar?" />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-xs text-neutral-500 dark:text-neutral-400">
-          E-mail ou WhatsApp (opcional, para retorno)
-        </label>
-        <input
-          type="text"
-          value={contact}
-          onChange={(e) => setContact(e.target.value)}
-          maxLength={200}
-          className={inputClass}
-          placeholder="seu@email.com ou (00) 00000-0000"
-        />
+      <div className="field">
+        <label htmlFor="fb-contact">E-mail ou WhatsApp <small>(opcional, para a resposta)</small></label>
+        <input id="fb-contact" className="input" type="text" value={contact} onChange={(e) => setContact(e.target.value)} maxLength={200} placeholder="seu@email.com ou (00) 00000-0000" />
       </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label className="text-xs text-neutral-500 dark:text-neutral-400">Mensagem</label>
+      <div className="field">
+        <label htmlFor="fb-message">{type === "reclamacao" ? "O que aconteceu?" : "Qual é a ideia?"}</label>
         <textarea
+          id="fb-message"
+          className="textarea"
           required
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           minLength={10}
           maxLength={2000}
           rows={6}
-          className={cn(inputClass, "resize-none")}
-          placeholder={
-            type === "reclamacao"
-              ? "Conte o que aconteceu, com o máximo de detalhes..."
-              : "Conte sua ideia, com o máximo de detalhes..."
-          }
+          placeholder={type === "reclamacao" ? "Conte o que aconteceu, com o máximo de detalhes." : "Conte a sua ideia, com o máximo de detalhes."}
         />
+        <small>{message.length}/2000 caracteres. Mínimo de 10.</small>
       </div>
 
       {status === "error" && (
-        <p className="text-xs text-red-400">
-          Não conseguimos enviar agora. Tente de novo ou fale com a gente pelo{" "}
-          <Link href={WHATSAPP_SUPPORT_URL} target="_blank" rel="noopener noreferrer" className="underline">
-            WhatsApp
-          </Link>
-          .
+        <p className="notice err" role="alert">
+          {message.trim().length < 10
+            ? "Escreva pelo menos 10 caracteres na mensagem."
+            : <>Não conseguimos enviar agora. Tente de novo ou fale com a gente pelo <a className="link" href={WHATSAPP_SUPPORT_URL} target="_blank" rel="noopener noreferrer">WhatsApp</a>.</>}
         </p>
       )}
 
-      <button
-        type="submit"
-        disabled={status === "loading"}
-        className={cn(
-          jetbrains.className,
-          "text-xs uppercase tracking-widest rounded-xl px-5 py-3 border transition-all duration-300 disabled:opacity-50",
-          accent === "red"
-            ? "border-red-500/30 bg-red-500/10 text-red-400 hover:bg-red-500/20"
-            : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20",
-        )}
-      >
-        {status === "loading" ? "Enviando..." : "Enviar"}
+      <button type="submit" className="btn btn-ink full" disabled={status === "loading"}>
+        {status === "loading" ? "Enviando…" : type === "reclamacao" ? "Enviar reclamação" : "Enviar sugestão"}
       </button>
     </form>
   );

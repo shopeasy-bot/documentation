@@ -1,8 +1,5 @@
-import { GridDecoration } from "@/components/decoration/Grid";
-import { FlareDecoration } from "@/components/decoration/Flare";
-import { cn } from "@/lib/cn";
-import { JetBrains_Mono, Poppins } from "next/font/google";
 import type { Metadata } from "next";
+import { Icon } from "@/components/site/icon";
 
 export const metadata: Metadata = {
   title: "Em breve - ShopEasy",
@@ -18,37 +15,18 @@ export const metadata: Metadata = {
   },
 };
 
-const poppins = Poppins({ subsets: ["latin"], weight: "500" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" });
-
 export default function AppPage() {
   return (
-    <main className="flex flex-1 flex-col z-10 items-center justify-center text-center gap-6 px-4">
-      <FlareDecoration />
-
-      <div className="flex flex-col items-center gap-4 motion-preset-expand motion-delay-[100ms]">
-        <span
-          className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500 dark:text-emerald-400`}
-        >
-          Em breve
-        </span>
-        <h1
-          className={`${poppins.className} text-4xl lg:text-6xl text-neutral-800 dark:text-neutral-100`}
-        >
-          Algo novo está chegando
-        </h1>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          Esta página está sendo preparada. Fique de olho nas novidades.
-        </p>
+    <main className="center-stage">
+      <div className="wrap">
+        <span className="badge-ic"><Icon name="phone" /></span>
+        <h1 className="display">Algo novo está chegando.</h1>
+        <p className="lead">Esta página está sendo preparada. Enquanto isso, acompanhe suas vendas pela dashboard, que também funciona no celular.</p>
+        <div className="hero-actions">
+          <a className="btn btn-ink btn-lg" href="/login"><Icon name="login" />Entrar na dashboard</a>
+          <a className="link" href="/">Voltar ao início</a>
+        </div>
       </div>
-
-      <GridDecoration
-        width={60}
-        height={60}
-        className={cn(
-          "[mask-image:linear-gradient(-160deg,white,transparent,transparent)] opacity-30",
-        )}
-      />
     </main>
   );
 }

@@ -1,9 +1,7 @@
-import { GridDecoration } from "@/components/decoration/Grid";
-import { FlareDecoration } from "@/components/decoration/Flare";
-import { FeedbackForm } from "@/components/feedback-form";
-import { cn } from "@/lib/cn";
-import { JetBrains_Mono, Poppins } from "next/font/google";
 import type { Metadata } from "next";
+import { FeedbackForm } from "@/components/feedback-form";
+import { PageHero } from "@/components/site/site-shell";
+import { Icon } from "@/components/site/icon";
 
 export const metadata: Metadata = {
   title: "Reclamações - ShopEasy",
@@ -15,36 +13,28 @@ export const metadata: Metadata = {
   },
 };
 
-const poppins = Poppins({ subsets: ["latin"], weight: "500" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" });
-
 export default function ReclamacoesPage() {
   return (
-    <main className="flex flex-1 flex-col z-10 items-center justify-center text-center gap-10 px-4 py-20">
-      <FlareDecoration />
-
-      <div className="flex flex-col items-center gap-3 max-w-xl motion-preset-expand motion-delay-[100ms]">
-        <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-red-500`}>
-          Reclamações
-        </span>
-        <h1 className={`${poppins.className} text-4xl lg:text-5xl text-neutral-800 dark:text-neutral-100`}>
-          Algo não saiu como deveria?
-        </h1>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          Conte com detalhes o que aconteceu. Levamos toda reclamação a sério e respondemos o
-          mais rápido possível.
-        </p>
-      </div>
-
-      <div className="motion-preset-expand motion-delay-[150ms] w-full flex justify-center">
-        <FeedbackForm type="reclamacao" accent="red" />
-      </div>
-
-      <GridDecoration
-        width={60}
-        height={60}
-        className={cn("[mask-image:linear-gradient(-160deg,white,transparent,transparent)] opacity-30")}
+    <main>
+      <PageHero
+        narrow
+        title="Algo não saiu como deveria?"
+        lead="Conte com detalhes o que aconteceu. Toda reclamação é lida pela equipe e respondida o mais rápido possível."
       />
+      <section className="page">
+        <div className="wrap split">
+          <div className="aside">
+            <h2 className="section-title">Ajude a gente a resolver mais rápido</h2>
+            <ul className="check-list">
+              <li><Icon name="check" />Diga o servidor e o produto envolvidos.</li>
+              <li><Icon name="check" />Informe a data e o valor da compra, se houver.</li>
+              <li><Icon name="check" />Deixe um e-mail ou WhatsApp para receber a resposta.</li>
+            </ul>
+            <p className="notice">Problema com uma compra feita numa loja? A loja é responsável pelo produto. Use o botão <b>Denunciar</b> na mensagem da compra no Discord para avisar a equipe do ShopEasy.</p>
+          </div>
+          <FeedbackForm type="reclamacao" />
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,9 +1,7 @@
-import { GridDecoration } from "@/components/decoration/Grid";
-import { FlareDecoration } from "@/components/decoration/Flare";
-import { FeedbackForm } from "@/components/feedback-form";
-import { cn } from "@/lib/cn";
-import { JetBrains_Mono, Poppins } from "next/font/google";
 import type { Metadata } from "next";
+import { FeedbackForm } from "@/components/feedback-form";
+import { PageHero } from "@/components/site/site-shell";
+import { Icon } from "@/components/site/icon";
 
 export const metadata: Metadata = {
   title: "Sugestões - ShopEasy",
@@ -15,36 +13,27 @@ export const metadata: Metadata = {
   },
 };
 
-const poppins = Poppins({ subsets: ["latin"], weight: "500" });
-const jetbrains = JetBrains_Mono({ subsets: ["latin"], weight: "500" });
-
 export default function SugestoesPage() {
   return (
-    <main className="flex flex-1 flex-col z-10 items-center justify-center text-center gap-10 px-4 py-20">
-      <FlareDecoration />
-
-      <div className="flex flex-col items-center gap-3 max-w-xl motion-preset-expand motion-delay-[100ms]">
-        <span className={`${jetbrains.className} text-xs uppercase tracking-widest text-emerald-500`}>
-          Sugestões
-        </span>
-        <h1 className={`${poppins.className} text-4xl lg:text-5xl text-neutral-800 dark:text-neutral-100`}>
-          Tem uma ideia para o ShopEasy?
-        </h1>
-        <p className="text-sm text-neutral-500 dark:text-neutral-400">
-          Funcionalidades, melhorias, integrações... queremos ouvir. As melhores ideias entram
-          nas próximas atualizações.
-        </p>
-      </div>
-
-      <div className="motion-preset-expand motion-delay-[150ms] w-full flex justify-center">
-        <FeedbackForm type="sugestao" accent="emerald" />
-      </div>
-
-      <GridDecoration
-        width={60}
-        height={60}
-        className={cn("[mask-image:linear-gradient(-160deg,white,transparent,transparent)] opacity-30")}
+    <main>
+      <PageHero
+        narrow
+        title="Tem uma ideia para o ShopEasy?"
+        lead="Recursos, melhorias, integrações: queremos ouvir. As ideias que mais ajudam as lojas entram nas próximas atualizações."
       />
+      <section className="page">
+        <div className="wrap split">
+          <div className="aside">
+            <h2 className="section-title">O que torna uma sugestão boa</h2>
+            <ul className="check-list">
+              <li><Icon name="check" />O problema que ela resolve na sua loja.</li>
+              <li><Icon name="check" />Como você imagina que funcionaria.</li>
+              <li><Icon name="check" />Se é no bot, na dashboard ou no marketplace.</li>
+            </ul>
+          </div>
+          <FeedbackForm type="sugestao" />
+        </div>
+      </section>
     </main>
   );
 }
