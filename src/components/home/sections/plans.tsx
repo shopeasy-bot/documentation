@@ -5,7 +5,7 @@ export function PlansSection() {
       <div className="wrap">
         <div className="plans-head">
           <h2 id="plans-title" className="h2">Comece de graça. Pague só quando quiser mais.</h2>
-          <p className="lead">Sem mensalidade e sem limite de vendas no Básico.</p>
+          <p className="lead">O Básico não tem mensalidade nem limite de vendas. Cada plano soma recursos ao anterior.</p>
         </div>
 
         <div className="ladder">

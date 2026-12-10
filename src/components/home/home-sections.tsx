@@ -3,12 +3,10 @@ import { HomeFaq } from "./home-faq"
 import { HeroSection } from "./sections/hero"
 import { ProofSection } from "./sections/proof"
 import { FlowSection } from "./sections/flow"
-import { EcosystemSection } from "./sections/ecosystem"
+import { FeaturesSection } from "./sections/features"
 import { AiSection } from "./sections/ai"
-import { DashboardSection } from "./sections/dashboard"
 import { MarketplaceSection } from "./sections/marketplace"
 import { PaymentsSection } from "./sections/payments"
-import { SecuritySection } from "./sections/security"
 import { IntegrationsSection } from "./sections/integrations"
 import { PlansSection } from "./sections/plans"
 import { ClosingSection } from "./sections/closing"
@@ -21,12 +19,10 @@ export function HomeSections() {
         <HeroSection />
         <ProofSection />
         <FlowSection />
-        <EcosystemSection />
+        <FeaturesSection />
         <AiSection />
-        <DashboardSection />
-        <MarketplaceSection />
         <PaymentsSection />
-        <SecuritySection />
+        <MarketplaceSection />
         <IntegrationsSection />
         <PlansSection />
         <HomeFaq />

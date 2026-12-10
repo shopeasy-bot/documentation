@@ -5,7 +5,7 @@ export function ClosingSection() {
       <div className="wrap">
         <h2 id="close-title" className="display">Sua loja pode estar vendendo hoje à noite.</h2>
         <div className="close-side">
-          <p>Leva uns dez minutos.</p>
+          <p>Adicione o bot, cadastre um produto e escolha como receber. Leva uns dez minutos.</p>
           <div className="hero-actions">
             <a className="btn btn-ink btn-lg" href="/invite"><svg className="ic" aria-hidden="true"><use href="#i-rocket"/></svg>Iniciar sua loja agora</a>
             <a className="link" href="/plans">Conhecer os planos</a>

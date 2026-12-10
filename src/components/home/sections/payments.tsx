@@ -6,7 +6,7 @@ export function PaymentsSection() {
       <div className="wrap">
         <div className="pay-head">
           <h2 id="pay-title" className="h2">Receba pelo gateway que você já usa.</h2>
-          <p className="lead">O dinheiro cai direto na sua conta.</p>
+          <p className="lead">Conecte sua conta e o dinheiro cai direto nela. O ShopEasy confirma e entrega.</p>
         </div>
         <div className="fee">
           <span className="cond num">0%</span><span><b>de comissão do ShopEasy.</b> Só a taxa do seu gateway.</span>

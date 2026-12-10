@@ -7,7 +7,12 @@ export function MarketplaceSection() {
         <p className="market-word" aria-hidden="true">shopeasy<span>.sale</span></p>
         <div className="market-copy">
           <h2 id="market-title" className="h2">Clientes que ainda não estão no seu servidor.</h2>
-          <p className="lead">Seus produtos no shopeasy.sale. A compra acontece no seu servidor.</p>
+          <p className="lead">O marketplace shopeasy.sale mostra seus produtos para quem busca no site. A compra continua no seu servidor.</p>
+          <ol className="market-steps">
+            <li>Você publica o produto pela dashboard ou pelo bot.</li>
+            <li>A análise automática aprova em minutos.</li>
+            <li>O comprador entra no seu servidor e compra pelo carrinho.</li>
+          </ol>
           <div className="hero-actions">
             <a className="btn btn-ink" href="https://shopeasy.sale">Explorar o marketplace</a>
             <span className="tag mint">A partir do Essencial</span>

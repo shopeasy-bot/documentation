@@ -1433,3 +1433,69 @@ img { height: auto; }
   .se .integ-kind { display: none; }
   .se .integ-grid li b { font-size: 16px; }
 }
+
+/* ===== Home reestruturada (10/12): recursos em grade, texto na medida ===== */
+.se {
+  .gw li em { display: block; font-size: 12.5px; grid-column: 2; }
+  .gw li > .lg { grid-row: span 3; }
+
+  .feat { padding: var(--s9) 0; background: var(--papel); }
+  .feat-head { max-width: 720px; }
+  .feat-head .lead { margin-top: var(--s4); color: var(--musgo); }
+  .bento { margin-top: var(--s7); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .bx { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: 20px; background: var(--branco);
+    box-shadow: inset 0 0 0 1px var(--linha); transition: translate .25s, box-shadow .25s; }
+  .bx:hover { translate: 0 -3px; box-shadow: inset 0 0 0 1px var(--linha-forte), 0 18px 40px -28px rgb(17 19 24 / .45); }
+  .bx h3 { font-size: 19px; font-weight: 700; line-height: 1.25; }
+  .bx p { color: var(--musgo); font-size: 15px; line-height: 1.5; }
+  .bx-ic { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--tinta); color: var(--mint); margin-bottom: 8px; }
+  .bx-ic .ic { width: 21px; height: 21px; }
+  .bx-cmd { margin-top: auto; align-self: flex-start; padding: 3px 8px; border-radius: 7px; background: var(--papel); font-size: 12.5px; color: var(--musgo); box-shadow: inset 0 0 0 1px var(--linha); }
+  .bx-kicker { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--mint-deep); }
+  .bx-kicker .ic { width: 16px; height: 16px; }
+
+  .bx-dash { grid-column: span 2; grid-row: span 2; overflow: hidden; padding: 28px 28px 0; gap: 20px; }
+  .bx-dash h3 { font-size: 30px; letter-spacing: -0.01em; }
+  .bx-dash .bx-copy { display: grid; gap: 10px; justify-items: start; max-width: 32em; }
+  .bx-dash img { margin-top: auto; width: 100%; height: auto; border-radius: 12px 12px 0 0; box-shadow: 0 -1px 0 var(--linha), 0 20px 50px -20px rgb(17 19 24 / .4); }
+
+  .bx-safe { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 12px 40px; align-items: center; padding: 32px;
+    background: var(--tinta); color: #fff; box-shadow: none; }
+  .bx-safe:hover { box-shadow: none; }
+  .bx-safe .bx-kicker { color: var(--mint); grid-column: 1; }
+  .bx-safe h3 { grid-column: 1; font-size: 28px; letter-spacing: -0.01em; color: #fff; }
+  .bx-safe ul { grid-column: 2; grid-row: 1 / span 2; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+  .bx-safe li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; font-size: 15px; line-height: 1.45; color: #c9ced6; }
+  .bx-safe li .ic { width: 20px; height: 20px; color: var(--mint); margin-top: 1px; }
+
+  @media (max-width: 1020px) {
+    .bento { grid-template-columns: 1fr 1fr; }
+    .bx-dash { grid-column: 1 / -1; grid-row: auto; }
+    .bx-safe { grid-template-columns: 1fr; }
+    .bx-safe ul { grid-column: 1; grid-row: auto; }
+  }
+  @media (max-width: 680px) {
+    .feat { padding: var(--s8) 0; }
+    .bento { grid-template-columns: 1fr; gap: 12px; }
+    .bx { padding: 20px; }
+    .bx-dash { padding: 22px 22px 0; }
+    .bx-dash h3, .bx-safe h3 { font-size: 24px; }
+    .bx-safe { padding: 24px; }
+    .bx-safe ul { grid-template-columns: 1fr; }
+    .ai-points { grid-template-columns: 1fr 1fr; }
+  }
+}
+.se .bento { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.se .bx-dash h3 { font-size: 28px; }
+@media (max-width: 1020px) { .se .bento { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 680px) { .se .bento { grid-template-columns: 1fr; } }
+@media (max-width: 680px) {
+  .se .bento { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .se .bx-dash, .se .bx-safe { grid-column: 1 / -1; }
+  .se .bx:not(.bx-dash):not(.bx-safe) { padding: 14px; gap: 4px; }
+  .se .bx:not(.bx-dash):not(.bx-safe) h3 { font-size: 15.5px; }
+  .se .bx:not(.bx-dash):not(.bx-safe) p { font-size: 13.5px; line-height: 1.4; }
+  .se .bx-ic { width: 34px; height: 34px; margin-bottom: 4px; }
+  .se .bx-ic .ic { width: 18px; height: 18px; }
+  .se .bx-cmd { display: none; }
+}

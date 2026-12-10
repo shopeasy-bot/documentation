@@ -60,7 +60,7 @@ export function IntegrationsSection() {
       <div className="wrap">
         <div className="integ-head">
           <h2 id="integ-title" className="h2">Integrações</h2>
-          <p className="lead">Acionadas sozinhas quando o pagamento é aprovado.</p>
+          <p className="lead">Serviços que o ShopEasy aciona sozinho quando o pagamento é aprovado.</p>
         </div>
         <ul className="integ-grid">
           {INTEGRATIONS.map((item) => (
@@ -71,6 +71,7 @@ export function IntegrationsSection() {
               </div>
               <span className="integ-kind">{item.kind}</span>
               <b>{item.name}</b>
+              <p>{item.text}</p>
             </li>
           ))}
         </ul>

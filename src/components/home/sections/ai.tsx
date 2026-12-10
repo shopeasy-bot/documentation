@@ -10,12 +10,12 @@ export function AiSection() {
         <div className="ai-head">
           <span className="ai-kicker"><svg className="ic" aria-hidden="true"><use href="#i-brain-circuit" /></svg>IA de atendimento</span>
           <h2 id="ai-title" className="h2">Seu atendente que não dorme e não inventa resposta.</h2>
-          <p className="lead">Responde com base nos seus produtos e, quando não sabe, chama a equipe.</p>
+          <p className="lead">Ela responde por menção e nos tickets usando seus produtos, o estoque e o que você ensinar. Quando não sabe, chama a equipe.</p>
         </div>
 
         <div className="ai-tokens">
           <span className="cond num">200 mil</span>
-          <p><b>tokens grátis toda segunda-feira</b></p>
+          <p><b>tokens grátis toda segunda-feira</b>Uma conversa curta usa de 1 a 3 mil.</p>
         </div>
 
         <div className="ai-demo">
@@ -59,6 +59,13 @@ export function AiSection() {
             </ol>
           </aside>
         </div>
+
+        <ul className="ai-points">
+          <li><svg className="ic" aria-hidden="true"><use href="#i-brain-circuit" /></svg><b>Aprende com a sua loja</b><p>Prazos, trocas e dúvidas que você cadastrar.</p></li>
+          <li><svg className="ic" aria-hidden="true"><use href="#i-headset" /></svg><b>Passa para humanos</b><p>Marca o cargo da equipe quando não sabe.</p></li>
+          <li><svg className="ic" aria-hidden="true"><use href="#i-shield-check" /></svg><b>Protegida contra abuso</b><p>Anti-spam e nunca marca @everyone.</p></li>
+          <li><svg className="ic" aria-hidden="true"><use href="#i-message-square-text" /></svg><b>Teste antes de ligar</b><p>Simule uma conversa antes de ativar.</p></li>
+        </ul>
 
         <div className="ai-more">
           <article className="ai-tool">
