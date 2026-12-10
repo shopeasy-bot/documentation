@@ -2,12 +2,11 @@
 
 import { useEffect } from "react"
 
-/** Interações da home: comprovante animado, etapas da venda (abas), filtro de gateways e QR ilustrativo. */
+/** Interações da home: etapas da venda (abas), filtro de gateways e QR ilustrativo. */
 export function HomeInteractions() {
   useEffect(() => {
     const root = document.querySelector(".se")
     root?.classList.add("se-js")
-    const raf = requestAnimationFrame(() => document.querySelector(".se .receipt")?.classList.add("run"))
     const off: Array<() => void> = []
     const on = <K extends keyof HTMLElementEventMap>(el: HTMLElement, ev: K, fn: (e: HTMLElementEventMap[K]) => void) => {
       el.addEventListener(ev, fn)
@@ -90,7 +89,6 @@ export function HomeInteractions() {
     }
 
     return () => {
-      cancelAnimationFrame(raf)
       off.forEach((f) => f())
     }
   }, [])
