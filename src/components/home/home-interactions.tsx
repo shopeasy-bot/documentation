@@ -85,7 +85,7 @@ export function HomeInteractions() {
         }
       const path = document.createElementNS("http://www.w3.org/2000/svg", "path")
       path.setAttribute("d", d)
-      path.setAttribute("fill", "#0a1f16")
+      path.setAttribute("fill", "#111318")
       qr.appendChild(path)
     }
 

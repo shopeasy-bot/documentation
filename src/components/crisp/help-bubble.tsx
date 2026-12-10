@@ -21,7 +21,7 @@ export function HelpBubble() {
         aria-label="Precisa de ajuda? Abrir chat"
         className={cn(
           "group relative flex h-12 w-12 items-center justify-center rounded-full text-white sm:h-14 sm:w-14",
-          "bg-[#0a1f16] shadow-lg shadow-black/25",
+          "bg-[#111318] shadow-lg shadow-black/25",
           "transition-transform duration-300 hover:scale-105 active:scale-95",
           "focus:outline-none focus:ring-2 focus:ring-[#01d592] focus:ring-offset-2 focus:ring-offset-transparent",
         )}

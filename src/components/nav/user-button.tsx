@@ -28,7 +28,7 @@ export function UserButton() {
     return (
       <Link
         href="/login"
-        className="inline-flex items-center justify-center gap-2 px-4 h-9 rounded-lg bg-[#0a1f16] text-white text-sm font-semibold transition-colors hover:bg-[#05301f]"
+        className="inline-flex items-center justify-center gap-2 px-4 h-9 rounded-lg bg-[#111318] text-white text-sm font-semibold transition-colors hover:bg-[#2a2d35]"
       >
         <FiLogIn className="w-4 h-4" />
         <span>Entrar</span>
