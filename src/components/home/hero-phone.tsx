@@ -16,6 +16,8 @@ const SALES: Sale[] = [
 ]
 
 const VISIBLE = 3
+/** Profundidade da carcaça, em px (uma camada por px). */
+const EDGE = Array.from({ length: 16 }, (_, i) => i + 1)
 const EVERY_MS = 3000
 const START_TOTAL = 1180.6
 const START_COUNT = 37
@@ -84,11 +86,11 @@ export function HeroPhone() {
         const r = stage.getBoundingClientRect()
         const x = (e.clientX - (r.left + r.width / 2)) / window.innerWidth
         const y = (e.clientY - (r.top + r.height / 2)) / window.innerHeight
-        stage.style.setProperty("--ry", `${(x * 16).toFixed(2)}deg`)
-        stage.style.setProperty("--rx", `${(-y * 12).toFixed(2)}deg`)
+        stage.style.setProperty("--mx", (x * 2).toFixed(3))
+        stage.style.setProperty("--my", (y * 2).toFixed(3))
       })
     }
-    const leave = () => { stage.style.setProperty("--ry", "0deg"); stage.style.setProperty("--rx", "0deg") }
+    const leave = () => { stage.style.setProperty("--mx", "0"); stage.style.setProperty("--my", "0") }
     area.addEventListener("pointermove", move)
     area.addEventListener("pointerleave", leave)
     return () => { area.removeEventListener("pointermove", move); area.removeEventListener("pointerleave", leave); cancelAnimationFrame(raf) }
@@ -105,6 +107,11 @@ export function HeroPhone() {
     <div ref={stageRef} className={`phone-stage${still ? " is-still" : ""}`}>
       <div className="phone-float">
         <div ref={phoneRef} className="phone" role="img" aria-label="Celular recebendo avisos de venda aprovada do ShopEasy">
+          {/* Espessura: camadas da carcaça empilhadas para trás, para o aparelho ter lateral ao inclinar. */}
+          {EDGE.map((z) => <span key={z} className="phone-edge" style={{ ["--z" as string]: z }} aria-hidden="true" />)}
+          <span className="phone-btn phone-btn-power" aria-hidden="true" />
+          <span className="phone-btn phone-btn-vol" aria-hidden="true" />
+          <div className="phone-face">
           <div className="phone-screen" aria-hidden="true">
             <div className="phone-glow" key={`g${n}`} />
             <div className="phone-island" key={`i${n}`} data-pop={n > 2 || undefined}>
@@ -142,6 +149,7 @@ export function HeroPhone() {
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z" /><circle cx="12" cy="13" r="3" /></svg></span>
             </div>
             <div className="phone-home" />
+          </div>
           </div>
         </div>
       </div>
