@@ -17,7 +17,7 @@ export const LADDER: Record<string, { for: string; plus?: string; items: string[
   Completo: {
     for: "Para ter um bot só seu, com IA atendendo os clientes.",
     plus: "Tudo do Profissional, mais:",
-    items: ["Bot exclusivo com nome e avatar seus", "Atendimento com IA e 200 mil tokens por semana", "Cartão (Stripe) e cripto", "PagSeguro e Asaas", "Automações e add-ons"],
+    items: ["Bot exclusivo com nome e avatar seus", "Atendimento com IA e 300 mil tokens por semana", "Cartão (Stripe) e cripto", "PagSeguro e Asaas", "Automações e add-ons"],
   },
 }
 

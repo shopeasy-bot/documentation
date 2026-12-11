@@ -14,7 +14,7 @@ export function AiSection() {
         </div>
 
         <div className="ai-tokens">
-          <span className="cond num">200 mil</span>
+          <span className="cond num">300 mil</span>
           <p><b>tokens grátis toda segunda-feira</b>Uma conversa curta usa de 1 a 3 mil.</p>
         </div>
 
