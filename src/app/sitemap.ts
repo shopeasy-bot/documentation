@@ -12,6 +12,8 @@ const staticPages: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/support", priority: 0.6, changeFrequency: "monthly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/privacidade", priority: 0.3, changeFrequency: "yearly" },
+  { path: "/excluir-conta", priority: 0.3, changeFrequency: "yearly" },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {

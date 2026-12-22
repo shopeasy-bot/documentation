@@ -69,6 +69,8 @@ export const FOOTER_GROUPS = [
   {
     title: "Legal",
     links: [
+      { label: "Política de privacidade", href: "/privacidade" },
+      { label: "Excluir conta", href: "/excluir-conta" },
       { label: "Termos de uso", href: "/terms" },
       { label: "Reclamações", href: "/reclamacoes" },
     ],

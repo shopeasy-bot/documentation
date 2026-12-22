@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function TermsPage() {
   return (
     <main>
-      <PageHero narrow title="Termos de Serviço e Política de Privacidade" lead="As regras de uso do ShopEasy e como tratamos os seus dados." />
+      <PageHero narrow title="Termos de Serviço" lead="As regras de uso do ShopEasy." />
       <section className="page">
         <div className="wrap">
           <article className="prose">
@@ -60,66 +60,11 @@ export default function TermsPage() {
               2. Política de Privacidade
             </h2>
             <p>
-              A privacidade é importante. Esta política descreve como coletamos
-              e usamos dados mínimos necessários para operar o ShopEasy.
-            </p>
-            <h3
-            >
-              2.1. Coleta de Dados
-            </h3>
-            <ul>
-              <li>IDs de usuários e servidores Discord para operar o bot.</li>
-              <li>
-                Dados relacionados a transações dentro do servidor para
-                gerenciar lojas automatizadas.
-              </li>
-              <li>
-                Configurações específicas do servidor para personalização do
-                bot.
-              </li>
-            </ul>
-            <p>
-              Não coletamos mensagens privadas, informações pessoais fora do
-              contexto de IDs de Discord, ou dados desnecessários.
-            </p>
-
-            <h3
-            >
-              2.2. Uso de Dados
-            </h3>
-            <ul>
-              <li>Manter e operar as funcionalidades do bot.</li>
-              <li>Melhorar a experiência do usuário.</li>
-              <li>Fornecer suporte técnico.</li>
-              <li>Garantir segurança e integridade do serviço.</li>
-            </ul>
-
-            <h3
-            >
-              2.3. Compartilhamento de Dados
-            </h3>
-            <p>
-              Não vendemos ou compartilhamos dados com terceiros, exceto quando
-              exigido por lei ou para proteger nossos direitos. Apenas pessoal
-              autorizado acessa os dados para manutenção e desenvolvimento.
-            </p>
-
-            <h3
-            >
-              2.4. Seus Direitos
-            </h3>
-            <p>
-              Você pode solicitar acesso, correção ou exclusão dos seus dados
-              armazenados pelo ShopEasy através do nosso suporte no Discord.
-            </p>
-
-            <h3
-            >
-              2.5. Alterações
-            </h3>
-            <p>
-              Atualizaremos esta política periodicamente. Revisões importantes
-              serão publicadas nesta página.
+              Os dados que tratamos, para que servem, com quem são
+              compartilhados e por quanto tempo ficam guardados estão na{" "}
+              <a href="/privacidade">Política de Privacidade</a>. Para apagar a
+              sua conta, veja <a href="/excluir-conta">como excluir a conta e
+              os dados</a>.
             </p>
           </section>
 
@@ -145,8 +90,9 @@ export default function TermsPage() {
               4. Contato
             </h2>
             <p>
-              Para dúvidas sobre Termos ou Política de Privacidade, entre em
-              contato via nosso servidor de suporte no Discord.
+              Dúvidas sobre os Termos: fale com a equipe por um dos canais da
+              página de <a href="/support">suporte</a>. Sobre os seus dados, use o
+              contato da <a href="/privacidade">Política de Privacidade</a>.
             </p>
           </section>
       </article>
