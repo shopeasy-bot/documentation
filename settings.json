@@ -66,18 +66,23 @@
     },
     {
       "name": "Enterprise",
-      "price": "Sob consulta",
-      "period": "",
-      "description": "Soluções personalizadas para operações de grande escala.",
+      "price": "A partir de R$ 39,90",
+      "period": "/mês",
+      "description": "Para lojas que já vendem bastante.",
+      "tiers": [
+        { "name": "Enterprise Start", "price": "R$ 39,90", "minSales": "R$ 5.000", "features": ["1 milhão de tokens de IA por semana", "Bot exclusivo com 2x mais memória", "100 gerações de produto com IA por dia"] },
+        { "name": "Enterprise Business", "price": "R$ 69,90", "minSales": "R$ 15.000", "features": ["2 milhões de tokens de IA por semana", "Bot exclusivo com 3x mais memória", "200 gerações de produto com IA por dia"] },
+        { "name": "Enterprise Ultimate", "price": "R$ 119,90", "minSales": "R$ 30.000", "features": ["5 milhões de tokens de IA por semana", "Bot exclusivo com 5x mais memória", "300 gerações de produto com IA por dia"] }
+      ],
       "popular": false,
       "enterprise": true,
       "features": [
         { "label": "Tudo do plano Completo", "enabled": true },
-        { "label": "Soluções e integrações personalizadas", "enabled": true },
-        { "label": "Bot exclusivo personalizado", "enabled": true },
-        { "label": "Infraestrutura dedicada", "enabled": true },
-        { "label": "Gerente de conta dedicado", "enabled": true },
-        { "label": "Suporte prioritário", "enabled": true }
+        { "label": "Suporte exclusivo, com prioridade na fila", "enabled": true },
+        { "label": "Bot monitorado 24 horas pela equipe", "enabled": true },
+        { "label": "Ajuda da equipe para melhorar a sua loja", "enabled": true },
+        { "label": "Mais tokens de IA por semana", "enabled": true },
+        { "label": "Bot exclusivo com mais memória", "enabled": true }
       ]
     }
   ]
