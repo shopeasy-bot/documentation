@@ -29,6 +29,7 @@ import { DiscordMenuSimulator } from "./components/discord/menu-simulator";
 import { CommandExplorer } from "./components/command-explorer";
 import { PlanComparator } from "./components/plan-comparator";
 import { ColorPicker } from "./components/color-picker";
+import { AskLia } from "./components/ask-lia";
 import { Endpoint } from "./components/endpoint";
 import { PlatformBadge, Release, Spoiler, Spoilers } from "./components/changelog";
 
@@ -69,6 +70,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     PlanComparator,
     ColorPicker,
     Endpoint,
+    AskLia,
     Release, Spoiler, Spoilers, PlatformBadge,
     pre: ({ ref: _ref, ...props }) => (
       <CodeBlock {...props}>
