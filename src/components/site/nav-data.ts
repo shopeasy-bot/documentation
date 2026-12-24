@@ -11,7 +11,8 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Como funciona", href: "/#como-funciona", desc: "Do clique em Comprar até a entrega na DM", icon: "zap" },
       { label: "IA de atendimento", href: "/#ia", desc: "Responde clientes e chama a equipe quando precisa", icon: "sparkles" },
       { label: "Lia", href: "/lia", desc: "A assistente que ajuda você na dashboard", icon: "lia" },
-      { label: "Pagamentos", href: "/#pagamentos", desc: "PIX, cartão, cripto e saldo da loja", icon: "wallet" },
+      { label: "Pagamentos", href: "/#pagamentos", desc: "PIX, cartão, cripto e saldo da loja", icon: "card" },
+      { label: "ShopEasy Wallet", href: "/wallet", desc: "Receba por PIX e saque para a sua conta", icon: "wallet" },
       { label: "Marketplace", href: "/#marketplace", desc: "Seus produtos no shopeasy.sale", icon: "store" },
       { label: "Integrações", href: "/#integracoes", desc: "Engaja Já, impulsos, WhatsApp e API", icon: "blocks" },
       { label: "Bot exclusivo", href: "/bot-exclusivo", desc: "Um bot com o nome e o avatar da sua loja", icon: "bot" },
@@ -53,7 +54,7 @@ export const FOOTER_GROUPS = [
     links: [
       { label: "Dashboard", href: "/login" },
       { label: "Marketplace", href: "https://shopeasy.sale" },
-      { label: "Carteira", href: "/wallet" },
+      { label: "ShopEasy Wallet", href: "/wallet" },
       { label: "App Android", href: "/app" },
       { label: "API", href: "/docs/dev" },
     ],
