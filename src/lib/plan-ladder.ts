@@ -2,7 +2,7 @@
 export const LADDER: Record<string, { for: string; plus?: string; items: string[] }> = {
   "Básico": {
     for: "Para abrir a loja hoje e fazer as primeiras vendas.",
-    items: ["Produtos, estoque e carrinhos", "PIX manual e Carteira ShopEasy", "Personalização e equipe", "Relatório de vendas", "Dashboard web"],
+    items: ["Produtos, estoque e carrinhos", "PIX manual", "Personalização e equipe", "Relatório de vendas", "Dashboard web"],
   },
   Essencial: {
     for: "Para quem quer vender fora do próprio servidor.",
@@ -12,7 +12,7 @@ export const LADDER: Record<string, { for: string; plus?: string; items: string[
   Profissional: {
     for: "Para lojas com equipe e volume diário.",
     plus: "Tudo do Essencial, mais:",
-    items: ["Mercado Pago e Efí", "Tickets de atendimento", "Saldo como forma de pagamento", "Alertas de venda no navegador e no WhatsApp"],
+    items: ["Mercado Pago e Efí", "ShopEasy Wallet com saque por PIX", "Tickets de atendimento", "Saldo como forma de pagamento", "Alertas de venda no navegador e no WhatsApp"],
   },
   Completo: {
     for: "Para ter um bot só seu, com IA atendendo os clientes.",

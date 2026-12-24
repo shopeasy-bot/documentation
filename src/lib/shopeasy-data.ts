@@ -41,8 +41,9 @@ export const PLAN_FEATURES: PlanFeature[] = [
   { label: "Catálogos (/catalogo)", group: "Loja", minPlan: "essential" },
   { label: "Painel de solicitação de produtos", group: "Loja", minPlan: "essential" },
   { label: "Envio manual de produtos (/produto enviar)", group: "Loja", minPlan: "essential" },
-  { label: "PIX Manual, Bravex Pay e Carteira ShopEasy", group: "Pagamentos", minPlan: "basic" },
+  { label: "PIX Manual e Bravex Pay", group: "Pagamentos", minPlan: "basic" },
   { label: "Mercado Pago e EFI Pay", group: "Pagamentos", minPlan: "professional" },
+  { label: "ShopEasy Wallet (/carteira)", group: "Pagamentos", minPlan: "professional" },
   { label: "Saldo como forma de pagamento (/saldo)", group: "Pagamentos", minPlan: "professional" },
   { label: "PagSeguro, Asaas, Stripe e NowPayments", group: "Bot exclusivo", minPlan: "complete" },
   { label: "Personalização (/personalizar)", group: "Equipe e marca", minPlan: "essential" },
@@ -95,7 +96,7 @@ export const COMMANDS: CommandInfo[] = [
   { name: "automacoes", description: "Automações da loja", permission: "Gerenciar Bot", plan: "Bot exclusivo", category: "Conta e bot", href: "/docs/bot-exclusivo#automações" },
   { name: "voz", subcommands: ["conectar", "desconectar"], description: "Conecta o bot a um canal de voz", permission: "Gerenciar Bot", plan: "—", category: "Conta e bot", href: "/docs/comandos#voz" },
   { name: "perfil", description: "Seu histórico de compras", permission: "—", plan: "—", category: "Clientes", href: "/docs/comandos#perfil" },
-  { name: "carteira", description: "Sua carteira ShopEasy (exige login)", permission: "—", plan: "—", category: "Pagamentos", href: "/docs/pagamentos#carteira-shopeasy" },
+  { name: "carteira", description: "Sua carteira ShopEasy (exige login)", permission: "—", plan: "—", category: "Pagamentos", href: "/docs/wallet" },
 ];
 
 export type GatewayMethod = "PIX" | "Cartão" | "Cripto" | "Saldo";
@@ -118,7 +119,7 @@ export interface GatewayInfo {
 export const GATEWAYS: GatewayInfo[] = [
   { name: "PIX Manual", method: "PIX", kind: "Manual", fee: "Sem taxa", feePercent: 0, minPlan: "basic", note: "Você informa a chave e confirma o pagamento pelo comprovante." },
   { name: "Bravex Pay", method: "PIX", kind: "Automático", fee: "R$ 0,50 + 1,50%", feePercent: 1.5, minPlan: "basic", note: "PIX automático já no plano grátis, com aprovação na hora." },
-  { name: "Carteira ShopEasy", method: "PIX", kind: "Carteira", fee: "Veja a documentação", feePercent: null, minPlan: "basic", note: "Recebe dentro do ShopEasy e saca quando quiser. Mínimo de R$ 1,00." },
+  { name: "ShopEasy Wallet", method: "PIX", kind: "Carteira", fee: "Veja a documentação", feePercent: null, minPlan: "professional", note: "Junta as vendas em um saldo só e saca para a sua conta por PIX." },
   { name: "Mercado Pago", method: "PIX", kind: "Automático", fee: "0,99%", feePercent: 0.99, minPlan: "professional", note: "Conecte sua conta em um clique e receba direto no Mercado Pago." },
   { name: "EFI Pay", method: "PIX", kind: "Automático", fee: "0,99%", feePercent: 0.99, minPlan: "professional", note: "PIX com confirmação automática pela API da Efí." },
   { name: "PagSeguro", method: "PIX", kind: "Automático", fee: "1,09%", feePercent: 1.09, minPlan: "complete", exclusive: true, note: "Disponível no bot exclusivo do plano Completo." },
