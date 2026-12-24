@@ -1,0 +1,50 @@
+---
+title: Rotinas
+icon: BiCalendarCheck
+description: Relatórios da loja que chegam sozinhos, no horário que você escolher
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+<Callout type="info">
+  **Em breve.** As Rotinas ainda não estão liberadas. Esta página mostra como elas vão funcionar, e os detalhes podem mudar até o lançamento.
+</Callout>
+
+Uma **rotina** é um relatório que chega sozinho: você escolhe o que entra e quando, e a Lia avisa na dashboard e no seu privado do Discord.
+
+![Tela de Rotinas](/images/lia/rotinas.png)
+
+## Modelos prontos
+
+| Modelo | Quando | O que traz |
+| --- | --- | --- |
+| **Resumo diário de vendas** | Todo dia, 21:00 | Quanto entrou, o que mais vendeu e a diferença para ontem |
+| **Checkup da semana** | Toda segunda, 09:00 | Vendas, pendências, estoque e produtos parados |
+| **Pendências do dia** | Todo dia, 09:00 | Entregas atrasadas e PIX esperando aprovação |
+| **Estoque acabando** | Todo dia, 10:00 | Produtos esgotados ou perto de acabar |
+| **Fechamento do mês** | Todo dia 1, 09:00 | Faturamento, campeões de venda e reembolsos |
+| **Produtos parados** | Toda sexta, 15:00 | O que está no ar há 30 dias sem vender |
+
+Os horários são de Brasília, e você pode mudar tudo no editor. Pendências, estoque e produtos parados só enviam quando há algo para mostrar.
+
+## Criar uma rotina
+
+<Steps>
+  <Step>
+    ### Escolha um modelo
+
+    Abra **Inteligência artificial › Rotinas** e clique em um modelo ou em **Criar do zero**.
+  </Step>
+  <Step>
+    ### Ajuste o conteúdo e o horário
+
+    Ligue os blocos que quiser. A prévia usa os dados da sua loja.
+  </Step>
+  <Step>
+    ### Salve
+
+    Para receber na hora, use **Enviar agora**. O botão ao lado pausa a rotina sem apagar.
+  </Step>
+</Steps>
+
+![Editor de rotina](/images/lia/rotina-nova.png)

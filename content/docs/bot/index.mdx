@@ -4,7 +4,7 @@ icon: PiHandWavingBold
 description: Página inicial da documentação do ShopEasy
 ---
 
-import { Rocket, Monitor, Settings, ShoppingCart, ShieldCheck, BadgePercent, CreditCard, Package, Crown, Terminal, LifeBuoy, Ticket, BarChart3, Lightbulb } from "lucide-react";
+import { Rocket, Monitor, Settings, ShoppingCart, ShieldCheck, BadgePercent, CreditCard, Package, Crown, Terminal, LifeBuoy, Ticket, BarChart3, Lightbulb, MessageCircle } from "lucide-react";
 import { Accordion, Accordions } from 'fumadocs-ui/components/accordion';
 import { Step, Steps } from 'fumadocs-ui/components/steps';
 import { Callout } from 'fumadocs-ui/components/callout';
@@ -67,6 +67,7 @@ Bem-vindo à documentação oficial do **ShopEasy**, o bot de vendas para Discor
 <Cards className="lg:grid-cols-2 mt-4">
   <Card icon={<Rocket className="text-primary" />} title="Primeiros passos" description="Instalação e configuração inicial da loja" href="/docs/primeiros-passos" />
   <Card icon={<Monitor className="text-primary" />} title="Dashboard" description="O painel da loja no navegador e no celular, com alertas de venda" href="/docs/dashboard" />
+  <Card icon={<MessageCircle className="text-primary" />} title="Lia" description="A assistente que tira dúvidas e abre a tela certa na dashboard" href="/docs/lia" />
   <Card icon={<Settings className="text-primary" />} title="Configurações" description="Carrinhos, vendas, canais, permissões e personalização" href="/docs/configs" />
   <Card icon={<Package className="text-primary" />} title="Produtos" description="Cadastro, configuração, estoque, catálogos e galeria" href="/docs/products" />
   <Card icon={<CreditCard className="text-primary" />} title="Pagamentos" description="Gateways, taxas, PIX manual, saldo e carteira" href="/docs/pagamentos" />

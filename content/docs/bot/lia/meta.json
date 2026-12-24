@@ -1,0 +1,6 @@
+{
+  "title": "Lia",
+  "description": "A assistente da dashboard",
+  "icon": "BiPurchaseTagAlt",
+  "pages": ["index", "rotinas", "creditos-e-privacidade"]
+}
