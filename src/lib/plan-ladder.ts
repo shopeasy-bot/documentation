@@ -2,7 +2,7 @@
 export const LADDER: Record<string, { for: string; plus?: string; items: string[] }> = {
   "Básico": {
     for: "Para abrir a loja hoje e fazer as primeiras vendas.",
-    items: ["Produtos, estoque e carrinhos", "PIX manual", "Personalização e equipe", "Relatório de vendas", "Dashboard web"],
+    items: ["Produtos, estoque e carrinhos", "PIX manual", "Personalização e equipe", "Relatório de vendas", "Dashboard web com a Lia"],
   },
   Essencial: {
     for: "Para quem quer vender fora do próprio servidor.",

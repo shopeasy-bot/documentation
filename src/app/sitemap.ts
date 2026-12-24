@@ -9,6 +9,7 @@ const staticPages: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/plans", priority: 0.9, changeFrequency: "monthly" },
   { path: "/v4", priority: 0.8, changeFrequency: "monthly" },
   { path: "/bot-exclusivo", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/lia", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/support", priority: 0.6, changeFrequency: "monthly" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },

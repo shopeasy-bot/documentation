@@ -10,6 +10,7 @@ export const NAV_GROUPS: NavGroup[] = [
     items: [
       { label: "Como funciona", href: "/#como-funciona", desc: "Do clique em Comprar até a entrega na DM", icon: "zap" },
       { label: "IA de atendimento", href: "/#ia", desc: "Responde clientes e chama a equipe quando precisa", icon: "sparkles" },
+      { label: "Lia", href: "/lia", desc: "A assistente que ajuda você na dashboard", icon: "lia" },
       { label: "Pagamentos", href: "/#pagamentos", desc: "PIX, cartão, cripto e saldo da loja", icon: "wallet" },
       { label: "Marketplace", href: "/#marketplace", desc: "Seus produtos no shopeasy.sale", icon: "store" },
       { label: "Integrações", href: "/#integracoes", desc: "Engaja Já, impulsos, WhatsApp e API", icon: "blocks" },
@@ -41,6 +42,7 @@ export const FOOTER_GROUPS = [
     links: [
       { label: "Como funciona", href: "/#como-funciona" },
       { label: "IA de atendimento", href: "/#ia" },
+      { label: "Lia", href: "/lia" },
       { label: "Pagamentos", href: "/#pagamentos" },
       { label: "Planos", href: "/plans" },
       { label: "Bot exclusivo", href: "/bot-exclusivo" },
