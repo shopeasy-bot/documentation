@@ -1,0 +1,47 @@
+---
+title: Conhecendo a ShopEasy Wallet
+icon: BiWallet
+description: Receba as vendas por PIX em um saldo só e saque para a sua conta
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+
+A **ShopEasy Wallet** é a carteira do ShopEasy. As vendas por PIX das suas lojas entram em um saldo só, e você saca para a sua conta quando quiser, sem contratar um gateway. No bot e na dashboard ela aparece como **Carteira do ShopEasy**.
+
+![Carteira do ShopEasy na dashboard](/images/wallet/visao-geral.png)
+
+## Como funciona
+
+1. O cliente paga por PIX e o bot entrega o produto.
+2. O valor entra na sua carteira, já sem a taxa do processamento.
+3. Você pede o saque pela dashboard ou com `/carteira` no Discord.
+4. O PIX vai para a sua conta e o status muda para **Concluído**.
+
+A carteira é **sua**, não do servidor: a mesma pode receber de várias lojas.
+
+## Plano e custos
+
+| | |
+| --- | --- |
+| **Receber pela carteira** | O servidor precisa do plano **Profissional**, **Completo** ou **Enterprise** |
+| **Sacar e ver o extrato** | Liberado em qualquer plano, mesmo com o plano vencido |
+| **Porcentagem do ShopEasy** | Nenhuma |
+| **Taxa do processamento** | Mostrada na tela antes de você ativar |
+| **Saque mínimo** | R$ 5,00 |
+
+<Callout type="info">
+  O ShopEasy não é instituição financeira nem de pagamento. Quem recebe, guarda e transfere o dinheiro é uma instituição parceira, que você autoriza ao ativar a carteira.
+</Callout>
+
+## O que você vê na carteira
+
+- **Saldo disponível:** o que já pode ser sacado.
+- **A liberar:** vendas que ainda estão no prazo do processamento.
+- **Bloqueado:** valores retidos, por exemplo em uma contestação.
+
+## Próximos passos
+
+<Cards>
+  <Card title="Ativar a carteira" description="Cadastro, recebimento e conexão com a loja" href="/docs/wallet/ativar" />
+  <Card title="Saques e extrato" description="Como pedir, acompanhar e o que cada status quer dizer" href="/docs/wallet/saques" />
+  <Card title="Segurança" description="Verificação em duas etapas, titularidade e seus dados" href="/docs/wallet/seguranca" />
+</Cards>

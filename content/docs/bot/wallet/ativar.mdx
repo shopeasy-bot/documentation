@@ -1,0 +1,52 @@
+---
+title: Ativar a carteira
+icon: BiCheckShield
+description: Faça o cadastro, ative o recebimento e conecte a carteira à sua loja
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+O cadastro é feito uma vez, pela [dashboard](https://dash.shopeasy.site/dashboard/account/wallet). O comando `/carteira` no Discord também leva você até lá.
+
+<Steps>
+  <Step>
+    ### Faça o cadastro
+
+    Abra o menu do seu perfil e clique em **Carteira**. Informe **CPF**, **nome completo** e **celular**, leia os termos e confirme. Use os seus dados: os saques só vão para contas desse CPF.
+  </Step>
+  <Step>
+    ### Ative o recebimento
+
+    Em **Processamento dos pagamentos**, escolha o processamento. A tela mostra a taxa e quais dados serão compartilhados com ele. Confirme para ativar.
+  </Step>
+  <Step>
+    ### Ligue a verificação em duas etapas
+
+    Ela é obrigatória para sacar e tem 24 horas de espera depois de ativada, então vale ligar já. Veja [Segurança](/docs/wallet/seguranca).
+  </Step>
+  <Step>
+    ### Conecte à loja
+
+    Na carteira, clique em **Receber** e copie a sua chave. Depois conecte:
+
+    - **Pela dashboard:** abra a loja, entre em **Pagamentos**, escolha **Carteira ShopEasy** e cole a chave.
+    - **Pelo Discord:** use `/pagamento configurar` → **PIX** → **Carteira** → **Conectar**.
+
+    Repita em cada loja que vai receber na mesma carteira.
+  </Step>
+</Steps>
+
+<Callout type="warn">
+  Quem conecta a sua chave em uma loja manda as vendas dela para a **sua** carteira. Não publique a chave em canais do Discord.
+</Callout>
+
+## Quem paga a taxa
+
+Na carteira, você escolhe se a taxa do processamento é descontada de você ou somada ao valor que o cliente paga.
+
+## A opção Carteira aparece bloqueada?
+
+- **Plano:** o servidor precisa do **Profissional** ou superior. Veja [Planos](/docs/plans).
+- **Cadastro:** confira em **Carteira** se a situação é **Ativa**. As outras situações dizem o que falta fazer.
+
+<AskLia question="Como recebo pagamentos por PIX?" />

@@ -1,0 +1,6 @@
+{
+  "title": "ShopEasy Wallet",
+  "description": "Receba por PIX e saque para a sua conta",
+  "icon": "BiWallet",
+  "pages": ["index", "ativar", "saques", "seguranca"]
+}

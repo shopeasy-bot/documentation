@@ -23,7 +23,7 @@ O ShopEasy organiza os pagamentos em **métodos** (PIX, Cartão, Cripto e Saldo)
 | --- | --- | --- | --- | --- |
 | PIX | **PIX Manual** | Manual | Sem taxa | Todos os planos |
 | PIX | **Bravex Pay** | Automático | Depósito: R$0,50 + 1,50% · Saque: R$1,00 + 1% | Todos os planos |
-| PIX | **Carteira** (ShopEasy) | Carteira | Taxa indefinida (veja [Carteira](#carteira-shopeasy)) | Todos os planos. Valor mínimo de R$ 1,00 |
+| PIX | **Carteira** (ShopEasy) | Carteira | Mostrada ao ativar (veja [Carteira](#carteira-shopeasy)) | A partir do **Profissional** |
 | PIX | **Mercado Pago** | Automático | 0,99% | A partir do **Profissional** |
 | PIX | **EFI Pay** | Automático | 0,99% | A partir do **Profissional** |
 | PIX | **PagSeguro** | Automático | 1,09% | Somente [bot exclusivo](/docs/bot-exclusivo) |
@@ -313,12 +313,13 @@ Com o plano **Profissional**, você pode ativar o **Saldo** como forma de pagame
 
 ## Carteira ShopEasy
 
-`/carteira` abre a carteira online do usuário (funciona também em mensagem direta e exige [login](https://shopeasy.site/login)). Nela você pode:
+A **ShopEasy Wallet** recebe as vendas por PIX em um saldo só, sem você contratar um gateway, e o saque vai para a sua conta. Para receber por ela, o servidor precisa do plano **Profissional** ou superior.
 
-- **Vincular Gateway**: conectar a carteira ao gateway **Atos LTDA** (taxa informada: 3% + R$0,30 por transação).
-- **Solicitar Chave Api**: gerar a chave usada no gateway **Carteira** do `/pagamento configurar`.
-- **Histórico de Saques** e **Sacar**: o saque mínimo é **R$ 5,00** e sempre retira o valor total disponível.
-- **Ativar / Desativar** a carteira.
+1. [Ative a carteira](/docs/wallet/ativar) na dashboard e copie a sua chave.
+2. Em `/pagamento configurar` → **PIX** → **Carteira**, clique em **Conectar** e cole a chave.
+3. Acompanhe o saldo e [saque](/docs/wallet/saques) pela dashboard ou com `/carteira`.
+
+Veja tudo em [ShopEasy Wallet](/docs/wallet).
 
 ## Consultar e aprovar pagamentos
 

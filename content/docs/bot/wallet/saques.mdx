@@ -1,0 +1,56 @@
+---
+title: Saques e extrato
+icon: BiTransfer
+description: Como pedir um saque, acompanhar o status e resolver um saque recusado
+---
+import { Callout } from 'fumadocs-ui/components/callout';
+import { Tab, Tabs } from 'fumadocs-ui/components/tabs';
+
+## Pedir um saque
+
+<Tabs items={["Dashboard", "Discord"]}>
+  <Tab value="Dashboard">
+
+    1. Abra a **Carteira** no menu do seu perfil e clique em **Sacar**.
+    2. Confira o valor (mínimo de R$ 5,00) e a chave PIX de destino.
+    3. Digite o código do seu app autenticador e confirme.
+
+  </Tab>
+  <Tab value="Discord">
+
+    1. Use `/carteira` e clique em **Sacar**.
+    2. Confira os dados e digite o código do seu app autenticador.
+    3. Confirme. O bot avisa no privado quando o status mudar.
+
+  </Tab>
+</Tabs>
+
+![Janela de saque](/images/wallet/sacar.png)
+
+A chave padrão é o **CPF do titular**. Sacar só uma parte do saldo ou usar outra chave sua (e-mail, celular ou aleatória) depende do processamento conectado: quando não dá, a opção não aparece e o saque leva todo o saldo disponível.
+
+<Callout type="warn">
+  A chave precisa ser do **mesmo titular** do cadastro. Chave de outra pessoa é recusada.
+</Callout>
+
+## O que cada status quer dizer
+
+| Status | O que aconteceu | O que fazer |
+| --- | --- | --- |
+| **Pendente** | O pedido foi aceito e aguarda a confirmação da transferência | Esperar. Enquanto isso, não dá para pedir outro |
+| **Concluído** | A transferência foi confirmada | Nada |
+| **Recusado** | O saque não foi feito e o saldo continua na carteira | Ler o motivo no extrato, corrigir e pedir de novo |
+| **Erro** | A transferência não foi confirmada | Conferir o extrato do seu banco **antes** de pedir de novo. O status é conferido sozinho |
+
+![Extrato de saques](/images/wallet/extrato.png)
+
+## Não consigo sacar
+
+- **Verificação em duas etapas desligada:** [ligue](/docs/wallet/seguranca) e espere 24 horas.
+- **Carteira recém-ativada ou CPF trocado:** os saques liberam 24 horas depois.
+- **Saldo abaixo do mínimo:** é preciso ter pelo menos R$ 5,00 disponíveis. Valores **a liberar** ainda não contam.
+- **Já existe um saque pendente:** espere ele terminar.
+
+Se nada disso resolver, abra um [chamado](/docs/dashboard/conta#chamados) com a data e o valor do saque.
+
+<AskLia question="Como faço um saque?" />

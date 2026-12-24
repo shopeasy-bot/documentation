@@ -1,0 +1,49 @@
+---
+title: Segurança da carteira
+icon: BiShieldQuarter
+description: Verificação em duas etapas, titularidade e proteção dos seus dados
+---
+import { Step, Steps } from 'fumadocs-ui/components/steps';
+import { Callout } from 'fumadocs-ui/components/callout';
+
+## Verificação em duas etapas
+
+Todo saque pede um **código novo** do seu app autenticador, na dashboard e no Discord. Mesmo que alguém entre na sua conta do Discord, não consegue sacar sem o seu celular.
+
+<Steps>
+  <Step>
+    ### Abra a verificação
+
+    Na dashboard, entre em **Carteira** e abra **Verificação em duas etapas**.
+  </Step>
+  <Step>
+    ### Leia o QR code
+
+    Use um app autenticador, como Google Authenticator, Microsoft Authenticator ou Authy, e digite o código de 6 números.
+  </Step>
+  <Step>
+    ### Guarde o código de recuperação
+
+    Ele aparece **uma única vez**. Guarde fora do celular. Serve para desativar a verificação se você perder o aparelho; ele não autoriza saques.
+  </Step>
+</Steps>
+
+Os saques liberam **24 horas** depois da ativação. Desativar e ligar de novo recomeça a espera. Depois de 5 códigos errados, os saques ficam bloqueados por 15 minutos.
+
+![Verificação em duas etapas](/images/wallet/verificacao.png)
+
+<Callout type="warn">
+  A equipe do ShopEasy **nunca** pede o seu código, nem o de recuperação. Perdeu o celular e o código de recuperação? Abra um [chamado](/docs/dashboard/conta#chamados): a equipe confirma a sua identidade antes de remover a verificação.
+</Callout>
+
+## Só o titular saca
+
+O saque só vai para uma chave PIX do mesmo CPF do cadastro. Depois de ativar a carteira ou trocar o CPF, há uma espera de 24 horas. A troca de dados passa pela análise da equipe.
+
+## Seus dados
+
+- CPF, nome e celular ficam **cifrados** e aparecem parcialmente escondidos na tela.
+- Eles são compartilhados só com o processamento que você autorizar, e com autoridades quando a lei exigir.
+- Você pode pedir a correção ou a eliminação dos dados. Os de quem movimentou dinheiro são guardados pelo prazo da lei.
+
+Os textos completos estão em **Carteira › Termos de uso e aviso de privacidade**, na dashboard.
