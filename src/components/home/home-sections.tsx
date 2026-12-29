@@ -1,4 +1,7 @@
+import "@/styles/landing.css"
+import "@/styles/products.css"
 import { HomeInteractions } from "./home-interactions"
+import { SmoothScroll } from "./smooth-scroll"
 import { HomeFaq } from "./home-faq"
 import { HeroSection } from "./sections/hero"
 import { ProofSection } from "./sections/proof"
@@ -7,11 +10,10 @@ import { FeaturesSection } from "./sections/features"
 import { AiSection } from "./sections/ai"
 import { MarketplaceSection } from "./sections/marketplace"
 import { PaymentsSection } from "./sections/payments"
-import { IntegrationsSection } from "./sections/integrations"
 import { PlansSection } from "./sections/plans"
 import { ClosingSection } from "./sections/closing"
 
-/** Homepage (direção "Comprovante"). Cada seção fica em ./sections. */
+/** Homepage. O hero segue a direção "Comprovante"; abaixo dele, as seções usam landing.css. Cada seção fica em ./sections. */
 export function HomeSections() {
   return (
     <>
@@ -23,12 +25,13 @@ export function HomeSections() {
         <AiSection />
         <PaymentsSection />
         <MarketplaceSection />
-        <IntegrationsSection />
         <PlansSection />
         <HomeFaq />
         <ClosingSection />
       </div>
+      <noscript><style>{`.se .lp-reveal { opacity: 1 !important; transform: none !important; }`}</style></noscript>
       <HomeInteractions />
+      <SmoothScroll />
     </>
   )
 }

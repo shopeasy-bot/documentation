@@ -14,7 +14,6 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Pagamentos", href: "/#pagamentos", desc: "PIX, cartão, cripto e saldo da loja", icon: "card" },
       { label: "ShopEasy Wallet", href: "/wallet", desc: "Receba por PIX e saque para a sua conta", icon: "wallet" },
       { label: "Marketplace", href: "/#marketplace", desc: "Seus produtos no shopeasy.sale", icon: "store" },
-      { label: "Integrações", href: "/#integracoes", desc: "Engaja Já, impulsos, WhatsApp e API", icon: "blocks" },
       { label: "Bot exclusivo", href: "/bot-exclusivo", desc: "Um bot com o nome e o avatar da sua loja", icon: "bot" },
     ],
   },

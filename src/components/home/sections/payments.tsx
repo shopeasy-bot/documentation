@@ -1,63 +1,74 @@
 /* eslint-disable @next/next/no-img-element */
-/** Home — pagamentos. */
+import { ArrowRight, QrCode, Wallet } from "lucide-react"
+import type { ReactNode } from "react"
+import { Reveal, RevealGroup, RevealItem } from "../motion"
+import { SectionHead } from "../section-head"
+
+type Gateway = { name: string; method: string; plan: string; logo: ReactNode; soon?: boolean }
+
+const img = (src: string, cls = "") => <span className={`lp-logo ${cls}`}><img src={src} alt="" /></span>
+
+const GATEWAYS: Gateway[] = [
+  { name: "Mercado Pago", method: "PIX", plan: "Profissional", logo: img("/brand/logos/mercadopago.svg") },
+  { name: "Efí Bank", method: "PIX", plan: "Profissional", logo: img("/brand/logos/efi.svg") },
+  { name: "PagSeguro", method: "PIX", plan: "Completo", logo: img("/brand/logos/pagseguro.svg", "dark") },
+  { name: "Asaas", method: "PIX", plan: "Completo", logo: img("/brand/logos/asaas.png", "full") },
+  { name: "MisticPay", method: "PIX", plan: "Essencial", logo: img("/brand/logos/misticpay.png", "full") },
+  { name: "PushinPay", method: "PIX", plan: "Essencial", logo: img("/brand/logos/pushinpay.png", "full") },
+  { name: "Bravex Pay", method: "PIX", plan: "Essencial", logo: <span className="lp-logo icon"><QrCode className="ic" aria-hidden="true" /></span> },
+  { name: "Stripe", method: "Cartão de crédito", plan: "Completo", logo: img("/brand/logos/stripe.svg") },
+  { name: "NOWPayments", method: "Bitcoin e cripto", plan: "Completo", logo: img("/brand/logos/nowpayments.svg", "dark") },
+  { name: "Cryptomus", method: "Bitcoin e cripto", plan: "Completo", logo: img("/brand/logos/cryptomus-mark.svg") },
+  { name: "ShopEasy Wallet", method: "PIX", plan: "Profissional", logo: <span className="lp-logo mark"><svg aria-hidden="true"><use href="#logo" /></svg></span> },
+  { name: "PIX manual", method: "Pelo comprovante", plan: "Grátis", logo: img("/brand/logos/pix.svg") },
+  { name: "Saldo da loja", method: "Créditos do cliente", plan: "Profissional", logo: <span className="lp-logo icon"><Wallet className="ic" aria-hidden="true" /></span> },
+  { name: "PurinCash", method: "PIX", plan: "em breve", soon: true, logo: img("/brand/logos/purincash.png", "full") },
+]
+
+/** Home — pagamentos: 0% de comissão, os gateways aceitos e a ShopEasy Wallet para quem ainda não tem conta. */
 export function PaymentsSection() {
   return (
-    <section className="pay" id="pagamentos" aria-labelledby="pay-title">
+    <section className="lp-pay" id="pagamentos" aria-labelledby="pay-title">
       <div className="wrap">
-        <div className="pay-head">
-          <h2 id="pay-title" className="h2">Receba pelo gateway que você já usa.</h2>
-          <p className="lead">Conecte sua conta e o dinheiro cai direto nela. O ShopEasy confirma e entrega.</p>
-        </div>
-        <div className="fee">
-          <span className="cond num">0%</span><span><b>de comissão do ShopEasy.</b> Só a taxa do seu gateway.</span>
-        </div>
+        <SectionHead id="pay-title" title={<>Receba pelo gateway<br /> que você já usa.</>}
+          text={<>Conecte sua conta e o dinheiro cai direto nela. <b>O ShopEasy não fica com nenhuma porcentagem</b>: você paga só a taxa do seu gateway.</>} />
 
-        <div className="filters" role="group" aria-label="Filtrar por forma de pagamento">
-          <button aria-pressed="true" data-f="all">Todos</button>
-          <button aria-pressed="false" data-f="pix">PIX</button>
-          <button aria-pressed="false" data-f="card">Cartão</button>
-          <button aria-pressed="false" data-f="crypto">Cripto</button>
-          <button aria-pressed="false" data-f="saldo">Saldo</button>
-        </div>
-        <ul className="gw">
-          <li data-m="pix"><span className="lg "><img src="/brand/logos/mercadopago.svg" alt=""/></span><strong>Mercado Pago</strong><span>PIX automático</span><em>A partir do Profissional</em></li>
-          <li data-m="pix"><span className="lg wide"><img src="/brand/logos/efi.svg" alt=""/></span><strong>Efí Bank</strong><span>PIX automático</span><em>A partir do Profissional</em></li>
-          <li data-m="pix"><span className="lg dark"><img src="/brand/logos/pagseguro.svg" alt=""/></span><strong>PagSeguro</strong><span>PIX automático</span><em>Bot exclusivo</em></li>
-          <li data-m="pix"><span className="lg full"><img src="/brand/logos/asaas.png" alt=""/></span><strong>Asaas</strong><span>PIX automático</span><em>Bot exclusivo</em></li>
-          <li data-m="pix"><span className="lg full"><img src="/brand/logos/misticpay.png" alt=""/></span><strong>MisticPay</strong><span>PIX automático</span><em>Qualquer plano pago</em></li>
-          <li data-m="pix"><span className="lg full"><img src="/brand/logos/pushinpay.png" alt=""/></span><strong>PushinPay</strong><span>PIX automático</span><em>Qualquer plano pago</em></li>
-          <li data-m="pix"><span className="lg icon"><svg className="ic" aria-hidden="true"><use href="#i-qr-code"/></svg></span><strong>Bravex Pay</strong><span>PIX automático</span><em>Qualquer plano pago</em></li>
-          <li data-m="pix"><span className="lg full"><img src="/brand/logos/purincash.png" alt=""/></span><strong>PurinCash</strong><span>PIX automático <span className="tag soon">em breve</span></span></li>
-          <li data-m="pix"><span className="lg brandmark"><svg viewBox="400 215 1145 1500" aria-hidden="true"><use href="#logo"/></svg></span><strong>Carteira ShopEasy</strong><span>PIX automático</span><em>Grátis</em></li>
-          <li data-m="card"><span className="lg "><img src="/brand/logos/stripe.svg" alt=""/></span><strong>Stripe</strong><span>Cartão de crédito</span><em>Bot exclusivo</em></li>
-          <li data-m="crypto"><span className="lg dark wm"><img src="/brand/logos/nowpayments.svg" alt=""/></span><strong>NOWPayments</strong><span>Bitcoin e outras criptos</span><em>Bot exclusivo</em></li>
-          <li data-m="crypto"><span className="lg "><img src="/brand/logos/cryptomus-mark.svg" alt=""/></span><strong>Cryptomus</strong><span>Bitcoin e outras criptos</span><em>Bot exclusivo</em></li>
-          <li data-m="pix"><span className="lg "><img src="/brand/logos/pix.svg" alt=""/></span><strong>PIX manual</strong><span>Sua chave, aprovação pelo comprovante</span><em>Grátis</em></li>
-          <li data-m="saldo"><span className="lg icon"><svg className="ic" aria-hidden="true"><use href="#i-wallet"/></svg></span><strong>Saldo da loja</strong><span>Créditos do cliente na sua loja</span><em>A partir do Profissional</em></li>
-        </ul>
+        <RevealGroup as="ul" className="lp-gw">
+          {GATEWAYS.map((g) => (
+            <RevealItem as="li" key={g.name} className={g.soon ? "soon" : undefined}>
+              {g.logo}
+              <b>{g.name}</b>
+              <span>{g.method}</span>
+              <em>{g.soon ? "em breve" : g.plan === "Grátis" ? "Plano grátis" : `A partir do ${g.plan}`}</em>
+            </RevealItem>
+          ))}
+        </RevealGroup>
 
-        <div className="wallet">
-          <div className="wallet-copy">
-            <h3 className="h3" style={{ fontSize: "30px", fontVariationSettings: "'wdth' 104" }}>Ainda não tem gateway? Use a Carteira ShopEasy.</h3>
-            <p className="lead">Funciona no plano grátis. Saque por PIX com <b>/carteira</b>.</p>
+        <Reveal className="lp-wallet">
+          <div className="lp-zero" aria-label="0% de comissão do ShopEasy">
+            <span className="num">0%</span>
+            <p>de comissão do ShopEasy em qualquer plano.</p>
           </div>
-          <div className="wallet-shot dc" style={{ padding: "6px 0" }}>
+          <div className="lp-wallet-copy">
+            <h3>Ainda não tem gateway?</h3>
+            <p>Use a <b>ShopEasy Wallet</b>: ela recebe por PIX e você saca para a sua conta. A partir do plano Profissional.</p>
+            <a className="lp-more" href="/wallet">Conhecer a ShopEasy Wallet<ArrowRight className="ic" aria-hidden="true" /></a>
+          </div>
+          <div className="lp-wallet-shot dc" aria-hidden="true">
             <div className="dc-msg">
-              <div className="dc-avatar"><svg style={{ color: "var(--mint)" }}><use href="#logo"/></svg></div>
+              <div className="dc-avatar"><svg style={{ color: "var(--mint)" }}><use href="#logo" /></svg></div>
               <div>
                 <div className="dc-head"><span className="dc-name">ShopEasy</span><span className="dc-app">✓ APP</span><span className="dc-time">Hoje às 09:12</span></div>
                 <div className="dc-container">
                   <h4>Sua carteira</h4>
-                  <p className="dc-small">Configure e gerencie sua carteira de pagamentos</p>
-                  <div className="sep"></div>
                   <div className="wallet-num num">R$ 1.284,50</div>
                   <div className="dc-small">Saldo disponível</div>
-                  <div className="dc-row"><span className="dc-btn green">Sacar por PIX</span><span className="dc-btn">Histórico de saques</span></div>
+                  <div className="dc-row"><span className="dc-btn green">Sacar por PIX</span><span className="dc-btn">Histórico</span></div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   )

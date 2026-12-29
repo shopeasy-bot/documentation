@@ -1,3 +1,4 @@
+import { ArrowRight, Plus } from "lucide-react"
 import { JsonLd } from "@/components/json-ld"
 
 const FAQS = [
@@ -26,7 +27,7 @@ const FAQS = [
 /** Perguntas frequentes da home, sem JavaScript (details/summary) e com dados estruturados. */
 export function HomeFaq() {
   return (
-    <section className="faq" aria-labelledby="faq-title">
+    <section className="lp-faq" aria-labelledby="faq-title">
       <JsonLd
         data={{
           "@context": "https://schema.org",
@@ -35,14 +36,15 @@ export function HomeFaq() {
         }}
       />
       <div className="wrap">
-        <div className="faq-head">
-          <h2 id="faq-title" className="h2">Perguntas frequentes</h2>
-          <p className="lead">Não achou a resposta? <a className="link" href="/support">Fale com o suporte</a>.</p>
+        <div className="lp-faq-head">
+          <h2 id="faq-title" className="lp-h2">Perguntas frequentes</h2>
+          <p className="lp-sub">Não achou a resposta? A equipe responde no suporte.</p>
+          <a className="btn btn-ghost" href="/support">Falar com o suporte<ArrowRight className="ic arr" aria-hidden="true" /></a>
         </div>
-        <div className="faq-list">
-          {FAQS.map((f) => (
-            <details key={f.q}>
-              <summary>{f.q}<svg className="ic" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="m6 9 6 6 6-6" /></svg></summary>
+        <div className="lp-faq-list">
+          {FAQS.map((f, i) => (
+            <details key={f.q} open={i === 0}>
+              <summary><span className="num">{String(i + 1).padStart(2, "0")}</span>{f.q}<Plus className="ic" aria-hidden="true" /></summary>
               <p>{f.a}</p>
             </details>
           ))}

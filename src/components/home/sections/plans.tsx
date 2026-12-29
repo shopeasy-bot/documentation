@@ -1,73 +1,62 @@
-/** Home — planos. */
+import { ArrowRight, Check } from "lucide-react"
+import { RevealGroup, RevealItem } from "../motion"
+import { SectionHead } from "../section-head"
+
+type Plan = { name: string; price: string | null; for: string; plus?: string; items: string[]; href: string; cta: string; featured?: boolean }
+
+const PLANS: Plan[] = [
+  {
+    name: "Básico", price: null, for: "Para abrir a loja hoje e fazer as primeiras vendas.",
+    items: ["Produtos, estoque e carrinhos", "PIX manual", "Personalização e equipe", "Relatório de vendas", "Dashboard web com a Lia"],
+    href: "/invite", cta: "Começar grátis",
+  },
+  {
+    name: "Essencial", price: "4,90", for: "Para quem quer vender fora do próprio servidor.", plus: "Tudo do Básico, mais:",
+    items: ["Marketplace shopeasy.sale", "Cupons e catálogos", "PIX automático (MisticPay, PushinPay, Bravex)", "Engaja Já"],
+    href: "/adquirir?plan=essencial", cta: "Assinar o Essencial",
+  },
+  {
+    name: "Profissional", price: "8,90", for: "Para lojas com equipe e volume diário.", plus: "Tudo do Essencial, mais:",
+    items: ["Mercado Pago e Efí Pay", "ShopEasy Wallet com saque por PIX", "Tickets de atendimento", "Saldo como forma de pagamento", "Alertas de venda no navegador e no WhatsApp"],
+    href: "/adquirir?plan=profissional", cta: "Assinar o Profissional",
+  },
+  {
+    name: "Completo", price: "14,90", for: "Para ter um bot só seu, com IA atendendo os clientes.", plus: "Tudo do Profissional, mais:",
+    items: ["Bot exclusivo com nome e avatar seus", "Atendimento com IA e 300 mil tokens por semana", "Cartão (Stripe) e cripto", "PagSeguro e Asaas", "Automações e add-ons"],
+    href: "/adquirir?plan=completo", cta: "Assinar o Completo", featured: true,
+  },
+]
+
+/** Home — planos: quatro cartões, o grátis como ponto de partida e o Completo em destaque. */
 export function PlansSection() {
   return (
-    <section className="plans" id="planos" aria-labelledby="plans-title">
+    <section className="lp-plans" id="planos" aria-labelledby="plans-title">
       <div className="wrap">
-        <div className="plans-head">
-          <h2 id="plans-title" className="h2">Comece de graça. Pague só quando quiser mais.</h2>
-          <p className="lead">O Básico não tem mensalidade nem limite de vendas. Cada plano soma recursos ao anterior.</p>
-        </div>
+        <SectionHead id="plans-title" layout="center" title={<>Comece de graça.<br /> Pague só quando quiser mais.</>}
+          text="O Básico não tem mensalidade nem limite de vendas. Cada plano soma recursos ao anterior." />
 
-        <div className="ladder">
-          <div className="step step-1">
-            <span className="pname">Básico</span>
-            <span className="pprice cond num">Grátis</span>
-            <p className="pfor">Para abrir a loja hoje e fazer as primeiras vendas.</p>
-            <ul>
-              <li>Produtos, estoque e carrinhos</li>
-              <li>PIX manual e Carteira ShopEasy</li>
-              <li>Personalização e equipe</li>
-              <li>Relatório de vendas</li>
-              <li>Dashboard web</li>
-            </ul>
-            <a className="btn btn-mint" href="/invite">Iniciar sua loja agora</a>
-          </div>
-          <div className="step step-2">
-            <span className="pname">Essencial</span>
-            <span className="pprice cond num"><span className="cur">R$</span>4,90<small>/mês</small></span>
-            <p className="pfor">Para quem quer vender fora do próprio servidor.</p>
-            <p className="plus">Tudo do Básico, mais:</p>
-            <ul>
-              <li>Marketplace shopeasy.sale</li>
-              <li>Cupons e catálogos</li>
-              <li>PIX automático (MisticPay, PushinPay, Bravex)</li>
-              <li>Engaja Já</li>
-            </ul>
-            <a className="btn btn-ink" href="/plans">Conhecer os planos</a>
-          </div>
-          <div className="step step-3">
-            <span className="pname">Profissional</span>
-            <span className="pprice cond num"><span className="cur">R$</span>8,90<small>/mês</small></span>
-            <p className="pfor">Para lojas com equipe e volume diário.</p>
-            <p className="plus">Tudo do Essencial, mais:</p>
-            <ul>
-              <li>Mercado Pago e Efí Pay</li>
-              <li>Tickets de atendimento</li>
-              <li>Saldo como forma de pagamento</li>
-              <li>Alertas de venda no navegador e no WhatsApp</li>
+        <RevealGroup className="lp-plan-grid">
+          {PLANS.map((p) => (
+            <RevealItem as="article" key={p.name} className={`lp-plan${p.featured ? " featured" : ""}`}>
+              <header>
+                <h3>{p.name}{p.featured ? <span className="lp-tag mint">Mais completo</span> : null}</h3>
+                <p className="lp-price num">
+                  {p.price ? <><small>R$</small>{p.price}<em>/mês</em></> : <>Grátis<em>para sempre</em></>}
+                </p>
+                <p className="lp-plan-for">{p.for}</p>
+              </header>
+              <a className={`btn ${p.featured || !p.price ? "btn-ink" : "btn-ghost"} full`} href={p.href}>{p.cta}<ArrowRight className="ic arr" aria-hidden="true" /></a>
+              {p.plus ? <p className="lp-plan-plus">{p.plus}</p> : null}
+              <ul>
+                {p.items.map((it) => <li key={it}><Check className="ic" aria-hidden="true" strokeWidth={2.2} />{it}</li>)}
+              </ul>
+            </RevealItem>
+          ))}
+        </RevealGroup>
 
-            </ul>
-            <a className="btn btn-ink" href="/plans">Conhecer os planos</a>
-          </div>
-          <div className="step step-4">
-            <span className="pname">Completo</span>
-            <span className="pprice cond num"><span className="cur">R$</span>14,90<small>/mês</small></span>
-            <p className="pfor">Para ter um bot só seu, com IA atendendo os clientes.</p>
-            <p className="plus">Tudo do Profissional, mais:</p>
-            <ul>
-              <li>Bot exclusivo com nome e avatar seus</li>
-              <li>Atendimento com IA e 200 mil tokens por semana</li>
-              <li>Cartão (Stripe) e cripto</li>
-              <li>PagSeguro e Asaas</li>
-              <li>Automações e add-ons</li>
-            </ul>
-            <a className="btn btn-ink" href="/plans">Conhecer os planos</a>
-          </div>
-        </div>
-        <div className="ladder-base" aria-hidden="true"></div>
-        <p className="plans-foot">
-          <span>Pague por PIX ou cartão, mês a mês.</span>
-          <span><b>Enterprise</b>: infraestrutura e integrações sob medida. <a className="link" href="/support">Fale com a gente</a></span>
+        <p className="lp-plans-foot">
+          <span>Pague por PIX ou cartão, mês a mês. <a className="link" href="/plans">Comparar todos os recursos</a></span>
+          <span><b>Enterprise</b>: suporte exclusivo e bot com mais memória, a partir de R$ 39,90/mês. <a className="link" href="/plans#enterprise">Ver opções</a></span>
         </p>
       </div>
     </section>

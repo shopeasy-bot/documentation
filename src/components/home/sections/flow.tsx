@@ -1,21 +1,22 @@
-/** Home — como funciona. */
+import { SectionHead } from "../section-head"
+
+/** Home — como funciona: quatro etapas que avançam sozinhas, ao lado da réplica do Discord. */
 export function FlowSection() {
   return (
-    <section className="flow" id="como-funciona" aria-labelledby="flow-title">
+    <section className="lp-flow" id="como-funciona" aria-labelledby="flow-title">
       <div className="wrap">
-        <div className="flow-head">
-          <h2 id="flow-title" className="h2">Do clique em Comprar até a DM do cliente.</h2>
-          <p className="lead">Sem site externo: a venda inteira acontece no seu servidor, mesmo com você offline.</p>
-        </div>
+        <SectionHead id="flow-title" title={<>Do clique em Comprar<br /> até a DM do cliente.</>}
+          text="Sem site externo: a venda inteira acontece no seu servidor, mesmo com você offline." />
 
-        <ol className="flow-steps" role="tablist" aria-label="Etapas da venda">
-          <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span className="n">1</span><span className="t">O cliente escolhe o produto</span><span className="d">Publique com <b>/produto criar</b> e o painel mostra preço, estoque e o botão Comprar.</span></button></li>
-          <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabIndex={-1}><span className="n">2</span><span className="t">Um carrinho privado abre</span><span className="d">O bot abre um canal só para o cliente ajustar quantidade e aplicar cupom.</span></button></li>
-          <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabIndex={-1}><span className="n">3</span><span className="t">Ele paga como preferir</span><span className="d">PIX, cartão, cripto ou saldo da loja, com o valor calculado pelo ShopEasy.</span></button></li>
-          <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabIndex={-1}><span className="n">4</span><span className="t">O produto chega na hora</span><span className="d">Com o pagamento confirmado, o item do estoque vai para a DM na hora.</span></button></li>
+        <div className="lp-flow-body">
+        <ol className="lp-steps" role="tablist" aria-label="Etapas da venda">
+          <li><button role="tab" id="t1" aria-controls="p1" aria-selected="true"><span className="n num">01</span><span className="t">O cliente escolhe o produto</span><span className="d">Publique com <b>/produto criar</b> e o painel mostra preço, estoque e o botão Comprar.</span><i className="prog" aria-hidden="true" /></button></li>
+          <li><button role="tab" id="t2" aria-controls="p2" aria-selected="false" tabIndex={-1}><span className="n num">02</span><span className="t">Um carrinho privado abre</span><span className="d">O bot abre um canal só para o cliente ajustar quantidade e aplicar cupom.</span><i className="prog" aria-hidden="true" /></button></li>
+          <li><button role="tab" id="t3" aria-controls="p3" aria-selected="false" tabIndex={-1}><span className="n num">03</span><span className="t">Ele paga como preferir</span><span className="d">PIX, cartão, cripto ou saldo da loja, com o valor calculado pelo ShopEasy.</span><i className="prog" aria-hidden="true" /></button></li>
+          <li><button role="tab" id="t4" aria-controls="p4" aria-selected="false" tabIndex={-1}><span className="n num">04</span><span className="t">O produto chega na hora</span><span className="d">Com o pagamento confirmado, o item do estoque vai para a DM na hora.</span><i className="prog" aria-hidden="true" /></button></li>
         </ol>
 
-        <div className="flow-screen">
+        <div className="lp-flow-screen">
           <div className="window">
             <div className="window-bar" id="win-title"><span className="hash">#</span><span id="win-channel">loja</span><span className="topic" id="win-topic">Produtos da Pixel Store</span></div>
             <div className="window-body dc">
@@ -118,6 +119,7 @@ export function FlowSection() {
 
             </div>
           </div>
+        </div>
         </div>
       </div>
     </section>

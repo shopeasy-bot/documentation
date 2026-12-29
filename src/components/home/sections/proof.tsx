@@ -1,14 +1,26 @@
-/** Home — números. */
+import { RevealGroup, RevealItem, RollNumber } from "../motion"
+
+const STATS = [
+  { title: "Em vendas", value: "6", prefix: "R$", suffix: "mi", label: "vendidos pelas lojas que usam o ShopEasy" },
+  { title: "Servidores", value: "19", suffix: "mil", label: "comunidades do Discord já usaram o bot" },
+  { title: "Produtos", value: "70", suffix: "mil", label: "criados pelos vendedores na plataforma" },
+]
+
+/** Home — números, logo abaixo do hero. */
 export function ProofSection() {
   return (
-    <section className="proof" aria-label="ShopEasy em números">
+    <section className="lp-proof" aria-label="ShopEasy em números">
       <div className="wrap">
-        <p className="proof-intro">Lojas de jogos, contas, cursos, artes e serviços já usam o ShopEasy para vender dentro das próprias comunidades.</p>
-        <div className="ledger">
-          <div><svg className="ic" aria-hidden="true"><use href="#i-banknote"/></svg><span className="cond num">R$ 6 mi<sup>+</sup></span><p><b>vendidos</b> pelas lojas que usam o ShopEasy</p></div>
-          <div><svg className="ic" aria-hidden="true"><use href="#i-users"/></svg><span className="cond num">19 mil<sup>+</sup></span><p><b>servidores</b> do Discord já usaram o bot</p></div>
-          <div><svg className="ic" aria-hidden="true"><use href="#i-package-check"/></svg><span className="cond num">70 mil<sup>+</sup></span><p><b>produtos</b> criados pelos vendedores</p></div>
-        </div>
+        <p className="lp-proof-lead">Lojas de jogos, contas, cursos, artes e serviços já vendem dentro das próprias comunidades com o ShopEasy.</p>
+        <RevealGroup as="ul" className="lp-stats">
+          {STATS.map((s) => (
+            <RevealItem as="li" key={s.label}>
+              <span className="lp-stat-title">{s.title}</span>
+              <span className="lp-stat num"><RollNumber value={s.value} prefix={s.prefix} suffix={s.suffix} /><span className="lp-stat-plus">+</span></span>
+              <span className="lp-stat-label">{s.label}</span>
+            </RevealItem>
+          ))}
+        </RevealGroup>
       </div>
     </section>
   )

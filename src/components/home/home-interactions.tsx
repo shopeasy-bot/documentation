@@ -2,7 +2,7 @@
 
 import { useEffect } from "react"
 
-/** Interações da home: etapas da venda (abas), filtro de gateways e QR ilustrativo. */
+/** Interações da home: etapas da venda (abas que avançam sozinhas) e QR ilustrativo. */
 export function HomeInteractions() {
   useEffect(() => {
     const root = document.querySelector(".se")
@@ -14,7 +14,7 @@ export function HomeInteractions() {
     }
 
     // Etapas da venda.
-    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.se .flow-steps [role="tab"]')]
+    const tabs = [...document.querySelectorAll<HTMLButtonElement>('.se .lp-steps [role="tab"]')]
     const channels: Record<string, [string, string]> = {
       p1: ["loja", "Produtos da Pixel Store"],
       p2: ["carrinho-lucas", "Só você e a equipe veem este canal"],
@@ -38,25 +38,31 @@ export function HomeInteractions() {
       if (top) top.textContent = topic
       if (focus) tab.focus()
     }
+    // Avanço automático: a barra da etapa ativa enche (CSS) e, ao terminar, passa para a próxima.
+    // Para quando a pessoa escolhe uma etapa; pausa fora da tela, com o mouse em cima e com movimento reduzido.
+    const flow = document.querySelector<HTMLElement>(".se .lp-flow")
+    const stopAuto = () => flow?.classList.remove("is-auto")
+    if (flow && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      flow.classList.add("is-auto")
+      const io = new IntersectionObserver(([e]) => flow.classList.toggle("is-visible", e.isIntersecting), { threshold: 0.35 })
+      io.observe(flow)
+      off.push(() => io.disconnect())
+      tabs.forEach((t, i) => {
+        const bar = t.querySelector<HTMLElement>(".prog")
+        if (bar) on(bar, "animationend", () => flow.classList.contains("is-auto") && select(tabs[(i + 1) % tabs.length]))
+      })
+    }
+
     tabs.forEach((t, i) => {
-      on(t, "click", () => select(t))
+      on(t, "click", () => { stopAuto(); select(t) })
       on(t, "keydown", (e) => {
         const k = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key]
+        if (k || e.key === "Home" || e.key === "End") stopAuto()
         if (k) { e.preventDefault(); select(tabs[(i + k + tabs.length) % tabs.length], true) }
         if (e.key === "Home") { e.preventDefault(); select(tabs[0], true) }
         if (e.key === "End") { e.preventDefault(); select(tabs[tabs.length - 1], true) }
       })
     })
-
-    // Filtro de gateways.
-    const filters = [...document.querySelectorAll<HTMLButtonElement>(".se .filters button")]
-    filters.forEach((b) =>
-      on(b, "click", () => {
-        const f = b.dataset.f
-        filters.forEach((x) => x.setAttribute("aria-pressed", String(x === b)))
-        document.querySelectorAll<HTMLElement>(".se .gw li").forEach((li) => li.classList.toggle("dim", f !== "all" && li.dataset.m !== f))
-      }),
-    )
 
     // QR ilustrativo (determinístico, não é um PIX válido).
     const qr = document.getElementById("qr")
