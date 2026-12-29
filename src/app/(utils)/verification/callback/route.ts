@@ -8,7 +8,7 @@ export function GET(request: NextRequest) {
   return new Response(null, {
     status: 303,
     headers: {
-      Location: verifyCallbackTarget(request.nextUrl.searchParams),
+      Location: verifyCallbackTarget(request.nextUrl.searchParams) ?? "/verified?s=invalid_state",
       "Cache-Control": "no-store",
       "Referrer-Policy": "no-referrer",
     },

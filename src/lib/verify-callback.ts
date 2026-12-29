@@ -1,17 +1,23 @@
 /** APIs que podem receber a volta do Discord. Lista fechada: o `state` vem da URL e o `code` não pode ir a outro lugar. */
 const API_HOSTS = ["api.shopeasy.site", "apidev.shopeasy.site"];
 
+/** `<host da API>~<32 caracteres aleatórios>`, criado pela API (src/lib/oauthVerification.ts, verifyStateFor). */
+const STATE = /^([a-z.]+)~[\w-]{32}$/;
+
 /**
- * Endereço da API para onde o membro segue. A API que abriu a autorização põe o próprio host no `state`
- * (`<host>~<aleatório>`); sem um host conhecido vai para a de produção, que mostra "link vencido".
+ * Endereço da API para onde o membro segue, ou `null` quando o `state` não é de uma API nossa: aí o `code` é
+ * descartado e o membro vê "link vencido". Só repassa os campos do OAuth, com tamanho limitado.
  */
-export function verifyCallbackTarget(query: URLSearchParams): string {
+export function verifyCallbackTarget(query: URLSearchParams): string | null {
   const state = query.get("state") ?? "";
-  const host = API_HOSTS.find((h) => state.startsWith(`${h}~`)) ?? API_HOSTS[0];
+  const host = STATE.exec(state)?.[1];
+  if (!host || !API_HOSTS.includes(host)) return null;
+
   const url = new URL(`https://${host}/verification/callback`);
-  for (const key of ["code", "state", "error"]) {
-    const value = query.get(key);
-    if (value) url.searchParams.set(key, value);
-  }
+  url.searchParams.set("state", state);
+  const code = query.get("code");
+  const error = query.get("error");
+  if (error) url.searchParams.set("error", error.slice(0, 200));
+  else if (code && code.length <= 512) url.searchParams.set("code", code);
   return url.toString();
 }
