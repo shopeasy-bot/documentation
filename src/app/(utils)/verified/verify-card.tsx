@@ -1,8 +1,9 @@
 "use client"
 
 import { type CSSProperties, useEffect, useRef, useState } from "react"
-import type { VerifyResult, VerifyStatus } from "@/lib/verify-result"
+import { VERIFY_PAGE_DEFAULTS, type VerifyResult, type VerifyStatus } from "@/lib/verify-result"
 import { verifyTheme } from "@/lib/verify-theme"
+import { VERIFY_FONTS, verifyFonts } from "./fonts"
 import s from "./verified.module.css"
 
 const AMBER = "#ffb02e"
@@ -71,10 +72,11 @@ export function VerifyCard({ status, result }: { status: VerifyStatus; result: V
   const error = status === "ok" ? null : ERRORS[status]
   const stopAt = error?.at ?? -1
   const guild = result?.guild ?? null
-  const page = result?.page ?? null
-  const theme = verifyTheme(page?.color)
-  const banner = page?.bannerUrl || guild?.bannerUrl
-  const discordUrl = guild ? `https://discord.com/channels/${guild.id}${!error && page?.channelId ? `/${page.channelId}` : ""}` : "https://discord.com/channels/@me"
+  const page = { ...VERIFY_PAGE_DEFAULTS, ...result?.page }
+  const effects = page.showEffects
+  const theme = verifyTheme(page)
+  const banner = page.bannerUrl || guild?.bannerUrl
+  const discordUrl = guild ? `https://discord.com/channels/${guild.id}${!error && page.channelId ? `/${page.channelId}` : ""}` : "https://discord.com/channels/@me"
   const retryUrl = error ? result?.retryUrl : null
   const lead = result?.roleGranted ? "Seu acesso foi liberado e o cargo já está na sua conta." : "Seu acesso foi liberado. Pode voltar para o Discord."
 
@@ -97,7 +99,7 @@ export function VerifyCard({ status, result }: { status: VerifyStatus; result: V
       }
       if (stopAt < 0) await wait(200)
       if (!alive) return
-      if (stopAt < 0 && !calm && card.current) burst(card.current)
+      if (stopAt < 0 && effects && !calm && card.current) burst(card.current)
       setPhase(stopAt < 0 ? "ok" : "fail")
       title.current?.focus({ preventScroll: true })
     }
@@ -105,49 +107,82 @@ export function VerifyCard({ status, result }: { status: VerifyStatus; result: V
     return () => {
       alive = false
     }
-  }, [stopAt])
+  }, [stopAt, effects])
 
   const style = {
     "--fill": theme.fill,
     "--on-fill": theme.onFill,
     "--accent": theme.accent,
     "--on-accent": theme.onAccent,
+    "--card-bg": theme.card,
+    "--ink": theme.onCard,
+    "--button": theme.button,
+    "--on-button": theme.onButton,
+    "--card-button": theme.cardButton,
+    "--on-card-button": theme.onCardButton,
+    "--page-bg": theme.background,
+    "--on-page": theme.onBackground,
+    "--font": VERIFY_FONTS[page.font] ?? VERIFY_FONTS.archivo,
     "--tone": error?.tone ?? theme.accent,
     "--done": step < 0 ? 0 : STEPS[step]?.fill,
   } as CSSProperties
 
   return (
-    <main className={s.page} data-phase={phase} data-ink={theme.onFill === "#ffffff" ? "light" : "dark"} style={style}>
+    <main
+      className={`${s.page} ${verifyFonts}`}
+      data-phase={phase}
+      data-finish={page.finish}
+      data-corners={page.corners}
+      data-font={page.font}
+      data-effects={effects ? "on" : "off"}
+      data-banner={page.showBanner ? "on" : "off"}
+      data-photo={page.backgroundUrl ? "on" : "off"}
+      style={style}
+    >
       <noscript>
         <style>{"#verify-send{display:none!important}#verify-result{opacity:1!important;visibility:visible!important;transform:none!important}"}</style>
       </noscript>
-      <a className={s.brand} href="/" aria-label="ShopEasy, início">
-        <svg aria-hidden="true"><use href="#logo" /></svg>ShopEasy
-      </a>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      {page.backgroundUrl && <img className={s.photo} src={page.backgroundUrl} alt="" referrerPolicy="no-referrer" />}
+      {page.showBrand && (
+        <a className={s.brand} href="/" aria-label="ShopEasy, início">
+          <svg aria-hidden="true"><use href="#logo" /></svg>ShopEasy
+        </a>
+      )}
       <div className={s.card} ref={card}>
         <div className={s.inner}>
-          <div className={s.flood} aria-hidden="true"><svg><use href="#logo" /></svg></div>
-          <div className={s.banner} aria-hidden="true">
-            <svg><use href="#logo" /></svg>
+          <div className={s.flood} aria-hidden="true">
+            {page.watermark === "shopeasy" && <svg><use href="#logo" /></svg>}
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            {banner && <img src={banner} alt="" referrerPolicy="no-referrer" />}
+            {page.watermark === "store" && guild?.iconUrl && <img src={guild.iconUrl} alt="" referrerPolicy="no-referrer" />}
           </div>
+          {page.showBanner && (
+            <div className={s.banner} aria-hidden="true">
+              {page.watermark === "shopeasy" && <svg><use href="#logo" /></svg>}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              {banner && <img src={banner} alt="" referrerPolicy="no-referrer" />}
+            </div>
+          )}
           <div className={s.body}>
             <div className={s.head}>
               <div className={s.icon} aria-hidden="true"><GuildIcon guild={guild} /></div>
               <h1>{guild?.name ?? "Verificação"}</h1>
-              <ol className={s.steps}>
+              {page.showSteps && <ol className={s.steps}>
                 {STEPS.map((item, i) => (
                   <li key={item.label} data-s={marks[i]}>
                     <span className={s.dot}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={marks[i] === "bad" ? "M7 7l10 10M17 7 7 17" : "m6 12.5 4 4 8-9"} /></svg></span>
                     {item.label}
                   </li>
                 ))}
-              </ol>
+              </ol>}
             </div>
             <div className={s.stage}>
               <div className={s.send} id="verify-send">
-                {page?.loader === "store" && guild ? (
+                {page.loader === "ring" ? (
+                  <svg className={s.ring} viewBox="0 0 100 100" aria-hidden="true">
+                    <circle cx="50" cy="50" r="44" /><circle className={s.fill} pathLength="1" cx="50" cy="50" r="44" />
+                  </svg>
+                ) : page.loader === "store" && guild ? (
                   <div className={s.store} aria-hidden="true">
                     <div className={s.storeBase}><GuildIcon guild={guild} /></div>
                     <div className={s.storeFill}><GuildIcon guild={guild} /></div>
@@ -158,10 +193,10 @@ export function VerifyCard({ status, result }: { status: VerifyStatus; result: V
                 <p className={s.status} role="status">{step < 0 ? "" : STEPS[step]?.status}</p>
               </div>
               <div className={s.result} id="verify-result">
-                <h2 ref={title} tabIndex={-1}>{error ? error.title : page?.title || "Você está verificado!"}</h2>
-                <p className={s.lead}>{error ? error.lead : page?.message || lead}</p>
+                <h2 ref={title} tabIndex={-1}>{error ? error.title : page.title || "Você está verificado!"}</h2>
+                <p className={s.lead}>{error ? error.lead : page.message || lead}</p>
                 {error?.next && <p className={s.next}>{error.next}</p>}
-                {!error && result?.user && (
+                {!error && page.showSummary && result?.user && (
                   <dl>
                     <div><dt>Conta</dt><dd>{result.user.name}</dd></div>
                     <div>{result.roleGranted ? <><dt>Cargo</dt><dd>Recebido</dd></> : <><dt>Acesso</dt><dd>Liberado</dd></>}</div>
@@ -170,7 +205,7 @@ export function VerifyCard({ status, result }: { status: VerifyStatus; result: V
                 <div className={s.actions}>
                   {retryUrl && <a className={`${s.btn} ${s.main}`} href={retryUrl}>Verificar de novo</a>}
                   <a className={retryUrl ? s.btn : `${s.btn} ${s.main}`} href={discordUrl}>
-                    <svg aria-hidden="true"><use href="#discord" /></svg>{(!error && page?.buttonLabel) || "Voltar ao Discord"}
+                    <svg aria-hidden="true"><use href="#discord" /></svg>{(!error && page.buttonLabel) || "Voltar ao Discord"}
                   </a>
                 </div>
                 {!error && (

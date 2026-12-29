@@ -5,13 +5,51 @@ export type VerifyStatus = (typeof VERIFY_STATUSES)[number];
 /** Personalização da loja (dashboard › Verificação › Página). Campo nulo = padrão. */
 export interface VerifyPageSettings {
   color: string | null;
+  textColor: string | null;
+  buttonColor: string | null;
+  cardColor: string | null;
+  backgroundColor: string | null;
+  backgroundUrl: string | null;
+  bannerUrl: string | null;
   title: string | null;
   message: string | null;
-  bannerUrl: string | null;
   buttonLabel: string | null;
   channelId: string | null;
-  loader: "shopeasy" | "store";
+  loader: "shopeasy" | "store" | "ring";
+  watermark: "shopeasy" | "store" | "none";
+  finish: "gradient" | "solid";
+  corners: "round" | "soft" | "square";
+  font: "archivo" | "nunito" | "lora" | "jetbrains";
+  showBrand: boolean;
+  showBanner: boolean;
+  showSteps: boolean;
+  showSummary: boolean;
+  showEffects: boolean;
 }
+
+export const VERIFY_PAGE_DEFAULTS: VerifyPageSettings = {
+  color: null,
+  textColor: null,
+  buttonColor: null,
+  cardColor: null,
+  backgroundColor: null,
+  backgroundUrl: null,
+  bannerUrl: null,
+  title: null,
+  message: null,
+  buttonLabel: null,
+  channelId: null,
+  loader: "shopeasy",
+  watermark: "shopeasy",
+  finish: "gradient",
+  corners: "round",
+  font: "archivo",
+  showBrand: true,
+  showBanner: true,
+  showSteps: true,
+  showSummary: true,
+  showEffects: true,
+};
 
 export interface VerifyResult {
   status: VerifyStatus;
