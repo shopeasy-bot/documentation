@@ -6,3 +6,6 @@ export const siteName = "ShopEasy";
 export function absoluteUrl(path = "/") {
   return new URL(path, `${siteUrl}/`).toString();
 }
+
+/** Dashboard: em produção o padrão; no `npm run dev:local`, a local. */
+export const dashboardUrl = (process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dash.shopeasy.site").replace(/\/+$/, "");

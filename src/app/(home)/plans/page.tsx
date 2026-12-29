@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { dashboardUrl } from "@/lib/site"
 import type { Metadata } from "next"
 import settings from "@/../settings.json"
 import { Icon, type IconName } from "@/components/site/icon"
@@ -121,7 +122,7 @@ export default function PlansPage() {
               </div>
               <div className="pp-ent-cta">
                 <p>As vendas mínimas são conferidas só na contratação. Depois, você renova mesmo que um mês venda menos.</p>
-                <a className="btn btn-ghost" href="https://dash.shopeasy.site">Assinar pela dashboard<Icon name="arrow-right" className="ic arr" /></a>
+                <a className="btn btn-ghost" href={dashboardUrl}>Assinar pela dashboard<Icon name="arrow-right" className="ic arr" /></a>
               </div>
             </div>
           )}

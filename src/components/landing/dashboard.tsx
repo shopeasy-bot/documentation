@@ -5,9 +5,8 @@ import Link from "next/link"
 import { useState, type ReactNode } from "react"
 import { FiArrowUpRight, FiBell, FiBookOpen, FiRefreshCw, FiSmartphone, FiUsers } from "react-icons/fi"
 import { cn } from "@/lib/cn"
+import { dashboardUrl } from "@/lib/site"
 import { display } from "./fonts"
-
-const DASHBOARD_URL = (process.env.NEXT_PUBLIC_DASHBOARD_URL || "https://dash.shopeasy.site").replace(/\/+$/, "")
 
 /** Prints reais da dashboard (os mesmos do guia em /docs/dashboard). */
 const SCREENS = [
@@ -48,7 +47,7 @@ export function Dashboard() {
 
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <a
-            href={DASHBOARD_URL}
+            href={dashboardUrl}
             target="_blank"
             rel="noopener"
             className="flex items-center justify-center gap-2 rounded-full bg-ln-green px-6 py-3.5 font-semibold text-ln-green-ink shadow-[0_0_40px_-8px_rgba(74,222,128,0.7)] transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ln-green"

@@ -2,8 +2,9 @@ import { ArrowRight, Plus } from "lucide-react"
 import type { ReactNode } from "react"
 import { Reveal } from "@/components/home/motion"
 import { JsonLd } from "@/components/json-ld"
+import { dashboardUrl } from "@/lib/site"
 
-export const DASHBOARD_URL = "https://dash.shopeasy.site"
+export const DASHBOARD_URL = dashboardUrl
 
 export type Faq = { q: string; a: string }
 

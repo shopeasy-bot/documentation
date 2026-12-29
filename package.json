@@ -5,6 +5,7 @@
   "scripts": {
     "build": "next build",
     "dev": "next dev",
+    "dev:local": "node scripts/dev-local.mjs",
     "start": "next start",
     "package:squarecloud": "next build && node scripts/package-squarecloud.mjs",
     "types:check": "fumadocs-mdx && tsc --noEmit",
