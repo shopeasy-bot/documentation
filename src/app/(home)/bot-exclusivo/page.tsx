@@ -1,12 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Icon, type IconName } from "@/components/site/icon";
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Bot Exclusivo - ShopEasy",
-  description: "Um bot 100% personalizado para o seu servidor Discord.",
-  robots: { index: false, follow: false },
-};
+export const metadata: Metadata = pageMetadata({ title: "Bot exclusivo", ogTitle: "Um bot com o nome da sua loja", description: "No plano Completo a sua loja roda num bot só seu, com nome, avatar e status personalizados e atendimento com IA. Sem porcentagem sobre as vendas.", path: "/bot-exclusivo", noindex: true })
 
 const features: { icon: IconName; title: string; description: string }[] = [
   { icon: "star", title: "Foto personalizada", description: "O avatar do bot com a identidade visual da sua marca." },

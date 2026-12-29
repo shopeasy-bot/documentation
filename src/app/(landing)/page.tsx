@@ -1,16 +1,8 @@
 import type { Metadata } from "next"
 import { HomeSections } from "@/components/home/home-sections"
+import { pageMetadata } from "@/lib/seo"
 
-const title = "ShopEasy: sua loja no Discord, vendendo no automático"
-const description =
-  "Bot de vendas para Discord: pagamento por PIX, cartão ou cripto, entrega automática na DM, atendimento com IA, dashboard e marketplace. 0% de comissão do ShopEasy. Comece grátis."
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: { title, description, url: process.env.NEXT_PUBLIC_SITE_URL },
-  twitter: { title, description },
-}
+export const metadata: Metadata = pageMetadata({ title: "Bot de vendas grátis para Discord, com 0% de taxa", ogTitle: "Sua loja no Discord, vendendo no automático", description: "Venda no seu servidor do Discord com pagamento, entrega na DM e atendimento com IA. O bot é grátis e o ShopEasy não fica com nenhuma porcentagem das vendas.", path: "/" })
 
 export default function HomePage() {
   return (

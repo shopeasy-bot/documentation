@@ -6,15 +6,16 @@ import type { ReactNode } from 'react';
 import type { Metadata } from 'next';
 import { absoluteUrl, siteUrl } from '@/lib/site';
 import { JsonLd } from '@/components/json-ld';
+import { ogImage, SHORT_PITCH, TAGLINE } from '@/lib/seo';
 import { UserProvider } from '@/context/user';
 import { CrispChat, HelpBubble } from '@/components/crisp';
 
 
 export const metadata: Metadata = {
-  title: 'ShopEasy - Bot vendas Gratis',
-  description: 'Compre e venda produtos diretamente no Discord com segurança. Bot de vendas gratuito sem taxas ou burocracia. Ideal para ecommerce e serviços!',
+  title: { default: 'ShopEasy | ' + TAGLINE, template: '%s | ShopEasy' },
+  description: SHORT_PITCH,
   applicationName: 'ShopEasy',
-  keywords: ['bot de vendas discord', 'ecommerce discord', 'vendas online', 'loja virtual discord', 'shop easy', 'shopeasybot', 'sistema de vendas', 'bot gratuito', 'serviços digitais'],
+  keywords: ['bot de vendas discord', 'bot de vendas grátis', 'bot discord sem taxa', 'loja no discord', 'vender no discord', 'pix discord', 'shopeasy', 'shop easy', 'ecommerce discord'],
   authors: [{ name: 'Zyven Studio', url: absoluteUrl('/support') }],
   publisher: 'ShopEasy',
   category: 'technology',
@@ -24,43 +25,26 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
   metadataBase: new URL(siteUrl),
-
-  icons: {
-    icon: [
-      { url: '/shopeasy.svg' },
-    ],
-  },
-
+  icons: { icon: [{ url: '/shopeasy.svg' }] },
   openGraph: {
     type: 'website',
     url: siteUrl,
-    title: 'Bot de Vendas para Discord Gratuito | ShopEasy',
-    description: 'Solução definitiva para automatizar suas vendas no Discord, com controle total, segurança e eficiência. Expanda seu negócio sem complicações.',
     siteName: 'ShopEasy',
-    images: [{
-      url: '/docs-og/image.png',
-      width: 1430,
-      height: 660,
-      alt: 'ShopEasy - Bot de Vendas para Discord',
-    }],
     locale: 'pt_BR',
+    title: 'ShopEasy | ' + TAGLINE,
+    description: SHORT_PITCH,
+    images: [ogImage(TAGLINE)],
   },
-
   twitter: {
     card: 'summary_large_image',
-    title: 'Bot de Vendas para Discord Gratuito | ShopEasy',
-    description: 'Monte sua loja virtual no Discord em minutos com o melhor sistema gratuito de vendas',
-    images: ['/docs-og/image.png'],
+    title: 'ShopEasy | ' + TAGLINE,
+    description: SHORT_PITCH,
+    images: [ogImage(TAGLINE).url],
   },
-
   alternates: {
     canonical: './',
-    languages: {
-      'pt-BR': './',
-    },
-    types: {
-      'text/plain': absoluteUrl('/llms.txt'),
-    },
+    languages: { 'pt-BR': './' },
+    types: { 'text/plain': absoluteUrl('/llms.txt') },
   },
 };
 
@@ -87,7 +71,8 @@ const organizationJsonLd = [
     applicationCategory: 'BusinessApplication',
     operatingSystem: 'Discord',
     url: siteUrl,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
+    description: SHORT_PITCH,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL', description: 'Plano Básico grátis, sem porcentagem sobre as vendas' },
   },
 ];
 

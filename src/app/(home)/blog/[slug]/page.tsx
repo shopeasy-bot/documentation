@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getMDXComponents } from "@/mdx-components";
 import Link from "next/link";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 
 export async function generateStaticParams() {
   return blog.getPages().map((page) => ({ slug: page.slugs[0] }));
@@ -14,20 +15,8 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   const page = blog.getPage([params.slug]);
   if (!page) notFound();
 
-  return {
-    title: page.data.title,
-    description: page.data.description,
-    openGraph: {
-      title: page.data.title,
-      description: page.data.description,
-      url: `${process.env.NEXT_PUBLIC_SITE_URL}${page.url}`,
-      type: "article",
-      publishedTime: page.data.date?.toISOString(),
-    },
-    alternates: {
-      canonical: `${process.env.NEXT_PUBLIC_SITE_URL}${page.url}`,
-    },
-  };
+  const meta = pageMetadata({ title: page.data.title, description: page.data.description ?? "Novidade do ShopEasy, o bot de vendas grátis para Discord.", path: page.url, type: "article" });
+  return { ...meta, openGraph: { ...meta.openGraph, type: "article", publishedTime: page.data.date ? new Date(page.data.date).toISOString() : undefined } };
 }
 
 export default async function BlogPostPage(props: { params: Promise<{ slug: string }> }) {

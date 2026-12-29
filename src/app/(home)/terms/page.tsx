@@ -1,19 +1,8 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/site/site-shell";
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Termos de Uso - ShopEasy",
-  description: "Leia os termos de uso e políticas do ShopEasy. Saiba seus direitos e responsabilidades ao usar nossa plataforma.",
-  openGraph: {
-    title: "Termos de Uso - ShopEasy",
-    description: "Leia os termos de uso e políticas do ShopEasy. Saiba seus direitos e responsabilidades ao usar nossa plataforma.",
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}/terms`,
-  },
-  twitter: {
-    title: "Termos de Uso - ShopEasy",
-    description: "Leia os termos de uso e políticas do ShopEasy. Saiba seus direitos e responsabilidades ao usar nossa plataforma.",
-  },
-};
+export const metadata: Metadata = pageMetadata({ title: "Termos de uso", description: "Termos de uso e políticas do ShopEasy, o bot de vendas grátis para Discord.", path: "/terms" })
 
 export default function TermsPage() {
   return (

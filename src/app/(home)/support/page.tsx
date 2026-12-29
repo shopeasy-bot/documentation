@@ -4,16 +4,9 @@ import { CrispTrigger } from "@/components/crisp"
 import { CONTACT_EMAIL, DISCORD_SUPPORT_URL, WHATSAPP_SUPPORT_URL } from "@/lib/contacts"
 import { PageHero } from "@/components/site/site-shell"
 import { Icon } from "@/components/site/icon"
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Suporte - ShopEasy",
-  description: "Precisa de ajuda? Fale com o suporte do ShopEasy.",
-  openGraph: {
-    title: "Suporte - ShopEasy",
-    description: "Precisa de ajuda? Fale com o suporte do ShopEasy.",
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}/support`,
-  },
-}
+export const metadata: Metadata = pageMetadata({ title: "Suporte", ogTitle: "Como podemos ajudar?", description: "Fale com a equipe do ShopEasy pelo Discord, pelo chat do site ou pelo WhatsApp. Em horário comercial, respondemos em até 2 horas.", path: "/support" })
 
 type Channel = { icon: ReactNode; title: string; description: string; label: string; href?: string }
 

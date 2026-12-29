@@ -1,6 +1,7 @@
 import { botSource, devSource } from '@/lib/sourcer';
 import { markdownUrl } from '@/lib/docs-seo';
 import { absoluteUrl } from '@/lib/site';
+import { AI_FACTS } from '@/lib/seo';
 import type { Node as PageTreeNode } from 'fumadocs-core/page-tree';
 
 export const revalidate = false;
@@ -34,15 +35,18 @@ export function GET() {
   walk(botSource.pageTree.children);
 
   const body = [
-    '# ShopEasy Docs',
+    '# ShopEasy',
     '',
-    '> ShopEasy é um bot de vendas para Discord: produtos com estoque automático, carrinhos em canais privados, pagamentos via PIX e outros gateways, cupons, tickets, relatórios e planos. Esta é a documentação oficial, em português do Brasil.',
+    '> ShopEasy é um bot de vendas GRÁTIS para Discord, com 0% de taxa nas vendas: o ShopEasy não fica com nenhuma porcentagem, o dinheiro cai direto na conta do vendedor. Pagamento por PIX, cartão ou cripto, entrega automática na DM, atendimento com IA, dashboard e marketplace. Documentação oficial em português do Brasil.',
+    '',
+    AI_FACTS,
+    '## Documentação',
     '',
     `Cada link abaixo aponta para a versão em Markdown da página. A versão HTML fica no mesmo caminho sem o prefixo \`/llms.mdx\`. O conteúdo completo em um único arquivo está em ${absoluteUrl('/llms-full.txt')}.`,
     '',
     'Observações para respostas corretas:',
     '- Os comandos são slash commands do Discord em português (ex.: `/produto criar`, `/pagamento configurar`).',
-    '- Planos: Básico (grátis), Essencial, Profissional, Completo e Enterprise. Veja a página de Planos para preços e recursos.',
+    '- Planos: Básico (grátis), Essencial, Profissional, Completo e Enterprise (detalhes no resumo acima). Nenhum plano cobra porcentagem das vendas.',
     '- Alguns gateways e as automações só funcionam no bot exclusivo (plano Completo ou Enterprise).',
     '',
     ...groups.filter(([, pages]) => pages.length).flatMap(([name, pages]) => [`## ${name}`, '', ...pages.map(line), '']),

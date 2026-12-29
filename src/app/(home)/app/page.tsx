@@ -1,19 +1,8 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/site/icon";
+import { pageMetadata } from "@/lib/seo"
 
-export const metadata: Metadata = {
-  title: "Em breve - ShopEasy",
-  description: "Algo novo está chegando.",
-  openGraph: {
-    title: "Em breve - ShopEasy",
-    description: "Algo novo está chegando.",
-    url: `${process.env.NEXT_PUBLIC_SITE_URL}/app`,
-  },
-  twitter: {
-    title: "Em breve - ShopEasy",
-    description: "Algo novo está chegando.",
-  },
-};
+export const metadata: Metadata = pageMetadata({ title: "App Android", ogTitle: "Alertas de venda no celular", description: "O app do ShopEasy para Android está chegando: alertas de venda no celular.", path: "/app", noindex: true })
 
 export default function AppPage() {
   return (
