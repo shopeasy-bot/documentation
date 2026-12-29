@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/site";
 
 // Rotas privadas ou transitórias que não devem ser indexadas.
-const disallow = ["/api/", "/app", "/auth", "/login", "/adquirir", "/notifications", "/curso/checkout", "/curso/sucesso"];
+const disallow = ["/api/", "/app", "/auth", "/login", "/adquirir", "/notifications"];
 
 // Crawlers de IA liberados explicitamente para ler a documentação.
 const aiCrawlers = [

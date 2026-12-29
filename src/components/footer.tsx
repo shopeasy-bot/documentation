@@ -26,8 +26,6 @@ const sections = [
   {
     title: "Feedback",
     links: [
-      { label: "Reclamações", href: "/reclamacoes" },
-      { label: "Sugestões", href: "/sugestoes" },
     ],
   },
 ];

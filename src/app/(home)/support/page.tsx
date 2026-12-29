@@ -58,10 +58,6 @@ export default function SupportPage() {
               )
             })}
           </ul>
-          <div className="grid-2 support-more">
-            <a className="card" href="/sugestoes"><b>Tem uma ideia?</b><span className="muted">Envie uma sugestão para as próximas atualizações.</span></a>
-            <a className="card" href="/reclamacoes"><b>Algo deu errado?</b><span className="muted">Registre uma reclamação para a equipe analisar.</span></a>
-          </div>
         </div>
       </section>
     </main>
