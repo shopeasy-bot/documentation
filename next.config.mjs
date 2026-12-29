@@ -5,6 +5,8 @@ const withMDX = createMDX();
 const config = {
   reactStrictMode: true,
   output: 'standalone',
+  // Só vale no `next dev`: permite abrir o servidor local por um túnel do Cloudflare (trycloudflare.com).
+  allowedDevOrigins: ['*.trycloudflare.com'],
   async rewrites() {
     return [
       {
