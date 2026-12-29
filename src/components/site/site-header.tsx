@@ -10,7 +10,7 @@ import { NAV_GROUPS, NAV_LINKS, type NavGroup } from "./nav-data"
 
 /**
  * Menu do site. No desktop, "Produto" e "Recursos" abrem painéis com ícone e uma linha sobre cada destino
- * (abrem ao passar o mouse ou com clique/teclado). Fixo no topo: ganha fundo claro quando a página rola.
+ * (abrem ao passar o mouse ou com clique/teclado). Fixo no topo: ao rolar, vira uma pílula flutuante com fundo desfocado.
  * No celular abre uma gaveta com os mesmos grupos.
  */
 export function SiteHeader() {
@@ -38,23 +38,24 @@ export function SiteHeader() {
   }, [])
   useEffect(() => {
     document.documentElement.style.overflow = drawer ? "hidden" : ""
-    return () => { document.documentElement.style.overflow = "" }
+    document.documentElement.classList.toggle("se-menu-open", drawer)
+    return () => { document.documentElement.style.overflow = ""; document.documentElement.classList.remove("se-menu-open") }
   }, [drawer])
 
   const openSoon = (label: string) => { if (closeTimer.current) clearTimeout(closeTimer.current); setPanel(label) }
   const closeSoon = () => { closeTimer.current = setTimeout(() => setPanel(null), 140) }
 
   return (
-    <header ref={navRef} className={`nav${pathname === "/" ? " nav-light" : ""}${stuck ? " is-stuck" : ""}${drawer ? " is-open" : ""}`}>
-      <div className="wrap">
-        <Link className="brand" href="/" aria-label="ShopEasy, início">
-          <svg aria-hidden="true"><use href="#logo" style={{ color: "var(--tinta)" }} /></svg>ShopEasy
+    <header ref={navRef} className={`tb${stuck ? " is-stuck" : ""}${drawer ? " is-open" : ""}`}>
+      <div className="tb-bar">
+        <Link className="tb-brand" href="/" aria-label="ShopEasy, início">
+          <svg aria-hidden="true"><use href="#logo" /></svg>ShopEasy
         </Link>
 
-        <ul className="nav-links">
+        <ul className="tb-links">
           {NAV_GROUPS.map((g) => (
-            <li key={g.label} className="nav-group" onPointerEnter={(e) => e.pointerType === "mouse" && openSoon(g.label)} onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}>
-              <button className="nav-trigger" aria-expanded={panel === g.label} aria-controls={`menu-${g.label}`} onPointerDown={(e) => { lastPointer.current = e.pointerType }}
+            <li key={g.label} onPointerEnter={(e) => e.pointerType === "mouse" && openSoon(g.label)} onPointerLeave={(e) => e.pointerType === "mouse" && closeSoon()}>
+              <button className="tb-link" aria-expanded={panel === g.label} aria-controls={`menu-${g.label}`} onPointerDown={(e) => { lastPointer.current = e.pointerType }}
                 onClick={() => {
                   // Com mouse o painel já abriu ao passar por cima: o clique mantém aberto. Toque e teclado alternam.
                   const mouse = lastPointer.current === "mouse"
@@ -67,43 +68,44 @@ export function SiteHeader() {
             </li>
           ))}
           {NAV_LINKS.map((l) => (
-            <li key={l.href}><Link className="nav-trigger" href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link></li>
+            <li key={l.href}><Link className="tb-link" href={l.href} aria-current={pathname === l.href ? "page" : undefined}>{l.label}</Link></li>
           ))}
         </ul>
 
-        <div className="nav-end">
+        <div className="tb-end">
           <UserLink />
-          <a className="btn btn-ink" href="/invite">Iniciar sua loja agora</a>
-          <button className="menu-btn" aria-label={drawer ? "Fechar menu" : "Abrir menu"} aria-expanded={drawer} aria-controls="se-drawer" onClick={() => setDrawer((o) => !o)}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
-              {drawer ? <path d="M6 6l12 12M18 6 6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+          <a className="btn btn-ink btn-sm" href="/invite">Criar minha loja<Icon name="arrow-right" className="ic arr" /></a>
+          <button className="tb-menu" aria-label={drawer ? "Fechar menu" : "Abrir menu"} aria-expanded={drawer} aria-controls="se-drawer" onClick={() => setDrawer((o) => !o)}>
+            <span aria-hidden="true" />
           </button>
         </div>
       </div>
 
-      <div id="se-drawer" className="drawer" hidden={!drawer}>
-        <div className="wrap">
-          {NAV_GROUPS.map((g) => (
-            <section key={g.label} className="drawer-group">
+      <div id="se-drawer" className="tb-drawer" hidden={!drawer}>
+        <div className="tb-dscroll">
+          {NAV_GROUPS.map((g, gi) => (
+            <section key={g.label} className={`tb-dgroup${gi === 0 ? " is-main" : " is-compact"}`}>
               <h2>{g.label}</h2>
               <ul>
-                {g.items.map((it) => (
-                  <li key={it.href}>
+                {g.items.map((it, i) => (
+                  <li key={it.href} style={{ "--i": i + gi * 3 } as React.CSSProperties}>
                     <Link href={it.href} onClick={() => setDrawer(false)}>
                       <span className="mi-ic"><Icon name={it.icon} /></span>
-                      <span className="mi-text"><b>{it.label}</b><small>{it.desc}</small></span>
+                      <b>{it.label}</b>
+                      {gi === 0 ? <Icon name="arrow-right" className="ic go" /> : null}
                     </Link>
                   </li>
                 ))}
               </ul>
             </section>
           ))}
-          <div className="drawer-links">
+        </div>
+        <div className="tb-dfoot">
+          <div className="tb-dlinks">
             <Link href="/plans" onClick={() => setDrawer(false)}>Planos</Link>
-            <Link href="/login" onClick={() => setDrawer(false)}>Entrar na dashboard</Link>
+            <Link href="/login" onClick={() => setDrawer(false)}>Entrar</Link>
           </div>
-          <a className="btn btn-ink full" href="/invite"><Icon name="rocket" />Iniciar sua loja agora</a>
+          <a className="btn btn-ink btn-lg full" href="/invite">Criar minha loja grátis<Icon name="arrow-right" className="ic arr" /></a>
         </div>
       </div>
     </header>
@@ -112,11 +114,11 @@ export function SiteHeader() {
 
 function MenuPanel({ group, open, pathname }: { group: NavGroup; open: boolean; pathname: string }) {
   return (
-    <div id={`menu-${group.label}`} className="menu-panel" data-open={open || undefined}>
+    <div id={`menu-${group.label}`} className="tb-panel" data-open={open || undefined}>
       <ul>
         {group.items.map((it) => (
           <li key={it.href}>
-            <Link className="menu-item" href={it.href} aria-current={pathname === it.href ? "page" : undefined}>
+            <Link className="tb-item" href={it.href} aria-current={pathname === it.href ? "page" : undefined}>
               <span className="mi-ic"><Icon name={it.icon} /></span>
               <span className="mi-text"><b>{it.label}</b><small>{it.desc}</small></span>
             </Link>
@@ -124,7 +126,7 @@ function MenuPanel({ group, open, pathname }: { group: NavGroup; open: boolean; 
         ))}
       </ul>
       {group.label === "Produto" ? (
-        <a className="menu-cta" href="/invite">
+        <a className="tb-cta" href="/invite">
           <span><b>Comece grátis</b><small>Adicione o bot e venda hoje. Sem cartão.</small></span>
           <Icon name="arrow-right" />
         </a>
@@ -149,7 +151,7 @@ function UserLink() {
     return () => document.removeEventListener("mousedown", onDown)
   }, [])
 
-  if (loading || !user) return <Link className="login" href="/login">Entrar</Link>
+  if (loading || !user) return <Link className="tb-login" href="/login">Entrar</Link>
   return (
     <div className="nav-user" ref={ref}>
       <button className="user-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>

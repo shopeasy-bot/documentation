@@ -95,8 +95,8 @@ export default function Layout({ children }: { children: ReactNode }) {
             }
           }}
             theme={{
-               defaultTheme: "light",
-               forcedTheme: "light",
+               defaultTheme: "dark",
+               forcedTheme: "dark",
             }}>
               
             <UserProvider>

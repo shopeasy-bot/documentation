@@ -10,7 +10,7 @@ import { DocsModeToggle } from '@/components/docs-mode-toggle';
 const docsOptions: DocsLayoutProps = {
   ...baseOptions,
   tree: devSource.pageTree,
-  links: [],
+  links: baseOptions.links,
   sidebar: {
     prefetch: false,
     footer: [<BannerDiscordNav key="discord" />],

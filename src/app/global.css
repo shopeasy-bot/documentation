@@ -77,25 +77,25 @@
   }
 }
 
-/* Tema da documentação e das partes do Fumadocs: claro, nas cores do site (papel, tinta e menta). */
-:root {
-  --color-fd-background: #f4f5f5;
-  --color-fd-foreground: #111318;
-  --color-fd-muted: #e8eaeb;
-  --color-fd-muted-foreground: #565c66;
-  --color-fd-popover: #ffffff;
-  --color-fd-popover-foreground: #111318;
-  --color-fd-card: #ffffff;
-  --color-fd-card-foreground: #111318;
-  --color-fd-border: rgb(17 19 24 / 0.13);
-  --color-fd-primary: #007a52;
-  --color-fd-primary-foreground: #ffffff;
-  --color-fd-secondary: #e8eaeb;
-  --color-fd-secondary-foreground: #111318;
-  --color-fd-accent: rgb(1 213 146 / 0.18);
-  --color-fd-accent-foreground: #111318;
+/* Tema da documentação e das partes do Fumadocs: escuro, nas mesmas cores do site (grafite e menta). */
+:root, .dark {
+  --color-fd-background: #161719;
+  --color-fd-foreground: #f2f3f5;
+  --color-fd-muted: #1f2023;
+  --color-fd-muted-foreground: #a4a6ab;
+  --color-fd-popover: #1e1f22;
+  --color-fd-popover-foreground: #f2f3f5;
+  --color-fd-card: #1e1f22;
+  --color-fd-card-foreground: #f2f3f5;
+  --color-fd-border: rgb(255 255 255 / 0.08);
+  --color-fd-primary: #01d592;
+  --color-fd-primary-foreground: #06120d;
+  --color-fd-secondary: #26272b;
+  --color-fd-secondary-foreground: #f2f3f5;
+  --color-fd-accent: rgb(1 213 146 / 0.14);
+  --color-fd-accent-foreground: #f2f3f5;
   --color-fd-ring: #01d592;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 body {
@@ -111,5 +111,5 @@ body {
 }
 #nd-page h1 { font-weight: 780; }
 .prose :where(a):not(:where(.not-prose, .not-prose *)) {
-  text-decoration-color: #00b97e;
+  text-decoration-color: #01d592;
 }
