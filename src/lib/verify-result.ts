@@ -2,9 +2,22 @@
 export const VERIFY_STATUSES = ["ok", "denied", "invalid_state", "not_configured", "unavailable", "exchange_failed"] as const;
 export type VerifyStatus = (typeof VERIFY_STATUSES)[number];
 
+/** Personalização da loja (dashboard › Verificação › Página). Campo nulo = padrão. */
+export interface VerifyPageSettings {
+  color: string | null;
+  title: string | null;
+  message: string | null;
+  bannerUrl: string | null;
+  buttonLabel: string | null;
+  channelId: string | null;
+  loader: "shopeasy" | "store";
+}
+
 export interface VerifyResult {
   status: VerifyStatus;
-  guild: { id: string; name: string; iconUrl: string | null } | null;
+  guild: { id: string; name: string; iconUrl: string | null; bannerUrl?: string | null } | null;
+  /** Ausente = API anterior à personalização. */
+  page?: VerifyPageSettings | null;
   user: { name: string; avatarUrl: string | null } | null;
   joined: boolean;
   roleGranted: boolean;
