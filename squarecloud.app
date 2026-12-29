@@ -1,6 +1,7 @@
 DISPLAY_NAME=ShopEasy Docs
 MAIN=server.js
-MEMORY=1200
+MEMORY=1024
 VERSION=recommended
-START=node server.js
+SUBDOMAIN=shopeasy
+START=PORT=80 HOSTNAME=0.0.0.0 node server.js
 AUTORESTART=true
