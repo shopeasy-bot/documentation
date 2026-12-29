@@ -11,7 +11,8 @@ export function HelpBubble() {
   const chatOpen = useCrispChatOpen();
 
   // Com o chat aberto o botão some, para não ficar por cima da janela do Crisp.
-  if (chatOpen) return null;
+  // Em /verified quem está na tela é o membro da loja, não um cliente do ShopEasy: a ajuda vem da equipe do servidor.
+  if (chatOpen || pathname === "/verified") return null;
 
   return (
     <div className="fixed bottom-4 right-4 z-50 sm:bottom-6 sm:right-6">
