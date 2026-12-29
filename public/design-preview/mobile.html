@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ShopEasy · mockup mobile (3 direções)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --mint: #01d592; --bg: #0b0d10; --s1: #14171c; --s2: #1b1f25; --tx: #eef0f2; --mu: #9ba2ac; --ln: rgb(255 255 255 / .09); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2a2d33; color: var(--tx); font-family: "Inter Tight", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+
+  /* ---------- Moldura da apresentação ---------- */
+  .intro { max-width: 1320px; margin: 0 auto; padding: 40px 24px 8px; }
+  .intro h1 { font-family: Archivo; font-weight: 700; font-size: 28px; letter-spacing: -.02em; }
+  .intro p { color: #b9bec6; margin-top: 8px; max-width: 60em; line-height: 1.5; }
+  .tabs { display: none; }
+  .board { display: flex; gap: 40px; justify-content: center; padding: 32px 24px 80px; overflow-x: auto; }
+  .col { flex: none; width: 390px; }
+  .col > h2 { font-family: Archivo; font-size: 20px; font-weight: 700; }
+  .col > p { color: #b9bec6; font-size: 14px; line-height: 1.45; margin: 6px 0 16px; min-height: 60px; }
+  .device { width: 390px; height: 844px; border-radius: 44px; overflow: hidden; background: var(--bg); box-shadow: 0 0 0 10px #111, 0 0 0 11px #3a3d44, 0 40px 80px -30px #000; }
+  .device > .m { height: 100%; overflow-y: auto; scrollbar-width: none; }
+  .device > .m::-webkit-scrollbar { display: none; }
+  @media (max-width: 700px) {
+    body { background: var(--bg); }
+    .intro { padding: 20px 20px 0; }
+    .intro p { font-size: 14px; }
+    .tabs { display: flex; gap: 6px; position: sticky; top: 0; z-index: 50; padding: 12px 20px; background: rgb(11 13 16 / .9); backdrop-filter: blur(10px); }
+    .tabs button { flex: 1; height: 38px; border-radius: 10px; border: 1px solid var(--ln); background: none; color: var(--tx); font: 600 14px "Inter Tight"; }
+    .tabs button[aria-pressed="true"] { background: var(--mint); color: #0b0d10; border-color: var(--mint); }
+    .board { display: block; padding: 0; }
+    .col { width: auto; display: none; }
+    .col.on { display: block; }
+    .col > h2, .col > p { padding: 0 20px; }
+    .col > h2 { margin-top: 12px; }
+    .device { width: auto; height: auto; border-radius: 0; box-shadow: none; }
+    .device > .m { height: auto; overflow: visible; }
+  }
+
+  /* ---------- Peças comuns ---------- */
+  .m { --pad: 20px; font-size: 16px; line-height: 1.5; }
+  .nav { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; height: 56px; padding: 0 var(--pad); background: rgb(11 13 16 / .88); backdrop-filter: blur(12px); }
+  .logo { display: flex; align-items: center; gap: 8px; font-family: Archivo; font-weight: 700; font-size: 17px; }
+  .logo i { width: 22px; height: 22px; border-radius: 6px; background: var(--mint); display: grid; place-items: center; color: #0b0d10; font-style: normal; font-weight: 800; font-size: 14px; }
+  .burger { width: 22px; height: 14px; border-top: 2px solid var(--tx); border-bottom: 2px solid var(--tx); position: relative; }
+  .burger::after { content: ""; position: absolute; left: 0; right: 0; top: 4px; border-top: 2px solid var(--tx); }
+  .btn { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 14px; font-weight: 650; font-size: 16px; }
+  .btn.p { background: var(--mint); color: #0b0d10; }
+  .btn.g { border: 1px solid rgb(255 255 255 / .16); }
+  .h { font-family: Archivo; font-variation-settings: "wdth" 100; font-weight: 650; letter-spacing: -.025em; line-height: 1.08; }
+  .mu { color: var(--mu); }
+  .sec { padding: 48px var(--pad); }
+  .eyebrow { font-size: 13px; font-weight: 600; color: var(--mint); margin-bottom: 10px; }
+  .snap { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--pad) * -1); padding: 0 var(--pad); scroll-padding: 0 var(--pad); }
+  .snap::-webkit-scrollbar { display: none; }
+  .snap > * { flex: 0 0 82%; scroll-snap-align: start; }
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; }
+  .dots i { width: 6px; height: 6px; border-radius: 3px; background: rgb(255 255 255 / .2); }
+  .dots i:first-child { width: 18px; background: var(--mint); }
+
+  /* Réplica Discord grande e legível */
+  .dc { font-family: "Inter Tight", system-ui; background: #313338; border-radius: 16px; padding: 14px; color: #dbdee1; }
+  .dc-h { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .dc-av { width: 32px; height: 32px; border-radius: 50%; background: #1e1f22; display: grid; place-items: center; color: var(--mint); font-weight: 800; flex: none; }
+  .dc-av.u { background: #f0b232; color: #1e1f22; }
+  .dc-n { font-weight: 650; color: #fff; }
+  .dc-app { font-size: 10px; font-weight: 700; background: #5865f2; color: #fff; padding: 1px 5px; border-radius: 4px; }
+  .dc-t { font-size: 12px; color: #949ba4; }
+  .dc-b { margin: 6px 0 0 40px; font-size: 15px; line-height: 1.45; }
+  .dc-e { margin: 8px 0 0 40px; background: #2b2d31; border-left: 4px solid var(--mint); border-radius: 6px; padding: 12px 14px; }
+  .dc-e b { display: block; color: #fff; font-size: 16px; }
+  .dc-e .pr { font-size: 22px; font-weight: 700; color: #fff; margin-top: 8px; }
+  .dc-e small { color: #949ba4; font-size: 12.5px; }
+  .dc-btn { display: inline-flex; margin: 10px 0 0 40px; height: 34px; align-items: center; padding: 0 14px; border-radius: 6px; background: #248046; color: #fff; font-weight: 600; font-size: 14px; }
+  .dc + .dc { margin-top: 10px; }
+  .mention { background: rgb(88 101 242 / .3); color: #c9cdfb; border-radius: 3px; padding: 0 2px; }
+
+  /* =========================================================
+     A · Produto na frente
+     ========================================================= */
+  .a .hero { padding: 28px var(--pad) 0; position: relative; overflow: hidden; }
+  .a .hero::before { content: ""; position: absolute; left: 50%; top: 280px; width: 520px; height: 520px; margin-left: -260px; border-radius: 50%; background: radial-gradient(closest-side, rgb(1 213 146 / .28), transparent); }
+  .a h1 { font-size: 38px; position: relative; }
+  .a h1 em { font-style: normal; color: var(--mint); }
+  .a .hero p { margin-top: 12px; position: relative; font-size: 17px; }
+  .a .cta { display: grid; gap: 10px; margin-top: 24px; position: relative; }
+  .a .shot { position: relative; margin: 36px auto 0; width: 260px; height: 330px; overflow: hidden; border-radius: 32px 32px 0 0; border: 6px solid #2a2e35; border-bottom: 0; }
+  .a .shot img { width: 100%; }
+  .a .nums { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln); }
+  .a .nums div { padding: 18px 0 18px 14px; }
+  .a .nums div + div { border-left: 1px solid var(--ln); }
+  .a .nums b { display: block; font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 28px; font-weight: 700; letter-spacing: -.02em; }
+  .a .nums span { font-size: 12.5px; color: var(--mu); }
+  .a .h2 { font-size: 30px; }
+  .a .card { background: var(--s1); border-radius: 20px; padding: 18px; box-shadow: inset 0 0 0 1px var(--ln); }
+  .a .card .n { font-size: 13px; color: var(--mint); font-weight: 650; }
+  .a .card h3 { font-size: 19px; font-weight: 650; margin: 4px 0 14px; }
+  .a .pix { background: #fff; border-radius: 12px; padding: 14px; color: #111; display: flex; gap: 12px; align-items: center; }
+  .a .pix .qr { width: 72px; height: 72px; flex: none; background: repeating-conic-gradient(#111 0 25%, #fff 0 50%) 0 0 / 12px 12px; border-radius: 4px; }
+  .a .ai { background: linear-gradient(180deg, #0f1a16, var(--bg)); }
+  .a .tok { display: flex; align-items: baseline; gap: 10px; margin: 18px 0 22px; }
+  .a .tok b { font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 56px; font-weight: 700; color: var(--mint); letter-spacing: -.03em; line-height: 1; }
+  .a .mkt { border-radius: 16px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--ln); margin-top: 22px; }
+  .a .mkt img { width: 100%; height: 250px; object-fit: cover; object-position: 100% 0; }
+  .a .plans { margin-top: 22px; border-radius: 20px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--ln); }
+  .a .plans div { display: flex; justify-content: space-between; align-items: baseline; padding: 16px 18px; }
+  .a .plans div + div { border-top: 1px solid var(--ln); }
+  .a .plans b { font-weight: 650; }
+  .a .plans span { font-size: 13.5px; color: var(--mu); display: block; }
+  .a .plans strong { font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 22px; }
+  .a .plans .hi { background: rgb(1 213 146 / .08); border-radius: 0 0 20px 20px; }
+  .a .plans .hi strong { color: var(--mint); }
+  .a .end { padding: 56px var(--pad) 64px; text-align: center; }
+  .a .end .h2 { font-size: 32px; }
+  .a .end .btn { margin-top: 22px; }
+
+  /* =========================================================
+     B · Feed de destaques (cards grandes, um assunto por tela)
+     ========================================================= */
+  .b { background: #08090b; }
+  .b .hero { padding: 20px var(--pad) 8px; }
+  .b h1 { font-size: 34px; }
+  .b .hero p { margin-top: 10px; }
+  .b .cta { display: flex; gap: 10px; margin-top: 20px; }
+  .b .cta .btn { flex: 1; height: 48px; font-size: 15px; }
+  .b .feed { display: grid; gap: 12px; padding: 20px 12px 12px; }
+  .b .tile { border-radius: 28px; overflow: hidden; position: relative; padding: 22px 20px 0; min-height: 420px; display: flex; flex-direction: column; }
+  .b .tile h2 { font-size: 27px; }
+  .b .tile p { margin-top: 8px; font-size: 15.5px; }
+  .b .tile .vis { margin-top: auto; padding-top: 22px; }
+  .b .t1 { background: linear-gradient(160deg, #0f2a20, #0d1512 70%); }
+  .b .t1 .vis img { width: 240px; margin: 0 auto; border-radius: 26px 26px 0 0; border: 5px solid #253129; border-bottom: 0; height: 240px; object-fit: cover; object-position: top; }
+  .b .t2 { background: #15171c; min-height: 0; padding-bottom: 22px; }
+  .b .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 12px; margin-top: 18px; }
+  .b .stats b { display: block; font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 40px; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
+  .b .stats span { font-size: 13px; color: var(--mu); }
+  .b .stats .z b { color: var(--mint); }
+  .b .t3 { background: #1a1c22; }
+  .b .t3 .vis { padding-bottom: 20px; }
+  .b .t4 { background: linear-gradient(170deg, #1d1b33, #121220 70%); }
+  .b .t4 .vis { padding-bottom: 20px; }
+  .b .t5 { background: #f4f5f5; color: #111318; }
+  .b .t5 .mu { color: #565c66; }
+  .b .t5 .vis img { border-radius: 14px 14px 0 0; height: 250px; width: 100%; object-fit: cover; object-position: 100% 0; box-shadow: 0 -1px 0 rgb(0 0 0 / .1); }
+  .b .t6 { background: var(--mint); color: #0b0d10; min-height: 0; padding-bottom: 22px; }
+  .b .t6 .mu { color: rgb(11 13 16 / .7); }
+  .b .pl { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 18px -20px 0; padding: 0 20px; }
+  .b .pl > div { flex: none; width: 132px; border-radius: 16px; background: rgb(11 13 16 / .08); padding: 14px; }
+  .b .pl b { display: block; font-size: 14px; }
+  .b .pl strong { font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 26px; display: block; margin-top: 4px; }
+  .b .pl > div:last-child { background: #0b0d10; color: #fff; }
+  .b .pl > div:last-child strong { color: var(--mint); }
+  .b .t6 .btn { margin-top: 18px; background: #0b0d10; color: #fff; }
+  .b .gw { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .b .gw img { width: 40px; height: 40px; border-radius: 10px; background: #f4f5f5; padding: 7px; object-fit: contain; }
+  .b .foot { padding: 28px var(--pad) 48px; font-size: 13px; color: var(--mu); text-align: center; }
+
+  /* =========================================================
+     C · A venda contada como conversa
+     ========================================================= */
+  .c .hero { padding: 32px var(--pad) 8px; }
+  .c h1 { font-size: 40px; font-weight: 600; }
+  .c .hero p { margin-top: 12px; font-size: 17px; }
+  .c .cta { display: grid; gap: 10px; margin-top: 24px; }
+  .c .story { padding: 28px var(--pad) 8px; position: relative; }
+  .c .story::before { content: ""; position: absolute; left: calc(var(--pad) + 15px); top: 40px; bottom: 40px; width: 2px; background: linear-gradient(var(--mint), rgb(1 213 146 / .1)); }
+  .c .beat { position: relative; padding-left: 44px; margin-bottom: 30px; }
+  .c .beat > .k { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 0 0 2px var(--mint); display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--mint); }
+  .c .beat h2 { font-size: 22px; padding-top: 3px; }
+  .c .beat .when { font-size: 13px; color: var(--mu); margin: 2px 0 12px; }
+  .c .beat .dc-b, .c .beat .dc-e, .c .beat .dc-btn { margin-left: 0; }
+  .c .beat .dc { padding: 12px; }
+  .c .paid { display: flex; align-items: center; gap: 12px; background: var(--s1); border-radius: 16px; padding: 14px; box-shadow: inset 0 0 0 1px var(--ln); }
+  .c .paid i { width: 40px; height: 40px; border-radius: 12px; background: var(--mint); color: #0b0d10; display: grid; place-items: center; font-style: normal; font-weight: 800; }
+  .c .paid b { display: block; }
+  .c .paid span { font-size: 13.5px; color: var(--mu); }
+  .c .paid em { margin-left: auto; font-style: normal; font-family: Archivo; font-weight: 700; font-size: 20px; color: var(--mint); }
+  .c .proof { margin: 12px var(--pad) 0; padding: 22px 0; border-top: 1px solid var(--ln); border-bottom: 1px solid var(--ln); display: grid; gap: 14px; }
+  .c .proof div { display: flex; align-items: baseline; justify-content: space-between; }
+  .c .proof b { font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 34px; font-weight: 700; letter-spacing: -.02em; }
+  .c .proof span { color: var(--mu); font-size: 14.5px; }
+  .c .more { padding: 44px var(--pad) 0; }
+  .c .more h2 { font-size: 28px; }
+  .c .row { display: flex; gap: 14px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--ln); }
+  .c .row:last-child { border: 0; }
+  .c .row img { width: 64px; height: 64px; border-radius: 14px; object-fit: cover; object-position: 0 0; flex: none; background: var(--s2); }
+  .c .row .ph { width: 64px; height: 64px; border-radius: 14px; flex: none; display: grid; place-items: center; background: rgb(1 213 146 / .12); color: var(--mint); font-family: Archivo; font-weight: 700; font-size: 15px; }
+  .c .row b { display: block; font-size: 17px; font-weight: 650; }
+  .c .row span { font-size: 14px; color: var(--mu); }
+  .c .price { margin: 40px var(--pad) 0; border-radius: 24px; background: var(--s1); box-shadow: inset 0 0 0 1px var(--ln); padding: 22px; }
+  .c .price h2 { font-size: 26px; }
+  .c .price .free { display: flex; align-items: baseline; gap: 8px; margin-top: 14px; }
+  .c .price .free b { font-family: Archivo; font-variation-settings: "wdth" 85; font-size: 48px; color: var(--mint); line-height: 1; }
+  .c .price ul { list-style: none; margin-top: 16px; display: grid; gap: 8px; font-size: 15px; }
+  .c .price li { display: flex; justify-content: space-between; color: var(--mu); }
+  .c .price li b { color: var(--tx); font-weight: 600; }
+  .c .price .btn { margin-top: 20px; }
+  .c .end { padding: 48px var(--pad) 64px; }
+  .c .end h2 { font-size: 32px; }
+  .c .end .btn { margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<div class="intro">
+  <h1>Mobile da home: 3 direções</h1>
+  <p>Mockup isolado, fora do site. As três direções têm menos texto, títulos mais leves (peso 650, largura normal) e produto grande e legível, usando a dashboard real no celular e o marketplace real. Role dentro de cada celular.</p>
+</div>
+
+<div class="tabs" role="group" aria-label="Escolher direção">
+  <button aria-pressed="true" data-c="0">A · Produto</button>
+  <button aria-pressed="false" data-c="1">B · Destaques</button>
+  <button aria-pressed="false" data-c="2">C · Conversa</button>
+</div>
+
+<div class="board">
+
+<!-- ================= A ================= -->
+<section class="col on">
+  <h2>A · Produto na frente</h2>
+  <p>Hero com a dashboard real no celular. Cada recurso vira um card com uma tela grande, passando para o lado. Os planos ficam numa lista curta.</p>
+  <div class="device"><div class="m a">
+    <div class="nav"><span class="logo"><i>S</i>ShopEasy</span><span class="burger"></span></div>
+    <div class="hero">
+      <h1 class="h">Sua loja no Discord, <em>vendendo sozinha.</em></h1>
+      <p class="mu">Pagamento, entrega e atendimento automáticos.</p>
+      <div class="cta"><a class="btn p" href="#">Começar grátis</a><a class="btn g" href="#">Ver como funciona</a></div>
+      <div class="shot"><img src="/images/dashboard/celular.png" alt="Dashboard do ShopEasy no celular"></div>
+    </div>
+    <div class="nums">
+      <div><b>R$ 6 mi+</b><span>vendidos</span></div>
+      <div><b>19 mil+</b><span>servidores</span></div>
+      <div><b>0%</b><span>de comissão</span></div>
+    </div>
+
+    <div class="sec">
+      <p class="eyebrow">Como vende</p>
+      <h2 class="h h2">Do Comprar à DM, sem você.</h2>
+      <div class="snap" style="margin-top:22px">
+        <div class="card"><span class="n">1 · Vitrine</span><h3>O produto no seu canal</h3>
+          <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div>
+            <div class="dc-e" style="margin-left:0"><b>Pacote de texturas Pro</b><div class="pr">R$ 34,90</div><small>14 disponíveis</small></div><span class="dc-btn" style="margin-left:0">Comprar</span></div></div>
+        <div class="card"><span class="n">2 · Pagamento</span><h3>PIX, cartão ou cripto</h3>
+          <div class="pix"><span class="qr"></span><div><b style="font-size:15px">PIX · R$ 34,90</b><div style="font-size:13px;color:#555">Confirmação automática</div></div></div></div>
+        <div class="card"><span class="n">3 · Entrega</span><h3>Chega na DM na hora</h3>
+          <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span></div><p class="dc-b" style="margin-left:0">Seu pedido chegou! Aqui está o link do <b>Pacote de texturas Pro</b>.</p></div></div>
+      </div>
+      <div class="dots"><i></i><i></i><i></i></div>
+    </div>
+
+    <div class="sec ai">
+      <p class="eyebrow">Atendimento com IA</p>
+      <h2 class="h h2">Responde por você. Chama a equipe quando não sabe.</h2>
+      <div class="tok"><b>200 mil</b><span class="mu">tokens grátis<br>toda semana</span></div>
+      <div class="dc"><div class="dc-h"><span class="dc-av u">M</span><span class="dc-n">marina</span></div><p class="dc-b">ainda tem o pacote de texturas? aceita cartão?</p></div>
+      <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div><p class="dc-b">Tem sim: restam <b>14</b>, por <b>R$ 34,90</b>. Aceita PIX e cartão.</p></div>
+    </div>
+
+    <div class="sec">
+      <p class="eyebrow">Marketplace</p>
+      <h2 class="h h2">Clientes de fora do seu servidor.</h2>
+      <p class="mu" style="margin-top:10px">Seus produtos no shopeasy.sale.</p>
+      <div class="mkt"><img src="/images/marketplace/site-produto.png" alt="Página de produto no shopeasy.sale"></div>
+    </div>
+
+    <div class="sec">
+      <h2 class="h h2">Comece grátis.</h2>
+      <div class="plans">
+        <div><span><b>Básico</b><span>Loja, estoque e carteira</span></span><strong>Grátis</strong></div>
+        <div><span><b>Essencial</b><span>+ marketplace e cupons</span></span><strong>R$ 4,90</strong></div>
+        <div><span><b>Profissional</b><span>+ Mercado Pago e tickets</span></span><strong>R$ 8,90</strong></div>
+        <div class="hi"><span><b>Completo</b><span>+ bot próprio e IA</span></span><strong>R$ 14,90</strong></div>
+      </div>
+    </div>
+
+    <div class="end">
+      <h2 class="h h2">Sua loja pode vender hoje.</h2>
+      <a class="btn p" href="#">Começar grátis</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="col">
+  <h2>B · Feed de destaques</h2>
+  <p>A página vira uma pilha de cards grandes, um assunto por card, cada um com cor e imagem próprias, como uma loja de apps. Dá para ler rolando rápido.</p>
+  <div class="device"><div class="m b">
+    <div class="nav" style="background:rgb(8 9 11 / .88)"><span class="logo"><i>S</i>ShopEasy</span><span class="burger"></span></div>
+    <div class="hero">
+      <h1 class="h">Venda no Discord no automático.</h1>
+      <p class="mu">Grátis para começar. Sem comissão.</p>
+      <div class="cta"><a class="btn p" href="#">Começar grátis</a><a class="btn g" href="#">Planos</a></div>
+    </div>
+    <div class="feed">
+      <article class="tile t1">
+        <h2 class="h">Sua loja inteira no celular.</h2>
+        <p class="mu">Vendas, produtos e pagamentos na dashboard.</p>
+        <div class="vis"><img src="/images/dashboard/celular.png" alt="Dashboard no celular"></div>
+      </article>
+      <article class="tile t2">
+        <h2 class="h">Quem já vende com o ShopEasy</h2>
+        <div class="stats">
+          <div><b>R$ 6 mi+</b><span>em vendas</span></div>
+          <div><b>19 mil+</b><span>servidores</span></div>
+          <div><b>70 mil+</b><span>produtos</span></div>
+          <div class="z"><b>0%</b><span>de comissão</span></div>
+        </div>
+      </article>
+      <article class="tile t3">
+        <h2 class="h">O cliente compra sem sair do servidor.</h2>
+        <p class="mu">E recebe na DM assim que paga.</p>
+        <div class="vis">
+          <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div>
+            <div class="dc-e"><b>Pacote de texturas Pro</b><div class="pr">R$ 34,90</div><small>14 disponíveis</small></div><span class="dc-btn">Comprar</span></div>
+        </div>
+      </article>
+      <article class="tile t4">
+        <h2 class="h">Uma IA que atende os clientes.</h2>
+        <p class="mu">200 mil tokens grátis toda semana.</p>
+        <div class="vis">
+          <div class="dc" style="background:rgb(49 51 56 / .9)"><div class="dc-h"><span class="dc-av u">M</span><span class="dc-n">marina</span></div><p class="dc-b">vcs trocam se não funcionar?</p></div>
+          <div class="dc" style="background:rgb(49 51 56 / .9)"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div><p class="dc-b">Não quero te passar algo errado. Chamei a <span class="mention">@Equipe</span>.</p></div>
+        </div>
+      </article>
+      <article class="tile t2" style="min-height:0">
+        <h2 class="h">Receba pelo seu gateway.</h2>
+        <p class="mu">O dinheiro cai direto na sua conta.</p>
+        <div class="gw">
+          <img src="/brand/logos/mercadopago.svg" alt="Mercado Pago"><img src="/brand/logos/stripe.svg" alt="Stripe"><img src="/brand/logos/pagseguro.svg" alt="PagSeguro"><img src="/brand/logos/asaas.png" alt="Asaas"><img src="/brand/logos/efi.svg" alt="Efí"><img src="/brand/logos/misticpay.png" alt="MisticPay"><img src="/brand/logos/pushinpay.png" alt="PushinPay"><img src="/brand/logos/cryptomus-mark.svg" alt="Cryptomus">
+        </div>
+      </article>
+      <article class="tile t5">
+        <h2 class="h">Venda também fora do Discord.</h2>
+        <p class="mu">Seus produtos no shopeasy.sale.</p>
+        <div class="vis"><img src="/images/marketplace/site-produto.png" alt="Produto no shopeasy.sale"></div>
+      </article>
+      <article class="tile t6">
+        <h2 class="h">Comece grátis. Suba quando quiser.</h2>
+        <div class="pl">
+          <div><b>Básico</b><strong>Grátis</strong></div>
+          <div><b>Essencial</b><strong>4,90</strong></div>
+          <div><b>Profissional</b><strong>8,90</strong></div>
+          <div><b>Completo</b><strong>14,90</strong></div>
+        </div>
+        <a class="btn" href="#">Começar grátis</a>
+      </article>
+    </div>
+    <p class="foot">© 2026 ShopEasy</p>
+  </div></div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="col">
+  <h2>C · A venda como conversa</h2>
+  <p>A página conta uma venda de verdade, passo a passo, numa linha do tempo, com as mensagens do Discord em tamanho de leitura. O restante cabe numa lista curta.</p>
+  <div class="device"><div class="m c">
+    <div class="nav"><span class="logo"><i>S</i>ShopEasy</span><span class="burger"></span></div>
+    <div class="hero">
+      <h1 class="h">A loja do seu servidor, funcionando sozinha.</h1>
+      <p class="mu">Veja uma venda acontecer:</p>
+    </div>
+
+    <div class="story">
+      <div class="beat"><span class="k">1</span>
+        <h2 class="h">O cliente vê o produto</h2><p class="when">no canal #loja</p>
+        <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div>
+          <div class="dc-e"><b>Pacote de texturas Pro</b><div class="pr">R$ 34,90</div><small>14 disponíveis</small></div><span class="dc-btn">Comprar</span></div>
+      </div>
+      <div class="beat"><span class="k">2</span>
+        <h2 class="h">Tira uma dúvida</h2><p class="when">a IA responde, 23:47</p>
+        <div class="dc"><div class="dc-h"><span class="dc-av u">M</span><span class="dc-n">marina</span></div><p class="dc-b">aceita cartão?</p></div>
+        <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span><span class="dc-app">✓ APP</span></div><p class="dc-b">Aceita sim! PIX ou cartão, é só clicar em Comprar.</p></div>
+      </div>
+      <div class="beat"><span class="k">3</span>
+        <h2 class="h">Paga</h2><p class="when">direto no seu gateway</p>
+        <div class="paid"><i>✓</i><div><b>Pagamento aprovado</b><span>PIX · Mercado Pago</span></div><em>R$ 34,90</em></div>
+      </div>
+      <div class="beat" style="margin-bottom:8px"><span class="k">4</span>
+        <h2 class="h">Recebe na DM</h2><p class="when">na hora, mesmo com você offline</p>
+        <div class="dc"><div class="dc-h"><span class="dc-av">S</span><span class="dc-n">Pixel Store</span></div><p class="dc-b">Seu pedido chegou! Aqui está o <b>Pacote de texturas Pro</b>.</p></div>
+      </div>
+    </div>
+
+    <div style="padding: 8px var(--pad) 0; display:grid; gap:10px"><a class="btn p" href="#">Começar grátis</a></div>
+
+    <div class="proof">
+      <div><b>R$ 6 mi+</b><span>vendidos com o ShopEasy</span></div>
+      <div><b>19 mil+</b><span>servidores</span></div>
+      <div><b>0%</b><span>de comissão nas vendas</span></div>
+    </div>
+
+    <div class="more">
+      <h2 class="h">E ainda</h2>
+      <div class="row"><img src="/images/dashboard/celular.png" alt=""><div><b>Dashboard</b><span>Sua loja no navegador e no celular.</span></div></div>
+      <div class="row"><img src="/images/marketplace/site-produto.png" alt="" style="object-position:100% 0"><div><b>Marketplace</b><span>Clientes de fora do seu servidor.</span></div></div>
+      <div class="row"><span class="ph">200k</span><div><b>IA grátis</b><span>200 mil tokens toda semana.</span></div></div>
+      <div class="row"><span class="ph">R$</span><div><b>Gateways</b><span>Mercado Pago, Stripe, PagSeguro e outros.</span></div></div>
+    </div>
+
+    <div class="price">
+      <h2 class="h">Comece sem pagar nada.</h2>
+      <div class="free"><b>Grátis</b><span class="mu">sem limite de vendas</span></div>
+      <ul><li>Essencial <b>R$ 4,90/mês</b></li><li>Profissional <b>R$ 8,90/mês</b></li><li>Completo <b>R$ 14,90/mês</b></li></ul>
+      <a class="btn g" href="#">Comparar planos</a>
+    </div>
+
+    <div class="end">
+      <h2 class="h">Sua loja pode vender hoje à noite.</h2>
+      <a class="btn p" href="#">Começar grátis</a>
+    </div>
+  </div></div>
+</section>
+
+</div>
+
+<script>
+  const tabs = document.querySelectorAll('.tabs button'), cols = document.querySelectorAll('.col');
+  tabs.forEach(b => b.addEventListener('click', () => {
+    tabs.forEach(x => x.setAttribute('aria-pressed', x === b));
+    cols.forEach((c, i) => c.classList.toggle('on', i == b.dataset.c));
+    window.scrollTo(0, 0);
+  }));
+</script>
+</body>
+</html>
