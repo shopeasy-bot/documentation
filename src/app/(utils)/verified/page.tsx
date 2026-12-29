@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 import { Icon } from "@/components/site/icon"
 import { SiteSprite } from "@/components/site/sprite"
 import { getVerifyResult, toVerifyStatus, type VerifyResult, type VerifyStatus } from "@/lib/verify-result"
-import s from "./verificado.module.css"
+import s from "./verified.module.css"
 
 export const metadata: Metadata = {
   title: "Verificação",
