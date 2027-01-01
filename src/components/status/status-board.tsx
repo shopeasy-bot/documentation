@@ -2,17 +2,18 @@
 
 import Link from "next/link"
 import { useEffect, useState } from "react"
+import { Icon } from "@/components/site/icon"
 import {
-  REFRESH_MS, SERVICE_GROUPS, STATUS_LABEL, summarize,
-  type Incident, type ServiceId, type ServiceReading, type ServiceStatus, type StatusSnapshot,
+  HISTORY_SIZE, REFRESH_MS, SERVICE_GROUPS, STATUS_LABEL, summarize,
+  type Incident, type ServiceId, type ServiceInfo, type ServiceReading, type ServiceStatus, type StatusSample, type StatusSnapshot,
 } from "@/lib/status"
-
-/** Leituras guardadas enquanto a página está aberta (30 × 15 s = 7 min e meio). */
-const HISTORY = 30
+import { ServiceIcon } from "./service-icon"
+import { StatusMap } from "./status-map"
 
 const INCIDENT_NAME: Record<string, string> = { discord: "Discord", database: "Banco de dados", redis: "Cache e filas", api: "API" }
 
 const dateTime = new Intl.DateTimeFormat("pt-BR", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })
+const clock = new Intl.DateTimeFormat("pt-BR", { hour: "2-digit", minute: "2-digit" })
 
 function ago(ms: number) {
   const s = Math.max(0, Math.round(ms / 1000))
@@ -29,9 +30,11 @@ function duration(ms: number) {
   return m % 60 ? `${Math.floor(m / 60)} h ${m % 60} min` : `${m / 60} h`
 }
 
+const ms = (value: number) => `${value.toLocaleString("pt-BR")} ms`
+
 /** Pede uma leitura nova a cada 15 s; com a aba escondida para, e ao voltar lê na hora. */
 function useStatus() {
-  const [history, setHistory] = useState<StatusSnapshot[]>([])
+  const [last, setLast] = useState<StatusSnapshot | null>(null)
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
@@ -49,7 +52,7 @@ function useStatus() {
         if (!res.ok) throw new Error(String(res.status))
         const next: StatusSnapshot = await res.json()
         if (current.signal.aborted) return
-        setHistory((h) => (h.at(-1)?.checkedAt === next.checkedAt ? h : [...h, next].slice(-HISTORY)))
+        setLast(next)
         setFailed(false)
       } catch {
         if (current.signal.aborted) return
@@ -69,10 +72,10 @@ function useStatus() {
     }
   }, [])
 
-  return { history, failed }
+  return { last, failed }
 }
 
-/** Relógio próprio, para a contagem não redesenhar a lista a cada segundo. */
+/** Relógio próprio, para a contagem não redesenhar a página a cada segundo. */
 function Ago({ at, prefix }: { at: string; prefix: string }) {
   const [now, setNow] = useState(() => Date.now())
   useEffect(() => {
@@ -82,13 +85,27 @@ function Ago({ at, prefix }: { at: string; prefix: string }) {
   return <span className="num">{prefix} {ago(now - Date.parse(at))}</span>
 }
 
-function Strip({ history, id }: { history: StatusSnapshot[]; id: ServiceId }) {
-  const empty = HISTORY - history.length
+function Title({ title, accent }: { title: string; accent: string }) {
+  const [before, after] = title.split(accent)
+  return <>{before}<em>{accent}</em>{after}</>
+}
+
+/** Um ponto por minuto. Com latência, a altura é o tempo de resposta; sem ela, todas iguais. */
+function Chart({ history, id }: { history: StatusSample[]; id: ServiceId }) {
+  const top = Math.max(400, ...history.map((h) => h.services[id].latencyMs ?? 0))
+  const height = ({ status, latencyMs }: StatusSample["services"][ServiceId]) => {
+    if (status === "down") return 100
+    return typeof latencyMs === "number" ? 25 + (latencyMs / top) * 75 : 55
+  }
+  const empty = HISTORY_SIZE - history.length
   return (
-    <span className="st-strip" aria-hidden="true">
-      {Array.from({ length: HISTORY }, (_, i) => {
-        const snap = history[i - empty]
-        return <i key={snap?.checkedAt ?? `vazio-${i}`} data-status={snap?.services[id].status} />
+    <span className="st-chart" aria-hidden="true">
+      {Array.from({ length: HISTORY_SIZE }, (_, i) => {
+        const sample = history[i - empty]
+        if (!sample) return <i key={`vazio-${i}`} />
+        const r = sample.services[id]
+        const label = `${clock.format(new Date(sample.at))}: ${STATUS_LABEL[r.status]}${typeof r.latencyMs === "number" ? `, ${ms(r.latencyMs)}` : ""}`
+        return <i key={sample.at} data-status={r.status} title={label} style={{ height: `${height(r)}%` }} />
       })}
     </span>
   )
@@ -96,22 +113,49 @@ function Strip({ history, id }: { history: StatusSnapshot[]; id: ServiceId }) {
 
 function Measure({ reading }: { reading?: ServiceReading }) {
   if (reading?.lastSeenAt) return <Ago prefix="sinal" at={reading.lastSeenAt} />
-  if (typeof reading?.latencyMs === "number") return <span className="num">{reading.latencyMs.toLocaleString("pt-BR")} ms</span>
+  if (typeof reading?.latencyMs === "number") return <span className="num">{ms(reading.latencyMs)}</span>
   return null
 }
 
+function Service({ service, last }: { service: ServiceInfo; last: StatusSnapshot | null }) {
+  const reading = last?.services[service.id]
+  const trouble = reading?.status === "down" || reading?.status === "slow"
+  return (
+    <li className="st-row" data-status={reading?.status}>
+      <span className="st-ic"><ServiceIcon name={service.icon} /></span>
+      <span className="st-name">
+        <b>{service.name}</b>
+        <span>{trouble ? service.impact : service.does}</span>
+      </span>
+      <Chart history={last?.history ?? []} id={service.id} />
+      <span className="st-now">
+        <span className="st-state" data-status={reading?.status}>{reading ? STATUS_LABEL[reading.status] : "Verificando"}</span>
+        <span className="st-measure"><Measure reading={reading} /></span>
+      </span>
+    </li>
+  )
+}
+
+function Group({ title, last }: { title: string; last: StatusSnapshot | null }) {
+  const group = SERVICE_GROUPS.find((g) => g.title === title)
+  return (
+    <section className="st-panel">
+      <h2>{title}</h2>
+      <ul>{group?.services.map((s) => <Service key={s.id} service={s} last={last} />)}</ul>
+    </section>
+  )
+}
+
 function Incidents({ incidents }: { incidents: Incident[] | null }) {
-  if (!incidents) return <p className="muted">O histórico não pôde ser carregado agora.</p>
-  if (!incidents.length) return <p className="muted">Nenhuma queda registrada nos últimos 30 dias.</p>
+  if (!incidents) return <p className="st-empty">O registro não pôde ser carregado agora.</p>
+  if (!incidents.length) return <p className="st-empty"><Icon name="circle-check" />Nenhuma queda registrada até agora.</p>
   return (
     <ul className="st-incidents">
       {incidents.map((i) => (
-        <li key={`${i.service}-${i.startedAt}`}>
+        <li key={`${i.service}-${i.startedAt}`} data-open={i.resolvedAt ? undefined : true}>
           <b>{INCIDENT_NAME[i.service] ?? i.service}</b>
           <time dateTime={i.startedAt}>{dateTime.format(new Date(i.startedAt))}</time>
-          {i.resolvedAt
-            ? <span className="muted">Normalizado após {duration(Date.parse(i.resolvedAt) - Date.parse(i.startedAt))}</span>
-            : <span className="st-state" data-status="down">Em andamento</span>}
+          <span>{i.resolvedAt ? `Normalizado após ${duration(Date.parse(i.resolvedAt) - Date.parse(i.startedAt))}` : "Em andamento"}</span>
         </li>
       ))}
     </ul>
@@ -119,67 +163,60 @@ function Incidents({ incidents }: { incidents: Incident[] | null }) {
 }
 
 export function StatusBoard() {
-  const { history, failed } = useStatus()
-  const last = history.at(-1)
+  const { last, failed } = useStatus()
   const summary = last ? summarize(last.services) : null
-  const tone: ServiceStatus | "loading" = failed && !last ? "unknown" : summary?.status ?? "loading"
+  const tone: ServiceStatus | "loading" = summary?.status ?? (failed ? "unknown" : "loading")
 
   return (
-    <>
-      <section className="page-hero narrow st-hero" data-status={tone}>
+    <div className="st" data-tone={tone}>
+      <section className="page-hero narrow st-hero">
         <div className="wrap">
-          <div aria-live="polite">
-            <h1 className="display">{summary?.title ?? (failed ? "Não conseguimos verificar." : "Verificando os serviços…")}</h1>
-            <p className="lead">
-              {summary?.detail ?? (failed ? "A página vai tentar de novo sozinha em alguns segundos." : "A primeira leitura leva alguns segundos.")}
-            </p>
+          <div className="st-copy">
+            <div aria-live="polite">
+              <h1 className="display">
+                {summary ? <Title {...summary} /> : failed ? "Não conseguimos verificar." : "Verificando os serviços…"}
+              </h1>
+              <p className="lead">
+                {summary?.detail ?? (failed ? "A página vai tentar de novo sozinha em alguns segundos." : "A primeira leitura leva alguns segundos.")}
+              </p>
+            </div>
+            {last && (
+              <p className="st-checked">
+                <span className="st-pulse" data-paused={failed || undefined} />
+                {failed
+                  ? <span>Sem conexão para atualizar. Tentando de novo.</span>
+                  : <Ago key={last.checkedAt} prefix="Atualizado" at={last.checkedAt} />}
+              </p>
+            )}
           </div>
-          {last && (
-            <p className="st-checked">
-              <span className="st-pulse" data-paused={failed || undefined} />
-              <Ago key={last.checkedAt} prefix="Última leitura" at={last.checkedAt} />
-              {failed && <span>Sem conexão para atualizar. Tentando de novo.</span>}
-            </p>
-          )}
+          <StatusMap services={last?.services} />
         </div>
       </section>
 
-      <section className="page">
-        <div className="wrap st-body">
-          {SERVICE_GROUPS.map((group) => (
-            <div className="st-group" key={group.title}>
-              <h2>{group.title}</h2>
-              <ul>
-                {group.services.map((s) => {
-                  const reading = last?.services[s.id]
-                  const trouble = reading?.status === "down" || reading?.status === "slow"
-                  return (
-                    <li className="st-row" key={s.id}>
-                      <div className="st-name">
-                        <b>{s.name}</b>
-                        <span className="muted">{trouble ? s.impact : s.does}</span>
-                      </div>
-                      <Strip history={history} id={s.id} />
-                      <span className="st-measure"><Measure reading={reading} /></span>
-                      <span className="st-state" data-status={reading?.status}>{reading ? STATUS_LABEL[reading.status] : "Verificando"}</span>
-                    </li>
-                  )
-                })}
-              </ul>
+      <div className="page st-body">
+        <div className="wrap">
+          <div className="st-grid">
+            <div className="st-col">
+              <Group title="No Discord" last={last} />
+              <Group title="Na web" last={last} />
             </div>
-          ))}
-          <p className="st-note muted">Cada barra é uma leitura feita desde que você abriu a página, uma a cada 15 segundos.</p>
+            <Group title="Por trás de tudo" last={last} />
+          </div>
+          <p className="st-note">Os gráficos mostram os últimos 30 minutos, com uma leitura por minuto. Quanto mais alta a barra, mais demorada foi a resposta.</p>
 
-          {last && (
-            <div className="st-group st-history">
-              <h2>Últimos 30 dias</h2>
-              <Incidents incidents={last.incidents} />
-            </div>
-          )}
-
-          <p className="st-help">Está tudo no ar e a sua loja continua com problema? <Link href="/support">Fale com o suporte</Link></p>
+          <div className="st-foot">
+            <section className="st-panel">
+              <h2>Quedas registradas</h2>
+              {last ? <Incidents incidents={last.incidents} /> : <p className="st-empty">Carregando…</p>}
+            </section>
+            <section className="st-panel st-help">
+              <h2>Sua loja continua com problema?</h2>
+              <p>Se está tudo no ar por aqui, pode ser algo na configuração da loja. A equipe ajuda a descobrir.</p>
+              <Link className="btn btn-ghost" href="/support"><Icon name="headset" />Falar com o suporte</Link>
+            </section>
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   )
 }

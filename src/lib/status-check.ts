@@ -1,10 +1,11 @@
 import { dashboardUrl } from "./site"
-import type { Incident, ServiceReading, ServiceStatus, StatusSnapshot } from "./status"
+import { HISTORY_SIZE, type Incident, type ServiceReading, type ServiceStatus, type StatusSample, type StatusSnapshot } from "./status"
 
 const TIMEOUT_MS = 5_000
 const SLOW_AFTER_MS = 3_000
 /** Uma leitura vale para todos os visitantes por este tempo: muitas abas abertas não viram carga nos serviços. */
 const CACHE_MS = 10_000
+const SAMPLE_MS = 60_000
 
 const STATUSES: ServiceStatus[] = ["up", "slow", "down", "unknown"]
 const UNKNOWN: ServiceReading = { status: "unknown" }
@@ -53,7 +54,9 @@ function fromApi(value: any): ServiceReading {
   }
 }
 
-async function check(): Promise<StatusSnapshot> {
+type Current = Omit<StatusSnapshot, "history">
+
+async function check(): Promise<Current> {
   const apiUrl = process.env.API_URL?.replace(/\/+$/, "")
   const [health, details, dashboard, marketplace, canvas] = await Promise.all([
     apiUrl ? requestTwice(`${apiUrl}/health`) : null,
@@ -82,10 +85,10 @@ async function check(): Promise<StatusSnapshot> {
   }
 }
 
-let cached: { value: StatusSnapshot; expiresAt: number } | null = null
-let running: Promise<StatusSnapshot> | null = null
+let cached: { value: Current; expiresAt: number } | null = null
+let running: Promise<Current> | null = null
 
-export async function getStatus(): Promise<StatusSnapshot> {
+async function getCurrent(): Promise<Current> {
   if (cached && cached.expiresAt > Date.now()) return cached.value
   running ??= check()
     .then((value) => {
@@ -94,4 +97,25 @@ export async function getStatus(): Promise<StatusSnapshot> {
     })
     .finally(() => { running = null })
   return running
+}
+
+/** Em globalThis para o recarregamento do `next dev` não criar um segundo relógio. */
+const store = globalThis as typeof globalThis & { __statusHistory?: StatusSample[] }
+
+function addSample(history: StatusSample[], current: Current) {
+  if (history.at(-1)?.at === current.checkedAt) return
+  history.push({ at: current.checkedAt, services: current.services })
+  if (history.length > HISTORY_SIZE) history.shift()
+}
+
+/** O primeiro acesso liga o relógio; daí em diante o servidor guarda um ponto por minuto, com ou sem visitas. */
+export async function getStatus(): Promise<StatusSnapshot> {
+  const current = await getCurrent()
+  if (!store.__statusHistory) {
+    const history: StatusSample[] = []
+    store.__statusHistory = history
+    addSample(history, current)
+    setInterval(() => void getCurrent().then((c) => addSample(history, c)).catch(() => undefined), SAMPLE_MS).unref()
+  }
+  return { ...current, history: store.__statusHistory }
 }
