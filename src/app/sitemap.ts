@@ -12,6 +12,7 @@ const staticPages: { path: string; priority: number; changeFrequency: MetadataRo
   { path: "/wallet", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/support", priority: 0.6, changeFrequency: "monthly" },
+  { path: "/status", priority: 0.4, changeFrequency: "daily" },
   { path: "/terms", priority: 0.3, changeFrequency: "yearly" },
 ];
 

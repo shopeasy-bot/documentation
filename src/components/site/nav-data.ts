@@ -23,6 +23,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { label: "Documentação", href: "/docs", desc: "Guias de cada comando e configuração", icon: "book" },
       { label: "Blog", href: "/blog", desc: "Novidades e dicas para vender mais", icon: "file" },
       { label: "Suporte", href: "/support", desc: "Fale com a equipe do ShopEasy", icon: "headset" },
+      { label: "Status", href: "/status", desc: "Veja se está tudo no ar agora", icon: "activity" },
       { label: "App Android", href: "/app", desc: "Alertas de venda no celular", icon: "phone" },
     ],
   },
@@ -61,6 +62,7 @@ export const FOOTER_GROUPS = [
     links: [
       { label: "Documentação", href: "/docs" },
       { label: "Suporte", href: "/support" },
+      { label: "Status", href: "/status" },
       { label: "Blog", href: "/blog" },
       { label: "Servidor oficial", href: "/discord" },
     ],
